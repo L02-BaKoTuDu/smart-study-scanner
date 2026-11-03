@@ -2,6 +2,9 @@
 
 > *Trang này là bản tài liệu API được commit vào repo (Git-tracked), dùng để tham chiếu offline và để review.
 > **Không sửa `wiki/05-API-Documentation.md`** theo yêu cầu — nếu cần đồng bộ lên GitHub Wiki thì copy nội dung từ file này.*
+>
+> 📖 **Muốn kiểm thử API?** Xem [`06-api-testing-guide.md`](./06-api-testing-guide.md) — hướng dẫn từng bước
+> test toàn bộ 16 operation, kèm negative test, script tự động và checklist nghiệm thu.
 
 ---
 
@@ -11,9 +14,9 @@ Backend của **Smart Study Scanner** được xây dựng bằng **Express.js +
 
 | Mục | Địa chỉ |
 | --- | -------- |
-| **Swagger UI (giao diện tương tác)** | `https://<your-domain>/api-docs` |
-| **Raw OpenAPI JSON** | `https://<your-domain>/api-docs.json` |
-| **Health check** | `https://<your-domain>/api/health` |
+| **Swagger UI (giao diện tương tác)** | `https://smart-study-scanner.onrender.com/api-docs` |
+| **Raw OpenAPI JSON** | `https://smart-study-scanner.onrender.com/api-docs.json` |
+| **Health check** | `https://smart-study-scanner.onrender.com/api/health` |
 
 > Bản spec được sinh động từ source code → **tài liệu luôn khớp với hành vi thật** của API. Có test contract (`tests/integration/swagger.contract.test.ts`) kiểm tra điều này mỗi lần CI chạy.
 

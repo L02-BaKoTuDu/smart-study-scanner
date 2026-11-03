@@ -133,6 +133,9 @@ router.post(
  *   delete:
  *     tags: [Keywords]
  *     summary: Xoá keyword rule
+ *     description: >
+ *       Xoá một keyword rule khỏi môn học. Rule bị xoá sẽ không còn tự động gán ảnh bài giảng
+ *       vào môn tương ứng. Slide đã được gán trước đó **không bị thay đổi**.
  *     parameters:
  *       - in: path
  *         name: id

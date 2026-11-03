@@ -17,6 +17,7 @@ Thư mục này chứa **bản sao local** của các trang GitHub Wiki, dùng �
 | 03-Business-Model-Canvas | `03-business-canvas.md` |
 | 04-MVP-Scope-and-Implementation-Plan | `04-mvp-plan.md` |
 | 05-API-Documentation (Swagger) | `05-api-documentation.md` |
+| 06-API-Testing-Guide (không nằm trên Wiki) | `06-api-testing-guide.md` |
 
 ## Workflow
 
@@ -33,6 +34,8 @@ Thư mục này chứa **bản sao local** của các trang GitHub Wiki, dùng �
 - `03-business-canvas.md` — Mục 8 (Business Model Canvas 3×3)
 - `04-mvp-plan.md` — Mục 9, 10, 11, 12, 13 (MVP Scope + Plan)
 - `05-api-documentation.md` — Tài liệu API (Swagger / OpenAPI 3.0) của backend
+- `06-api-testing-guide.md` — **Hướng dẫn kiểm thử toàn bộ 16 operation** qua Swagger UI
+  (kịch bản test, negative test, script tự động, checklist nghiệm thu, hướng dẫn chụp screenshot)
 
 ## Xem chi tiết
 

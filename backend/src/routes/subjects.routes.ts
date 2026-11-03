@@ -127,6 +127,10 @@ router.post(
  *   get:
  *     tags: [Subjects]
  *     summary: Chi tiết một môn học
+ *     description: >
+ *       Trả về thông tin một môn học kèm `slideCount` (số ảnh bài giảng thuộc môn) và
+ *       `keywordCount` (số keyword rule đang gắn) — hai con số này được tính lại tại thời điểm
+ *       gọi nên luôn chính xác. Dùng cho màn hình chi tiết môn học.
  *     parameters:
  *       - in: path
  *         name: id
@@ -165,6 +169,10 @@ router.get(
  *   put:
  *     tags: [Subjects]
  *     summary: Cập nhật môn học
+ *     description: >
+ *       Cập nhật **một phần** (partial update) — chỉ cần gửi các field muốn thay đổi,
+ *       các field còn lại giữ nguyên. `code` tự động chuyển UPPERCASE. Nếu đổi `name` sang
+ *       một tên đã tồn tại thì trả `409 CONFLICT`.
  *     parameters:
  *       - in: path
  *         name: id

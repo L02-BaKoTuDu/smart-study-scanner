@@ -266,6 +266,9 @@ router.put(
  *   delete:
  *     tags: [Slides]
  *     summary: Xoá ảnh bài giảng
+ *     description: >
+ *       Xoá vĩnh viễn một slide khỏi thư viện. Endpoint này **không cascade** — chỉ xoá đúng
+ *       một bản ghi slide, không ảnh hưởng tới môn học hay các slide khác.
  *     parameters:
  *       - in: path
  *         name: id

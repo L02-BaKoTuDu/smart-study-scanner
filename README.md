@@ -37,7 +37,8 @@ smart-study-scanner/
 │   ├── 02-research-evidence.md
 │   ├── 03-business-canvas.md
 │   ├── 04-mvp-plan.md
-│   └── 05-api-documentation.md         ← Tài liệu API (Swagger / OpenAPI 3.0)
+│   ├── 05-api-documentation.md         ← Tài liệu API (Swagger / OpenAPI 3.0)
+│   └── 06-api-testing-guide.md         ← Hướng dẫn kiểm thử toàn bộ API (16 operation)
 │
 ├── wiki/                              ← Markdown source cho GitHub Wiki
 │   ├── Home.md                        ← Trang chủ Wiki
@@ -96,9 +97,11 @@ smart-study-scanner/
 | Tài liệu | Link |
 | -------- | ---- |
 | **Tài liệu API (Swagger / OpenAPI 3.0)** | [`docs/05-api-documentation.md`](docs/05-api-documentation.md) |
+| **Hướng dẫn kiểm thử toàn bộ API** | [`docs/06-api-testing-guide.md`](docs/06-api-testing-guide.md) |
 | **Hướng dẫn backend** | [`backend/README.md`](backend/README.md) |
-| **Swagger UI (sau khi deploy)** | `https://smart-study-scanner.onrender.com/api-docs` |
+| **Swagger UI (production)** | `https://smart-study-scanner.onrender.com/api-docs` |
 | **OpenAPI spec (raw JSON)** | `https://smart-study-scanner.onrender.com/api-docs.json` |
+| **Health check** | `https://smart-study-scanner.onrender.com/api/health` |
 
 ---
 
@@ -111,7 +114,7 @@ smart-study-scanner/
 | **Local DB** | Room (SQLite) với FTS4 |
 | **OCR** | Google ML Kit Text Recognition v2 (on-device) |
 | **Camera** | Expo Camera + expo-image-manipulator |
-| **Backend** | Node.js 20 + Express.js 4, TypeScript |
+| **Backend** | Node.js 22 LTS + Express.js 4, TypeScript |
 | **Database** | MongoDB Atlas (Free tier) + Mongoose 9 |
 | **API Docs** | Swagger UI / OpenAPI 3.0 (`swagger-jsdoc`) |
 | **Auth** | Google OAuth 2.0 |

@@ -189,6 +189,11 @@ npm test
 >    (`Missing required sub-document 'driver'`). Vì vậy `tests/setup.ts` truyền tường minh `runtimeAdapters: { os }`.
 > 2. `maxWorkers: 1` trong `jest.config.js` — `mongodb-memory-server` được chia sẻ cho mọi worker, `afterEach` xoá collection nên chạy song song sẽ xoá dữ liệu chéo.
 > 3. `forceExit: true` — `mongodb-memory-server` giữ handle của tiến trình `mongod` con, Jest không tự thoát (hay gặp trên Windows).
+> 4. `tests/globalSetup.ts` **cô lập môi trường test** (`API_KEY=''`, `NODE_ENV=test`, `MONGODB_URI` trỏ local).
+>    Lý do: `src/config/env.ts` gọi `dotenv.config()` khi được import → nếu máy dev có `.env` với
+>    `API_KEY=<khóa thật>` thì mọi endpoint ghi trả `401` → test fail **ở local nhưng vẫn xanh ở CI**
+>    (CI không có `.env`). Set biến trong `globalSetup` là cách chắc chắn nhất vì `dotenv` không ghi đè
+>    biến đã tồn tại.
 
 ---
 
