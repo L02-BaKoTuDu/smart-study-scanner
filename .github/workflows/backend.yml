@@ -30,12 +30,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Pin theo `backend/.node-version` (Node 22 LTS) — khớp với `engines.node`
+          # trong package.json và với Node mà Render dùng.
+          node-version-file: backend/.node-version
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        # `--include=dev` là BẮT BUỘC: nếu runner có NODE_ENV=production, npm sẽ
+        # omit devDependencies → mất `typescript` + `@types/*` → typecheck/build fail
+        # (TS7016 / TS2591 / TS2584 / TS2339 / TS2740).
+        run: npm ci --include=dev
 
       - name: Typecheck
         run: npm run typecheck

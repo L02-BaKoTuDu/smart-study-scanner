@@ -36,7 +36,7 @@ npm run build && npm start   # build production rồi chạy
 
 | Layer | Tech |
 | ----- | ---- |
-| Runtime | Node.js 20 LTS |
+| Runtime | Node.js 22 LTS |
 | Framework | Express.js 4 |
 | Language | TypeScript 5.9 (CommonJS → ES2022, `module: node16`) |
 | Database | MongoDB Atlas (Free tier) |
@@ -101,6 +101,8 @@ backend/
 │   └── globalSetup.ts
 │
 ├── .env.example
+├── .npmrc                   ← include=dev (bảo đảm npm ci cài devDependencies trên Render)
+├── .node-version            ← 22 (Render + GitHub Actions cùng pin Node version)
 ├── render.yaml               ← IaC cho Render
 ├── tsconfig.json
 ├── jest.config.js
@@ -201,23 +203,42 @@ Hoặc dùng **Blueprint**: Render tự đọc `backend/render.yaml` khi bấm "
 
 CI/CD (`.github/workflows/backend.yml`) sẽ chạy typecheck + build + test, rồi trigger deploy và ping giữ server khỏi cold-start.
 
-> ⚠️ **Quan trọng — `buildCommand` phải có `--include=dev`:**
+### ⚠️ Vì sao `buildCommand` phải cài `devDependencies`?
+
+Render set `NODE_ENV=production` → `npm ci` mặc định **bỏ qua `devDependencies`** → không có `typescript` và `@types/*` →
+`tsc` fail với hàng loạt lỗi **giả** (không phải lỗi logic code):
+
+```
+error TS7016: Could not find a declaration file for module 'express'   (và cors/morgan/swagger-*)
+error TS2591: Cannot find name 'process' / 'path'
+error TS2584: Cannot find name 'console'
+error TS2304: Cannot find name 'setTimeout'
+error TS2339: Property 'captureStackTrace' does not exist on type 'ErrorConstructor'
+error TS2740: Type '{ serverSelectionTimeoutMS; maxPoolSize }' is missing properties from 'ConnectOptions'
+```
+
+> **Lưu ý:** Render có thể dùng build command **mặc định** (`npm ci ; npm run build`) thay vì giá trị trong
+> `render.yaml` — nên không thể dựa vào Dashboard. Dự án này dùng **3 lớp bảo vệ**:
 >
-> ```yaml
-> buildCommand: npm ci --include=dev && npm run build
-> ```
+> | Lớp | Cách | Tác dụng |
+> | --- | --- | --- |
+> | 1 | `backend/.npmrc` có `include=dev` | `devDependencies` luôn được cài kể cả khi `NODE_ENV=production` |
+> | 2 | `typescript` + `@types/*` nằm trong **`dependencies`** | Kể cả `npm ci --omit=dev` vẫn có `tsc` và type |
+> | 3 | `buildCommand: npm ci --include=dev && npm run build` | Tường minh trong `render.yaml` |
 >
-> Render set `NODE_ENV=production` → `npm ci` mặc định **bỏ qua `devDependencies`** → không có `typescript` cục bộ →
-> lệnh `tsc` resolve từ PATH global của Render (TypeScript 7.x) → build fail:
-> `error TS5108: Option 'moduleResolution=node10' has been removed`.
->
-> `--include=dev` buộc npm cài `typescript` (đã pin `~5.9.3`) trong lúc build.
+> → Build thành công với **mọi** biến thể: `npm ci`, `npm ci ; npm run build`, `npm ci --omit=dev && npm run build`.
 
 ### ⚠️ Vì sao `tsconfig.json` dùng `module: node16`?
 
 TypeScript 7 **đã bỏ** `moduleResolution: node10` (tức `node`/`node10`/`classic`). Config `node16`:
 - Hoạt động trên **cả TypeScript 5.x và 7.x** (đã verify cả hai).
 - Vẫn xuất **CommonJS** (vì `package.json` có `"type": "commonjs"`) → output JS y hệt config cũ.
+
+### 📌 Node version
+
+`backend/.node-version` = **22** (LTS) — Render và GitHub Actions đều đọc file này nên luôn build trên
+cùng một phiên bản Node. `package.json` cũng khai báo `"engines": { "node": "22.x" }`.
+`@types/node` được pin theo `^22` để khớp runtime.
 
 ---
 

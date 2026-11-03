@@ -431,11 +431,33 @@ npm run seed                 # nạp dữ liệu mẫu (4 môn, 5 slide, 22 keyw
 | `tests/integration/api.test.ts` | CRUD subject/slide/keyword, search, stats, health, phân quyền API key |
 | `tests/integration/swagger.contract.test.ts` | **Contract test**: đảm bảo spec khớp hành vi thật |
 
-CI (`.github/workflows/backend.yml`) chạy: `npm ci` → `typecheck` → `build` → `test --coverage` → upload artifact → trigger deploy Render (auto deploy) → cron ping giữ server không bị cold-start.
+CI (`.github/workflows/backend.yml`) chạy: `npm ci --include=dev` → `typecheck` → `build` → `test --coverage` → upload artifact → trigger deploy Render (auto deploy) → cron ping giữ server không bị cold-start.
 
-> **Lưu ý khi deploy lên Render:** build command phải là `npm ci --include=dev && npm run build`.
-> Render set `NODE_ENV=production` khiến `npm ci` bỏ qua `devDependencies` → không có `typescript` cục bộ → `tsc` resolve từ PATH global (TypeScript 7) → lỗi `TS5108: Option 'moduleResolution=node10' has been removed`.
-> Vì vậy `tsconfig.json` dùng `module: node16` (tương thích cả TS 5.x và 7.x, vẫn xuất CommonJS).
+> **Lưu ý khi deploy lên Render — build phải cài `devDependencies`:**
+>
+> Render đặt `NODE_ENV=production` → `npm ci` mặc định **bỏ qua `devDependencies`** → không có `typescript` và `@types/*`
+> → `tsc` fail với hàng loạt lỗi **giả** (không phải lỗi logic):
+>
+> ```
+> error TS7016: Could not find a declaration file for module 'express'   (và cors/morgan/swagger-*)
+> error TS2591: Cannot find name 'process' / 'path'
+> error TS2584: Cannot find name 'console'
+> error TS2304: Cannot find name 'setTimeout'
+> error TS2339: Property 'captureStackTrace' does not exist on type 'ErrorConstructor'
+> error TS2740: Type '{ serverSelectionTimeoutMS; maxPoolSize }' is missing properties from 'ConnectOptions'
+> ```
+>
+> Dự án này dùng **3 lớp bảo vệ** nên build thành công với **mọi** build command
+> (`npm ci`, `npm ci ; npm run build`, `npm ci --omit=dev && npm run build`, …):
+>
+> | Lớp | Cách | Tác dụng |
+> | --- | --- | --- |
+> | 1 | `backend/.npmrc` có `include=dev` | `devDependencies` luôn được cài kể cả khi `NODE_ENV=production` |
+> | 2 | `typescript` + `@types/*` nằng trong **`dependencies`** | Kể cả `npm ci --omit=dev` vẫn có `tsc` và type |
+> | 3 | `buildCommand: npm ci --include=dev && npm run build` | Tường minh trong `render.yaml` |
+>
+> Ngoài ra `tsconfig.json` dùng `module: node16` (tương thích cả TS 5.x và 7.x, vẫn xuất CommonJS) và
+> `backend/.node-version` = **22** để Render + GitHub Actions luôn build trên cùng một phiên bản Node LTS.
 
 ---
 

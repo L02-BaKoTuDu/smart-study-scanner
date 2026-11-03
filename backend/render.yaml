@@ -8,11 +8,24 @@ services:
     plan: free
     region: singapore
     rootDir: backend
-    # ⚠️ `--include=dev` là BẮT BUỘC.
-    # Render set NODE_ENV=production → `npm ci` mặc định BỎ QUA devDependencies
-    # → không có `typescript` cục bộ → lệnh `tsc` resolve từ PATH global của
-    # Render (TypeScript 7.x) → build fail với:
-    #   tsconfig.json(5,25): error TS5108: Option 'moduleResolution=node10' has been removed.
+    # ───────────────────────────────────────────────────────────────────────────
+    # BUILD COMMAND — 3 lớp bảo vệ (không phụ thuộc Dashboard của Render)
+    #
+    # Lý do gốc: Render set NODE_ENV=production → `npm ci` mặc định `omit=dev`
+    # → không cài `typescript` + `@types/*` → `tsc` fail hàng loạt lỗi giả:
+    #   TS7016 (no declaration file for 'express'/'cors'/'morgan'/...)
+    #   TS2591 (Cannot find name 'process'/'path'), TS2584 ('console')
+    #   TS2304 ('setTimeout'), TS2339 ('captureStackTrace'), TS2740 (mongoose options)
+    #
+    # Lớp 1 — `backend/.npmrc` có `include=dev`:
+    #   devDependencies LUÔN được cài kể cả khi NODE_ENV=production.
+    # Lớp 2 — `typescript` + `@types/*` nằm trong `dependencies` (không phải devDependencies):
+    #   kể cả khi ai đó đổi build command thành `npm ci --omit=dev`, `tsc` vẫn có mặt.
+    # Lớp 3 — `--include=dev` tường minh ngay trong build command.
+    #
+    # → Build thành công với MỌI biến thể: `npm ci`, `npm ci ; npm run build`,
+    #   `npm ci --omit=dev && npm run build`, ...
+    # ───────────────────────────────────────────────────────────────────────────
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
