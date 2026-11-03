@@ -1,0 +1,29 @@
+# Render Blueprint — Smart Study Scanner API
+# Deploy 1-click: https://render.com/deploy?repo=https://github.com/L02-BaKoTuDu/smart-study-scanner
+
+services:
+  - type: web
+    name: smart-study-scanner-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: MONGODB_URI
+        sync: false
+      - key: API_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: SERVER_URL
+        sync: false
+      - key: LOG_LEVEL
+        value: prod
