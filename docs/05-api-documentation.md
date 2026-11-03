@@ -431,7 +431,11 @@ npm run seed                 # nạp dữ liệu mẫu (4 môn, 5 slide, 22 keyw
 | `tests/integration/api.test.ts` | CRUD subject/slide/keyword, search, stats, health, phân quyền API key |
 | `tests/integration/swagger.contract.test.ts` | **Contract test**: đảm bảo spec khớp hành vi thật |
 
-CI (`.github/workflows/backend.yml`) chạy: `typecheck` → `test --coverage` → upload artifact → trigger deploy Render (auto deploy) → cron ping giữ server không bị cold-start.
+CI (`.github/workflows/backend.yml`) chạy: `npm ci` → `typecheck` → `build` → `test --coverage` → upload artifact → trigger deploy Render (auto deploy) → cron ping giữ server không bị cold-start.
+
+> **Lưu ý khi deploy lên Render:** build command phải là `npm ci --include=dev && npm run build`.
+> Render set `NODE_ENV=production` khiến `npm ci` bỏ qua `devDependencies` → không có `typescript` cục bộ → `tsc` resolve từ PATH global (TypeScript 7) → lỗi `TS5108: Option 'moduleResolution=node10' has been removed`.
+> Vì vậy `tsconfig.json` dùng `module: node16` (tương thích cả TS 5.x và 7.x, vẫn xuất CommonJS).
 
 ---
 

@@ -40,6 +40,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Build
+        run: npm run build
+
       - name: Run tests with coverage
         run: npm test
 
@@ -58,7 +61,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Render Deploy Hook
-        run: curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+        env:
+          # Đọc secret qua env (không interpolate trực tiếp vào shell) để tránh lỗi
+          # "curl: option : blank argument" khi secret chưa được cấu hình.
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::warning::Chưa cấu hình secret RENDER_DEPLOY_HOOK_URL — bỏ qua deploy. Render vẫn auto-deploy khi push main (autoDeploy: true trong render.yaml)."
+            exit 0
+          fi
+          echo "Đang gọi Render Deploy Hook..."
+          curl -fsSL -X POST "$RENDER_DEPLOY_HOOK_URL"
+          echo "Render Deploy Hook đã được gọi thành công."
 
   keep-alive:
     name: Keep Render service awake
@@ -66,4 +80,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping health endpoint
-        run: curl -fsSL "${{ secrets.RENDER_HEALTH_URL }}" || echo "Ping failed"
+        env:
+          RENDER_HEALTH_URL: ${{ secrets.RENDER_HEALTH_URL }}
+        run: |
+          if [ -z "$RENDER_HEALTH_URL" ]; then
+            echo "::warning::Chưa cấu hình secret RENDER_HEALTH_URL — bỏ qua ping keep-alive."
+            exit 0
+          fi
+          curl -fsSL "$RENDER_HEALTH_URL" > /dev/null && echo "Ping OK" || echo "Ping failed (service có thể đang cold-start)"

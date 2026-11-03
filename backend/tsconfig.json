@@ -1,8 +1,15 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "commonjs",
-    "moduleResolution": "node",
+    // `module`/`moduleResolution` = node16 (tương thích cả TypeScript 5.x và 7.x).
+    //
+    // ⚠️ LÝ DO KHÔNG DÙNG `moduleResolution: "node"` (node10):
+    // TypeScript 7 đã BỎ option `node10` → build fail với:
+    //   tsconfig.json(5,25): error TS5108: Option 'moduleResolution=node10' has been removed.
+    // `node16` vẫn hỗ trợ đầy đủ CommonJS (package.json có "type": "commonjs"),
+    // nên output JS y hệt `commonjs` + `node` cũ.
+    "module": "node16",
+    "moduleResolution": "node16",
     "lib": ["ES2022"],
     "outDir": "dist",
     "rootDir": "src",
@@ -12,7 +19,10 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "declaration": false,
-    "sourceMap": true
+    "sourceMap": true,
+    // ts-jest yêu cầu `isolatedModules` khi dùng module kind Node16/18/Next
+    // (nếu không sẽ in cảnh báo TS151002).
+    "isolatedModules": true
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "tests"]

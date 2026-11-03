@@ -38,7 +38,7 @@ npm run build && npm start   # build production rồi chạy
 | ----- | ---- |
 | Runtime | Node.js 20 LTS |
 | Framework | Express.js 4 |
-| Language | TypeScript 5 (CommonJS → ES2022) |
+| Language | TypeScript 5.9 (CommonJS → ES2022, `module: node16`) |
 | Database | MongoDB Atlas (Free tier) |
 | ODM | Mongoose 9 |
 | Validation | Zod 4 |
@@ -199,7 +199,25 @@ npm test
 
 Hoặc dùng **Blueprint**: Render tự đọc `backend/render.yaml` khi bấm "Apply".
 
-CI/CD (`.github/workflows/backend.yml`) sẽ chạy typecheck + test, rồi trigger deploy và ping giữ server khỏi cold-start.
+CI/CD (`.github/workflows/backend.yml`) sẽ chạy typecheck + build + test, rồi trigger deploy và ping giữ server khỏi cold-start.
+
+> ⚠️ **Quan trọng — `buildCommand` phải có `--include=dev`:**
+>
+> ```yaml
+> buildCommand: npm ci --include=dev && npm run build
+> ```
+>
+> Render set `NODE_ENV=production` → `npm ci` mặc định **bỏ qua `devDependencies`** → không có `typescript` cục bộ →
+> lệnh `tsc` resolve từ PATH global của Render (TypeScript 7.x) → build fail:
+> `error TS5108: Option 'moduleResolution=node10' has been removed`.
+>
+> `--include=dev` buộc npm cài `typescript` (đã pin `~5.9.3`) trong lúc build.
+
+### ⚠️ Vì sao `tsconfig.json` dùng `module: node16`?
+
+TypeScript 7 **đã bỏ** `moduleResolution: node10` (tức `node`/`node10`/`classic`). Config `node16`:
+- Hoạt động trên **cả TypeScript 5.x và 7.x** (đã verify cả hai).
+- Vẫn xuất **CommonJS** (vì `package.json` có `"type": "commonjs"`) → output JS y hệt config cũ.
 
 ---
 
