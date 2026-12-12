@@ -1,60 +1,68 @@
-# AI Assistance — Android CI
+# AI Assistance and Contribution Statement
 
-This statement covers `mobile/setup-android-ci` only. Tool: **OpenAI Codex**.
-Actual involvement: **L3 — Predominantly AI-Generated Work** for this initial CI
-implementation. No independent student implementation, review, or verification
-has been observed or is claimed; responsible student reviewers are not yet known.
+This disclosure covers mobile initialization and Sentry infrastructure on
+`mobile/integrate-sentry-sdk`, not the authorship of the entire assignment.
 
-| File | AI contribution | Student contribution / review |
+## Tool, involvement, and ownership
+
+Tool: **OpenAI Codex**. Actual involvement: **L3 — Predominantly AI-Generated Work**
+for this initial change. The agent generated code and documentation from the
+user's requirements. No substantial student implementation or independent human
+verification of these changes has been observed or is claimed.
+
+The user supplied requirements and reported installing/authenticating the Sentry
+CLI. Those inputs do not establish student review or ownership of this generated
+implementation. Responsible student maintainers have not yet been identified.
+
+| Files / activity | AI contribution | Student contribution and verification |
 | --- | --- | --- |
-| `.github/workflows/android-ci.yml` | Generated triggers, environment/tool setup, dependency checks/caches, quality gates, native release build, APK inspection, cleanup, and outcome-based summary. | Pending independent review and a real hosted run after prerequisites are available. |
-| `mobile/README.md` | Added the CI section, local reproduction instructions, security/cost behavior, verified limitations, and prerequisite explanation. | Pending independent review of commands and actual build evidence. |
-| `mobile/AI_ASSISTANCE.md` | Created this accurate CI-specific disclosure because no such file exists on the default branch. | Maintainers must retain/combine it with the initialization disclosure when that prerequisite is merged. |
+| `package.json`, `tsconfig.json`, `eslint.config.js` | Selected SDK-compatible baseline from official documentation and cached Expo compatibility data; generated TypeScript/lint setup. | Pending review and successful dependency installation. |
+| `App.tsx`, `index.ts` | Generated minimal screen, Expo registration, conditional Sentry initialization, privacy settings, and official root integration. | Pending review and debug/standalone device verification. |
+| `app.config.js`, `metro.config.js`, `eas.json` | Generated app identity, Expo plugin/Metro setup, release APK profiles, and build-only upload handling. | Pending account configuration, APK build, API 33 execution, event receipt, and source-map verification. |
+| `.env.example`, `.gitignore` | Generated placeholders and exclusions for credentials, native output, and build artifacts. | Pending security review by responsible maintainers. |
+| `README.md`, `AI_ASSISTANCE.md` | Generated setup instructions, known limitations, scope boundaries, and this statement. | Pending independent student review and report attribution. |
+| Dependency lockfile | Not fabricated. npm dependency and lockfile resolution were blocked. | A maintainer must generate and commit the real npm lockfile. |
 
-The user supplied the requirements and confirmed the remote repository. These
-inputs do not establish student authorship or independent review of generated CI.
+## Agent verification
 
-## Actual verification
+- Inspected repository structure, README files, Git remotes/default-branch tracking,
+  Sentry CLI skill, and Android CLI instructions.
+- Read current official Expo/Sentry documentation and Expo SDK 58's cached
+  dependency compatibility table. Kept supported compile/target defaults rather
+  than forcing API 33 for all SDK levels.
+- Confirmed Node 22.17.1 and npm 10.9.2 are available.
+- Attempted Git fetch/remote HEAD lookup, npm registry access, offline dependency
+  installation, and offline lockfile resolution. These failed due to network
+  restrictions or missing metadata; successful outcomes are not claimed.
+- Independently read the public GitHub API: default branch `main` and its current
+  commit match the cached branch base. Terminal Git access remains blocked.
+- Passed JavaScript config syntax parsing, TypeScript 6.0.3 syntax/transpilation
+  checks using a locally cached compiler, and static JSON/app/APK-profile checks.
+  These are not full TypeScript checking, Expo Doctor, or runtime verification.
+- Attempted typecheck, lint, Expo config/start, Expo-compatible Sentry installation,
+  native prebuild, Expo Doctor, and EAS APK build commands. Missing installed
+  executables or blocked package resolution prevented those checks from running.
+- Checked the Android SDK and `adb devices`; no device was connected. Android CLI
+  access failed on its cache lock.
+- Sentry CLI could not access its credential database in the sandbox. No received
+  Sentry event, dashboard evidence, or readable release stack trace is claimed.
+- Both a Git push dry run and the actual branch push could not connect to GitHub.
+  The GitHub CLI is unavailable;
+  no remote branch or PR is claimed. The user confirmed that the PR destination
+  is `L02-BaKoTuDu/smart-study-scanner`, with changes limited to `mobile/`.
+- Additional command outcomes are recorded in the README validation section as
+  executed. Instructions for a future check are not evidence of a passed check.
 
-- Inspected repository README/instructions, existing backend workflow, Git refs,
-  and the Expo/Sentry initialization on its separate branch before changing files.
-- Confirmed via public GitHub API that default branch `main` still matches
-  `714f3385cbd50303ff1d7e0430a8a0bab66e5c51`. Created the CI branch from that base;
-  did not merge or copy application initialization into this PR.
-- Inspected the cached Expo SDK 58.0.26 native template: Gradle Wrapper 9.4.1,
-  release JS bundling, and existing debug signing for release verification.
-- Consulted official GitHub Actions, runner-image, Gradle, Expo/Sentry documentation
-  and npm metadata for action/tool versions. Action references use release commit
-  SHAs; no CI execution success is inferred from documentation.
-- Passed YAML parsing, workflow structure/security assertions, Bash syntax checks
-  for all 14 run blocks, and embedded Python/JavaScript syntax checks.
-- Executed the actual cleanup script against isolated local fixtures: missing
-  output handled, temporary outputs removed, source/cache files preserved, tracked
-  files protected. No project source was used as a deletion fixture.
-- Executed the actual summary script against three outcome fixtures, verifying
-  Passed/Failed/Skipped/Not configured labels and separate cleanup/build failures.
-- Exercised the actual APK Bash verifier with mocked SDK tools and a fixture ZIP:
-  accepted minimum API 24 and the API 33 boundary; rejected API 34, invalid signing,
-  and empty output. Also checked the lockfile-diff guard after native preparation.
-  This does not verify a real Android APK, SDK tools, installation, or runtime.
-- Ran the real prerequisite check against this branch. It fails because the
-  base lacks `mobile/package.json`; no lockfile or installed Expo application is
-  available. No native build was possible.
-- `actionlint` and `shellcheck` are not installed; no full actionlint validation
-  or successful GitHub Actions run is claimed. Git fetch failed due to blocked
-  terminal access to GitHub.
+## Pending student review and verification
 
-## Pending student and maintainer work
+Students must review the generated code, explain technical decisions, correct any
+problems, perform meaningful independent implementation/review and testing,
+identify responsible members, and update this statement with work actually done.
+Do not relabel this initial contribution L2 without substantial student work.
+Include the disclosure in the final report's AI Usage and Contribution Statement
+as appropriate. This file does not certify compliance with authorship requirements.
 
-Complete the Expo/Sentry prerequisite and real npm lockfile on the base branch;
-then refresh this branch, resolve any README/disclosure conflicts, review the
-workflow, and run it on GitHub. Investigate actual dependency/Doctor/native build
-failures, confirm signing and metadata from a real APK, and inspect cleanup and
-summary logs. API 33 device runtime testing remains separate and is not introduced
-by this task.
-
-Students must explain the technical choices and record only work they actually
-perform, with responsible members and real evidence. Do not relabel this initial
-L3 change as student-authored or substantially student-modified without such work.
-Keep initialization and CI disclosures in the final report as applicable. No
-student contributions, successful builds, CI runs, or runtime results are invented.
+Outstanding evidence includes a real lockfile, TypeScript/lint/Expo checks,
+startup with and without DSN, a real Sentry issue, readable release stack traces,
+a standalone signed APK, and Android 13 installation/execution. Never invent
+student names, contributions, successful tests, builds, or monitoring results.

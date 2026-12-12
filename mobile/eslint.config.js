@@ -1,0 +1,19 @@
+const js = require('@eslint/js');
+const { defineConfig } = require('eslint/config');
+const globals = require('globals');
+const tseslint = require('typescript-eslint');
+
+module.exports = defineConfig([
+  { ignores: ['node_modules/**', '.expo/**', 'dist/**', 'android/**', 'ios/**'] },
+  js.configs.recommended,
+  tseslint.configs.recommended,
+  {
+    languageOptions: {
+      globals: { ...globals.node, __DEV__: 'readonly' },
+    },
+  },
+  {
+    files: ['*.config.js'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+]);
