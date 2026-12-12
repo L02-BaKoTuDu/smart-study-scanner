@@ -1,0 +1,259 @@
+name: Android CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android APK verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: mobile
+    env:
+      CI: 'true'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_SENTRY_DSN: ''
+      SENTRY_DSN: ''
+      SENTRY_AUTH_TOKEN: ''
+      SENTRY_DISABLE_AUTO_UPLOAD: 'true'
+
+    steps:
+      - name: Check out the PR merge commit or selected manual ref
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check mobile prerequisites
+        id: prerequisites
+        working-directory: .
+        run: |
+          for file in mobile/package.json mobile/package-lock.json mobile/tsconfig.json; do
+            if [[ ! -f "$file" ]]; then
+              echo "::error::Missing $file. Merge Expo/Sentry initialization and its npm lockfile first."
+              exit 1
+            fi
+          done
+          node <<'NODE'
+          const fs = require('node:fs');
+          const pkg = require('./mobile/package.json');
+          for (const name of ['expo', 'react-native', '@sentry/react-native']) {
+            if (!pkg.dependencies?.[name]) throw new Error(`Missing mobile dependency: ${name}`);
+          }
+          if (!pkg.scripts?.lint) throw new Error('Mobile lint script is not configured.');
+          const script = pkg.scripts?.['test:ci'] ? 'test:ci' : pkg.scripts?.test ? 'test' : 'none';
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `test_script=${script}\n`);
+          NODE
+
+      - name: Set up Node.js and npm download cache
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install locked mobile dependencies
+        id: dependencies
+        run: npm ci --include=dev
+
+      - name: Record installed Expo SDK
+        id: expo
+        run: |
+          node -e 'const fs=require("node:fs"); fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${require("expo/package.json").version}\n`);'
+
+      - name: TypeScript
+        id: typescript
+        run: |
+          if node -e 'process.exit(require("./package.json").scripts?.typecheck ? 0 : 1)'; then
+            npm run typecheck
+          else
+            npx --no-install tsc --noEmit
+          fi
+
+      - name: ESLint
+        id: lint
+        run: npm run lint
+
+      - name: Expo Doctor
+        id: doctor
+        # Pin the diagnostic tool without changing the application's lockfile.
+        run: npx --yes expo-doctor@1.21.9
+
+      - name: Existing automated tests
+        id: tests
+        if: ${{ success() && steps.prerequisites.outputs.test_script != 'none' }}
+        env:
+          TEST_SCRIPT: ${{ steps.prerequisites.outputs.test_script }}
+        # CI=true makes supported test runners non-interactive; no placeholder tests.
+        run: npm run "$TEST_SCRIPT"
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Record Java version
+        id: java
+        run: |
+          version=$(java -version 2>&1 | head -n 1)
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure Expo SDK 58 Android build tools
+        id: sdk
+        run: |
+          # Command-line tools and licenses are supplied by the hosted Ubuntu image.
+          command -v sdkmanager
+          sdkmanager --install 'platforms;android-37.0' 'build-tools;37.0.0'
+          test -x "$ANDROID_HOME/build-tools/37.0.0/aapt"
+          test -x "$ANDROID_HOME/build-tools/37.0.0/apksigner"
+
+      - name: Prepare the native Android project
+        id: prebuild
+        run: |
+          if git ls-files --error-unmatch android/gradlew >/dev/null 2>&1; then
+            echo 'Using the tracked Android project without regenerating it.'
+          elif [[ -d android ]]; then
+            echo '::error::Unexpected untracked android directory; refusing to overwrite native changes.'
+            exit 1
+          else
+            npx --no-install expo prebuild --platform android --no-install
+          fi
+          test -f android/gradle/wrapper/gradle-wrapper.jar
+          test -f android/gradle/wrapper/gradle-wrapper.properties
+          chmod +x android/gradlew
+          git diff --exit-code -- package-lock.json
+
+      - name: Set up Gradle dependency cache and validate the wrapper
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          # Save dependency/wrapper downloads only, never project outputs or build-cache.
+          gradle-home-cache-includes: |
+            caches/modules-2
+            wrapper/dists
+          cache-read-only: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork }}
+          validate-wrappers: true
+          dependency-graph: disabled
+          build-scan-publish: false
+          add-job-summary: never
+
+      - name: Build a standalone release APK
+        id: build
+        working-directory: mobile/android
+        # Expo's generated release variant uses its debug signing config for this
+        # verification build. No production signing configuration is modified.
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Verify the APK, Android 13 minimum SDK, and signature
+        id: apk
+        run: |
+          apk_dir=android/app/build/outputs/apk/release
+          test -d "$apk_dir"
+          mapfile -d '' -t apks < <(find "$apk_dir" -maxdepth 1 -type f -name '*.apk' -print0)
+          if [[ ${#apks[@]} -ne 1 ]]; then
+            echo '::error::Expected exactly one universal release APK.'
+            exit 1
+          fi
+          apk=${apks[0]}
+          test -s "$apk"
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          badging=$("$tools/aapt" dump badging "$apk")
+          min_sdk=$(sed -n "s/^sdkVersion:'\([0-9][0-9]*\)'.*/\1/p" <<< "$badging")
+          target_sdk=$(sed -n "s/^targetSdkVersion:'\([0-9][0-9]*\)'.*/\1/p" <<< "$badging")
+          [[ "$min_sdk" =~ ^[0-9]+$ && "$target_sdk" =~ ^[0-9]+$ ]]
+          size=$(stat -c '%s' "$apk")
+          printf 'min_sdk=%s\ntarget_sdk=%s\nsize_bytes=%s\n' "$min_sdk" "$target_sdk" "$size" >> "$GITHUB_OUTPUT"
+          printf 'APK: %s; minimum API: %s; target API: %s; bytes: %s\n' "$apk" "$min_sdk" "$target_sdk" "$size"
+          if (( min_sdk > 33 )); then
+            echo '::error::APK minimum SDK exceeds Android 13 / API 33.'
+            exit 1
+          fi
+          "$tools/apksigner" verify --verbose --print-certs "$apk"
+          # Release verification also requires the embedded JS bundle.
+          unzip -Z1 "$apk" | grep -Fx 'assets/index.android.bundle'
+
+      - name: Remove temporary Android build outputs
+        id: cleanup
+        if: always()
+        working-directory: .
+        run: |
+          python3 <<'PY'
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+
+          workspace = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          native = workspace / 'mobile' / 'android'
+          failures = []
+          for relative in ('mobile/android/app/build', 'mobile/android/build',
+                           'mobile/android/app/.cxx', 'mobile/android/.cxx'):
+              target = workspace / relative
+              try:
+                  if target.is_symlink() or not target.resolve().is_relative_to(native):
+                      raise RuntimeError('Unsafe or symlinked cleanup target')
+                  if not target.exists():
+                      continue
+                  tracked = subprocess.run(['git', 'ls-files', '--', relative],
+                                           cwd=workspace, check=True, capture_output=True, text=True)
+                  if tracked.stdout.strip():
+                      raise RuntimeError('Refusing to remove tracked files')
+                  shutil.rmtree(target)
+                  print(f'Removed {relative}')
+              except Exception as error:
+                  failures.append(f'{relative}: {error}')
+          if failures:
+              raise RuntimeError('; '.join(failures))
+          PY
+
+      - name: Summarize actual results
+        if: always()
+        working-directory: .
+        env:
+          STEP_RESULTS: ${{ toJSON(steps) }}
+          WORKFLOW_STATUS: ${{ job.status }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const steps = JSON.parse(process.env.STEP_RESULTS);
+          const labels = { success: 'Passed', failure: 'Failed', skipped: 'Skipped', cancelled: 'Cancelled' };
+          const outcome = (id) => labels[steps[id]?.outcome] || 'Skipped';
+          const value = (id, key) => steps[id]?.outputs?.[key] || 'Not available';
+          const rows = [
+            ['Workflow status at summary time', labels[process.env.WORKFLOW_STATUS] || process.env.WORKFLOW_STATUS],
+            ['Commit SHA (checked-out merge/ref)', process.env.GITHUB_SHA],
+            ['Node.js', process.version],
+            ['Java', value('java', 'version')],
+            ['Expo SDK (installed package)', value('expo', 'version')],
+            ['Prerequisites', outcome('prerequisites')],
+            ['Dependency installation', outcome('dependencies')],
+            ['TypeScript', outcome('typescript')],
+            ['ESLint', outcome('lint')],
+            ['Expo Doctor', outcome('doctor')],
+            ['Automated tests', steps.prerequisites?.outputs?.test_script === 'none' ? 'Not configured' : outcome('tests')],
+            ['Android project preparation', outcome('prebuild')],
+            ['Android build', outcome('build')],
+            ['APK metadata, embedded JS, and signing', outcome('apk')],
+            ['Minimum SDK', value('apk', 'min_sdk')],
+            ['Target SDK', value('apk', 'target_sdk')],
+            ['APK size (bytes)', value('apk', 'size_bytes')],
+            ['Cleanup', outcome('cleanup')],
+          ];
+          const escape = (s) => String(s).replace(/[\r\n|`<>]/g, ' ');
+          const table = rows.map(([key, result]) => `| ${escape(key)} | ${escape(result)} |`).join('\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `## Android build verification\n\n| Check | Result |\n| --- | --- |\n${table}\n\n` +
+            'APK metadata is not an Android 13 runtime test. No APK artifacts are uploaded.\n');
+          NODE
