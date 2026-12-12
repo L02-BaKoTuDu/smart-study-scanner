@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "installation": {
+    "cli": "vercel-labs/skills",
+    "cliVersion": "1.5.18",
+    "method": "project-local copy from reviewed Git clones using --agent codex --copy --yes",
+    "date": "2026-12-12",
+    "telemetryDisabled": true
+  },
+  "hashMethod": "SHA256 of sorted records: UTF-8 relative POSIX path + NUL + raw SHA256(content) digest + LF; normalize CRLF to LF for .md/.yaml/.yml/.txt, preserve binary bytes",
+  "sources": {
+    "expo": {
+      "repository": "https://github.com/expo/skills",
+      "revision": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f",
+      "license": "MIT",
+      "licenseFile": "licenses/expo-MIT.txt"
+    },
+    "callstack": {
+      "repository": "https://github.com/callstackincubator/agent-skills",
+      "revision": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "license": "MIT",
+      "licenseFile": "licenses/callstack-MIT.txt"
+    }
+  },
+  "skills": {
+    "expo-overview": {
+      "source": "expo",
+      "upstreamPath": "plugins/expo/skills/expo-overview",
+      "localPath": "skills/expo-overview",
+      "fileCount": 3,
+      "treeSha256": "d0827e3d6c89ea1ac73b68ef45b93e6c7132874a93d3b658066383d6ece14faa"
+    },
+    "expo-project-structure": {
+      "source": "expo",
+      "upstreamPath": "plugins/expo/skills/expo-project-structure",
+      "localPath": "skills/expo-project-structure",
+      "fileCount": 2,
+      "treeSha256": "015c820ea6a780d5c1ea98d940b9e4f463cb9eee51980edf7d299a28caad3786"
+    },
+    "expo-native-ui": {
+      "source": "expo",
+      "upstreamPath": "plugins/expo/skills/expo-native-ui",
+      "localPath": "skills/expo-native-ui",
+      "fileCount": 9,
+      "treeSha256": "3d794e3c3c659f4fb8b949722a69f9858485bbf3312f5f5d6ce6e000a2af51db"
+    },
+    "expo-design-system": {
+      "source": "expo",
+      "upstreamPath": "plugins/expo/skills/expo-design-system",
+      "localPath": "skills/expo-design-system",
+      "fileCount": 4,
+      "treeSha256": "89b7314aff105260bc962470be03dc178010dc2ecdc362d8bf7b58c4a1e03536"
+    },
+    "expo-router": {
+      "source": "expo",
+      "upstreamPath": "plugins/expo/skills/expo-router",
+      "localPath": "skills/expo-router",
+      "fileCount": 8,
+      "treeSha256": "8ab3206c11efeb23bfd6f543c0cf85ede75b1f4dd17dbc96bd439f6914f42349"
+    },
+    "expo-data-fetching": {
+      "source": "expo",
+      "upstreamPath": "plugins/expo/skills/expo-data-fetching",
+      "localPath": "skills/expo-data-fetching",
+      "fileCount": 4,
+      "treeSha256": "731e85f517cbc5967f4b1fc2d141d9542c87edf51417893ebd0894b422151e35"
+    },
+    "react-native-best-practices": {
+      "source": "callstack",
+      "upstreamPath": "skills/react-native-best-practices",
+      "localPath": "skills/react-native-best-practices",
+      "fileCount": 44,
+      "treeSha256": "d1eb38f9f34b1c00b655a25781ace5b1d1285ef9db348b98e03098d2b9d00233"
+    },
+    "react-native-testing": {
+      "source": "callstack",
+      "upstreamPath": "plugins/vendored/.agents/skills/react-native-testing",
+      "localPath": "skills/react-native-testing",
+      "fileCount": 4,
+      "treeSha256": "e2c585c23c009f0bca04362ab883ed21345abc5e1d6ecb41bc5a09d6ccdab343",
+      "originalRepository": "https://github.com/callstack/react-native-testing-library",
+      "originalRevision": null,
+      "originalRevisionNote": "Not recorded by the upstream vendor; exact installed snapshot is pinned by the Callstack revision and path.",
+      "vendorLockComputedHash": "7ffa231b9f3e4caefca0cc45de10871a0455968f9466c46d1f49ff95527cba28",
+      "licenseFile": "licenses/react-native-testing-library-MIT.txt"
+    },
+    "upgrading-react-native": {
+      "source": "callstack",
+      "upstreamPath": "skills/upgrading-react-native",
+      "localPath": "skills/upgrading-react-native",
+      "fileCount": 9,
+      "treeSha256": "0547e500fcc834ddeb29734bd6166b23bf51864a874b8a3f48d2d0c7e19ee017"
+    }
+  }
+}

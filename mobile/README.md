@@ -1,5 +1,23 @@
 # Smart Study Scanner — mobile
 
+## Agent Development
+
+Start with [AGENTS.md](AGENTS.md) for project context, feature-based
+Presentation/Domain/Data boundaries, task-to-skill routing, development workflows,
+testing, security and Assignment 3 AI disclosure rules. Project skills are normal
+Git-tracked files in [`.agents/skills/`](.agents/skills/): six project-specific
+skills and nine reviewed official Expo/Callstack skills, with supporting resources.
+
+Open `mobile/` in a supporting agent or explicitly ask it to read AGENTS.md and
+the relevant local SKILL.md. A new turn/session may be needed for automatic catalog
+discovery; universal client compatibility is not assumed. Load only relevant skills.
+
+For installation/update commands, exact upstream revisions, licenses, local-copy
+verification and separate Figma MCP setup, see [`.agents/README.md`](.agents/README.md).
+Update external skills through a reviewed, pinned, project-scoped CLI copy, not
+a global or blind update. Skills provide guidance; they do not install application
+libraries, configure a test stack, prove runtime behavior, or replace student review.
+
 Minimal Expo React Native TypeScript application for Assignment 3. This change provides project initialization, standalone Android APK configuration, and Sentry error-reporting infrastructure. Capture, OCR, search, authentication, storage, and other MVP features are not implemented.
 
 This is `mobile/` inside [L02-BaKoTuDu/smart-study-scanner](https://github.com/L02-BaKoTuDu/smart-study-scanner), not a separate Git repository. Run commands below from this directory.
