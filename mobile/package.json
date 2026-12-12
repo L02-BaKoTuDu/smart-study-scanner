@@ -1,0 +1,32 @@
+{
+  "name": "smart-study-scanner-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "doctor": "npx expo-doctor",
+    "config": "expo config --type public",
+    "build:apk": "npx eas-cli@latest build --platform android --profile apk"
+  },
+  "dependencies": {
+    "@sentry/react-native": "~8.28.0",
+    "expo": "~58.0.26",
+    "react": "19.3.0",
+    "react-native": "0.88.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "~10.0.1",
+    "@types/react": "~19.3.0",
+    "eslint": "~10.8.0",
+    "globals": "~17.9.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "~8.66.0"
+  },
+  "engines": {
+    "node": ">=22.13.0 <23 || >=24.3.0 <25 || >=26.0.0"
+  }
+}

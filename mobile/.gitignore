@@ -1,0 +1,36 @@
+# Dependencies and tool output
+node_modules/
+.expo/
+.expo-shared/
+dist/
+coverage/
+*.tsbuildinfo
+expo-env.d.ts
+*.log
+
+# Continuous Native Generation: regenerate with Expo, do not commit native output.
+/android/
+/ios/
+
+# Environment files; the example contains placeholders only.
+.env*
+!.env.example
+.env.sentry-build-plugin
+
+# Credentials and binary build artifacts
+credentials.json
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+*.apk
+*.aab
+*.ipa
+
+# Editor and operating-system output
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
