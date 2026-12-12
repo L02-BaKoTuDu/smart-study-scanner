@@ -66,3 +66,46 @@ Outstanding evidence includes a real lockfile, TypeScript/lint/Expo checks,
 startup with and without DSN, a real Sentry issue, readable release stack traces,
 a standalone signed APK, and Android 13 installation/execution. Never invent
 student names, contributions, successful tests, builds, or monitoring results.
+
+## Agent Skills and development guidelines — separate contribution
+
+Scope: `mobile/setup-agent-skills`. Tool: **OpenAI Codex**. Actual involvement is
+**L3 — Predominantly AI-Generated Work** for the new project guidance/custom skills.
+External skills retain their upstream authorship and are installed copies, not
+student- or AI-authored rewrites. Prior disclosure above remains intact.
+
+| Files / activity | Actual contribution | Student review / verification |
+| --- | --- | --- |
+| `mobile/AGENTS.md` | Codex authored context, registry/routing, architecture boundaries, full/short workflows, validation/security/academic rules, and explicit upstream qualifications. | Independent student review and ownership pending. |
+| Six custom `.agents/skills/*/SKILL.md` files | Codex authored spec-to-architecture, presentation-layer, domain-layer, data-layer, layered-testing and figma-to-react-native instructions. | Review against actual feature work and course requirements pending. |
+| Nine external skill directories | Official Skills CLI 1.5.18 copied reviewed Expo/Callstack Git sources at project scope, including references, metadata and assets; source content unchanged. | No student implementation of upstream content is claimed. |
+| `.agents/README.md`, `.agents/external-skills.json`, `.agents/licenses/` | Codex documented maintenance/provenance and preserved upstream MIT notices. | Maintainers must review updates and attribution. |
+| `mobile/README.md`, this statement | Codex added Agent Development and accurate disclosure sections. | Independent human review pending. |
+
+Known user actions: the user fetched repository refs and cloned the two official
+upstream repositories into the workspace cache to overcome the agent terminal's
+network restriction. These are source-transfer actions, not independent authorship,
+code review, or validation of generated guidelines. No student reviewer is named
+without evidence.
+
+Installed external names: `expo-overview`, `expo-project-structure`, `expo-native-ui`,
+`expo-design-system`, `expo-router`, `expo-data-fetching`,
+`react-native-best-practices`, `react-native-testing`, and `upgrading-react-native`.
+Testing is Callstack's vendored official RNTL skill; the upgrade skill resolves a
+required local reference without upgrading the app. Exact revisions,
+source paths, licenses and content digests are in `.agents/external-skills.json`.
+
+Verification performed: repository/base/configuration inspection; official upstream
+ownership/license and skill/resource inspection; actual local-source CLI listing
+and project-only copy installation; byte comparison of all 87 external resources;
+frontmatter/name/link/resource checks and project-only inventory; six hypothetical
+routing dry runs without feature implementation; Git-delivery/scope checks. The
+maintenance guide records detailed results and limits. No application feature,
+runtime dependency, Sentry configuration, CI workflow or test framework was changed.
+No application tests/build, Figma rendering, human approval or real-feature
+effectiveness is claimed from these documentation checks.
+
+Students must independently review the skills, understand the architecture, apply
+them to real tasks, execute applicable feature tests, and record their actual work.
+Do not reclassify this initial L3 guidance as independently student-authored or
+treat the skill framework as permission to outsource the assessed implementation.
