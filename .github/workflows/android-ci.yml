@@ -2,8 +2,18 @@ name: Android CI
 
 on:
   pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened]
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+    paths:
+      - 'mobile/**'
+      - '!mobile/docs/**'
+      - '!mobile/**/*.md'
+      - '!mobile/**/*.MD'
+      - '!mobile/**/*.txt'
   workflow_dispatch:
 
 permissions:

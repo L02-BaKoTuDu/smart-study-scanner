@@ -1,3 +1,4 @@
+
 name: Backend CI/CD
 
 on:
@@ -5,41 +6,53 @@ on:
     branches: [main]
     paths:
       - 'backend/**'
-      - '.github/workflows/backend.yml'
+      - '!backend/docs/**'
+      - '!backend/**/*.md'
+      - '!backend/**/*.MD'
+      - '!backend/**/*.txt'
+
   pull_request:
     paths:
       - 'backend/**'
+      - '!backend/docs/**'
+      - '!backend/**/*.md'
+      - '!backend/**/*.MD'
+      - '!backend/**/*.txt'
+
   schedule:
     - cron: '*/10 * * * *'
+
   workflow_dispatch:
 
 concurrency:
-  group: backend-${{ github.ref }}
+  group: backend-${{ github.event_name == 'schedule' && 'keep-alive' || github.ref }}
   cancel-in-progress: true
 
 jobs:
   test:
     name: Test & Coverage
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+
     defaults:
       run:
         working-directory: backend
+
     steps:
       - uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          # Pin theo `backend/.node-version` (Node 22 LTS) — khớp với `engines.node`
-          # trong package.json và với Node mà Render dùng.
+          # Pin theo backend/.node-version, khớp với
+          # engines.node và Node mà Render sử dụng.
           node-version-file: backend/.node-version
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
       - name: Install dependencies
-        # `--include=dev` là BẮT BUỘC: nếu runner có NODE_ENV=production, npm sẽ
-        # omit devDependencies → mất `typescript` + `@types/*` → typecheck/build fail
-        # (TS7016 / TS2591 / TS2584 / TS2339 / TS2740).
+        # Bao gồm devDependencies để đảm bảo
+        # TypeScript và các type definitions có sẵn.
         run: npm ci --include=dev
 
       - name: Typecheck
@@ -64,17 +77,18 @@ jobs:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
+
     steps:
       - name: Trigger Render Deploy Hook
         env:
-          # Đọc secret qua env (không interpolate trực tiếp vào shell) để tránh lỗi
-          # "curl: option : blank argument" khi secret chưa được cấu hình.
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+
         run: |
           if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
-            echo "::warning::Chưa cấu hình secret RENDER_DEPLOY_HOOK_URL — bỏ qua deploy. Render vẫn auto-deploy khi push main (autoDeploy: true trong render.yaml)."
+            echo "::warning::Chưa cấu hình secret RENDER_DEPLOY_HOOK_URL — bỏ qua deploy. Render vẫn auto-deploy nếu autoDeploy được bật."
             exit 0
           fi
+
           echo "Đang gọi Render Deploy Hook..."
           curl -fsSL -X POST "$RENDER_DEPLOY_HOOK_URL"
           echo "Render Deploy Hook đã được gọi thành công."
@@ -83,13 +97,18 @@ jobs:
     name: Keep Render service awake
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+
     steps:
       - name: Ping health endpoint
         env:
           RENDER_HEALTH_URL: ${{ secrets.RENDER_HEALTH_URL }}
+
         run: |
           if [ -z "$RENDER_HEALTH_URL" ]; then
             echo "::warning::Chưa cấu hình secret RENDER_HEALTH_URL — bỏ qua ping keep-alive."
             exit 0
           fi
-          curl -fsSL "$RENDER_HEALTH_URL" > /dev/null && echo "Ping OK" || echo "Ping failed (service có thể đang cold-start)"
+
+          curl -fsSL "$RENDER_HEALTH_URL" > /dev/null \
+            && echo "Ping OK" \
+            || echo "Ping failed (service có thể đang cold-start)"
