@@ -26,12 +26,12 @@ This is `mobile/` inside [L02-BaKoTuDu/smart-study-scanner](https://github.com/L
 
 | Item | Selected configuration |
 | --- | --- |
-| Expo | Stable SDK 58, `~58.0.26` |
-| React Native / React | `0.88.1` / `19.3.0`, matching this Expo release |
+| Expo | SDK 58, `~58.1.3`; lockfile resolves `58.1.3` |
+| React Native / React | `0.88.2` / `19.3.0`, verified by Expo's online compatibility check |
 | TypeScript | `~6.0.3`, strict mode, Expo base config |
 | Linting | ESLint flat config, recommended JavaScript/TypeScript rules |
-| Sentry | Official `@sentry/react-native`, `~8.28.0`, matching Expo's compatibility recommendation |
-| Package manager | npm |
+| Sentry | Official `@sentry/react-native ~8.28.0`; lockfile resolves `8.28.1`, JS core `10.75.2` |
+| Package manager | npm; committed npm-generated lockfile, version 3 |
 | Android application ID | `com.smartstudyscanner.mobile` |
 | Initial version / Android version code | `1.0.0` / `1` |
 
@@ -39,27 +39,27 @@ Expo SDK 58 defaults to **minSdkVersion 24**, **targetSdkVersion 36**, and **com
 
 Keep Expo's supported defaults. No `expo-build-properties` override or checked-in native project is needed. Actual installation/execution on Android 13 still requires a device test; this configuration is not evidence that such a test passed.
 
-These are selected dependency ranges, not a claim of successful installation. See the validation section.
+Installation and diagnostic results are recorded in [PR-01 evidence](docs/baseline-verification.md). APK metadata and runtime verification are separate gates.
 
 ## Prerequisites
 
 - Node.js 22.13+ on the 22.x line, or another version accepted by `package.json`; Node 22 LTS is recommended for consistency with the backend.
 - npm. The implementation environment has Node 22.17.1 and npm 10.9.2.
 - Cloud APK builds: Expo account, access to an EAS project, and network access to npm/Expo/EAS and required build services.
-- Local native development: Android Studio, SDK/build tools required by Expo SDK 58, an appropriate JDK, and an Android device/emulator. Windows supports `expo run:android`; EAS local builds require a supported macOS/Linux environment.
+- Local native builds: Android SDK platform 37, Build Tools 37.0.0, NDK 27.1.12297006, CMake 3.22.1 and JDK 17. The generated wrapper is Gradle 9.4.1. React Native's Gradle plugin requires a Java 17 compiler toolchain even when Gradle itself runs on newer Java; CI also selects Java 17. Windows supports the local Gradle build below.
 - Sentry verification: an active React Native project DSN and network access from the device to the ingest host.
 
 ## Dependency installation
 
-The initial dependency resolution is blocked in the implementation sandbox. On a machine with registry access:
+From `mobile/`, install exactly the resolved dependency tree:
 
 ```sh
-npm install
-npx expo install @sentry/react-native
+npm ci --include=dev
 npx expo install --check
+npx --yes expo-doctor@1.21.9
 ```
 
-The Expo installer selects the SDK-compatible Sentry version. Review its changes and **commit the npm-generated `package-lock.json` before merging**. Do not hand-write a lockfile or reuse an incomplete lockfile from another app. After the lockfile is committed, fresh checkouts should use `npm ci`.
+Use Expo CLI for intentional dependency changes, review the manifest/lockfile diff, and rerun compatibility checks. PR-01 corrected two actual online diagnostic failures within SDK 58: Expo `58.0.26` to `58.1.3` and RN `0.88.1` to `0.88.2`. No validation exclusions are configured. Sentry is already installed; do not install a second SDK.
 
 Dependencies intentionally exclude navigation, database, camera/OCR, state-management, and other future feature libraries.
 
@@ -92,6 +92,39 @@ Only placeholder values are in `.env.example`. `.env*`, generated native output,
 
 ## Standalone Android APK builds
 
+### Local baseline verification (no EAS account required)
+
+From `mobile/` in PowerShell, with the SDK/JDK already installed:
+
+```powershell
+# Set this to your existing JDK 17 directory, not a JRE.
+$env:JAVA_HOME = 'C:\path\to\jdk-17'
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:CI = '1'
+$env:EXPO_NO_TELEMETRY = '1'
+$env:EXPO_NO_DOTENV = '1'
+$env:EXPO_PUBLIC_SENTRY_DSN = ''
+$env:SENTRY_DSN = ''
+$env:SENTRY_AUTH_TOKEN = ''
+$env:SENTRY_DISABLE_AUTO_UPLOAD = 'true'
+npx --no-install expo prebuild --platform android --no-install
+if ($LASTEXITCODE -ne 0) { throw 'Prebuild failed' }
+.\android\gradlew.bat -p android assembleRelease --no-daemon --max-workers 2 -PreactNativeArchitectures=x86_64
+```
+
+The APK is generated at `android/app/build/outputs/apk/release/app-release.apk`.
+PR-01 built it successfully, inspected its signature/metadata/embedded bundle,
+and verified empty-DSN launch plus force-stop/relaunch on the existing API34
+emulator. See the exact SHA, screenshot and limits in the evidence record.
+
+The x86_64 build scopes the existing emulator baseline. Omit that architecture override for the broader default ABI build used by CI. Neither proves physical-device or API33 runtime behavior. Keep Expo's generated wrapper and supported SDK defaults; do not use a different cached Gradle version to avoid a download.
+
+The generated release variant uses its debug signing configuration for QA. It embeds JS/assets and does not require Metro or Expo Go. This is not the final production signing identity. Native output and APKs remain ignored; do not commit keys or binaries. This command suppresses dotenv loading and Sentry uploads without replacing the user's `.env`.
+
+### Optional EAS Cloud Build
+
+EAS account/project linkage is required only for this optional path, not for local Gradle or Android CI.
+
 1. Install dependencies and generate/commit the lockfile.
 2. Run `npx eas-cli@latest login` and select the correct Expo account.
 3. Link an existing EAS project or create one with `npx eas-cli@latest init`. This is a dynamic Expo config: if EAS asks to add `extra.eas.projectId`, put the actual UUID in `EAS_PROJECT_ID` in your ignored `.env.local`. Set the same non-secret value in the EAS build environment.
@@ -123,7 +156,7 @@ adb -s DEVICE_SERIAL install -r path/to/application.apk
 adb -s DEVICE_SERIAL shell monkey -p com.smartstudyscanner.mobile -c android.intent.category.LAUNCHER 1
 ```
 
-Confirm that the device reports `33`. Stop Metro, force-stop/relaunch the installed app, and confirm it still opens. Test one APK with an empty DSN and another with a real DSN. Keep the build ID, app version, device/API information, and screenshots as evidence. No APK or device execution result is claimed yet.
+Confirm that the device reports `33`. Force-stop/relaunch the standalone app and confirm it opens without Metro. Keep the build ID, app version, device/API information, and screenshots as evidence. PR-01 targets API34 only; API33 acceptance belongs to PR-20 and actual Sentry delivery/privacy verification to PR-18.
 
 ## Sentry infrastructure
 
@@ -178,30 +211,17 @@ npx expo prebuild --platform android --no-install
 
 ## Validation and outstanding work
 
-Implementation environment results (2026-12-12):
+Current PR-01 commands, resolved versions, source/lock hashes, native build and
+device results are in [baseline verification](docs/baseline-verification.md).
+That record supersedes the initial setup session's registry/credential/tool
+blockers. Sandbox failures were retried through approved execution; no global
+permission changes, tool reinstallations or credential rewrites were needed.
 
-- Existing mobile directory had only its planned README; no Expo application, configured package manager, contribution guide, or `AGENTS.md` was found. Backend is outside this change.
-- Branch `mobile/integrate-sentry-sdk` was created from cached `origin/main` at `714f3385cbd50303ff1d7e0430a8a0bab66e5c51`. Terminal fetch/remote HEAD lookup failed, but the public GitHub API independently confirmed default branch `main` and the same current commit during this task. No changes were made on `main`.
-- npm registry request failed with `EACCES`. Offline install and lockfile-only resolution failed with `ENOTCACHED` for required metadata. Successful dependency installation and a dependency lockfile are not claimed.
-- Sentry CLI is installed but cannot access its credential database (`EPERM`) from this sandbox. No authenticated project lookup, DSN, or received test event has been verified.
-- Android SDK exists with platform `android-37.0`. `adb devices` reported no connected devices. Android CLI failed to access its cache lock. No API 33 execution or standalone build is verified.
-- EAS account access, project linkage, and signing credentials are unavailable/unverified. See the final task report for commit, push, and PR status.
-
-| Check actually attempted | Result |
-| --- | --- |
-| `node --check` on app, Metro, and ESLint configuration | Passed JavaScript syntax parsing. |
-| TypeScript 6.0.3 `transpileModule` on `App.tsx` and `index.ts` | Passed syntax/transpilation using the locally cached compiler; **not** dependency-aware type checking. |
-| Parse package/EAS/TypeScript JSON; evaluate app config; assert matching app versions and release APK profile fields | Passed static checks; **not** Expo/EAS schema or native-build validation. |
-| `git diff --check` and source scan for credential patterns | Passed whitespace check; no credential-pattern matches in mobile source. |
-| `npm install` and offline install/lockfile-only attempts | Blocked: registry access `EACCES`, cached metadata `ENOTCACHED`. No lockfile generated. |
-| `npm run typecheck`, `npm run lint`, `npm run config`, `npm start` | Blocked: `tsc`, `eslint`, and `expo` executables unavailable because installation failed. |
-| `npm run doctor` | Blocked fetching `expo-doctor` (`EACCES`). |
-| Offline `npx expo install @sentry/react-native` and `npx expo prebuild --platform android --no-install` | Blocked resolving Expo CLI from cache (`ENOTCACHED`). |
-| `npm run build:apk` and offline non-interactive EAS build attempt | Blocked fetching/resolving EAS CLI (`EACCES` / `ENOTCACHED`), before account/build execution. |
-| `git push --dry-run` and `git push -u origin mobile/integrate-sentry-sdk` | Both blocked connecting to GitHub port 443; GitHub CLI `gh` is not installed. No PR was created. |
-| Empty/valid DSN runtime startup, real exception delivery, APK installation/execution on API 33 | Not verified; dependencies, usable Sentry access, EAS configuration, and an appropriate connected device are outstanding. |
-
-Maintainers must restore registry/GitHub access, generate and commit the real lockfile, rerun all checks, verify startup without a DSN and real Sentry delivery, link EAS, build/install an APK on API 33, and refresh/reconcile the default branch before merging. The user confirmed the PR destination is `L02-BaKoTuDu/smart-study-scanner`, with changes limited to `mobile/`.
+Tests are not configured yet (PR-02); no placeholder suite or test success is
+claimed. The application remains a scaffold. API33 runtime, actual Sentry
+delivery/monitoring privacy, OCR/features and final production signing remain
+separate later gates. EAS setup is optional for PR-01. Human review and matching
+CI must be recorded before merge.
 
 ## Mobile Developer responsibilities
 
