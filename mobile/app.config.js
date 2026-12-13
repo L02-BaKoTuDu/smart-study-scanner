@@ -3,6 +3,7 @@ const config = {
   name: 'Smart Study Scanner',
   slug: 'smart-study-scanner',
   version: '1.0.0',
+  scheme: 'smart-study-scanner',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   platforms: ['android'],
@@ -14,6 +15,10 @@ const config = {
   plugins: [
     ['expo-sqlite', { enableFTS: true }],
     'expo-asset',
+    'expo-router',
+    'expo-status-bar',
+    ['expo-font', { fonts: ['./assets/fonts/Inter_400Regular.ttf', './assets/fonts/Inter_600SemiBold.ttf', './assets/fonts/Inter_700Bold.ttf'] }],
+    'expo-image',
     [
       '@sentry/react-native/expo',
       {
@@ -26,9 +31,10 @@ const config = {
     ],
     './plugins/withPrivateDataBackup.js',
   ],
-  ...(process.env.EAS_PROJECT_ID
-    ? { extra: { eas: { projectId: process.env.EAS_PROJECT_ID } } }
-    : {}),
+  extra: {
+    automatedBuild: ['true', '1'].includes(process.env.CI || '') || process.env.NODE_ENV === 'test',
+    ...(process.env.EAS_PROJECT_ID ? { eas: { projectId: process.env.EAS_PROJECT_ID } } : {}),
+  },
 };
 
 module.exports = config;

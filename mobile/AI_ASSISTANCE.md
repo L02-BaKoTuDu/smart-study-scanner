@@ -254,3 +254,17 @@ The host checks and API34 public Save/restart evidence, pending CI and limits ar
 recorded in [library-save-verification.md](docs/library-save-verification.md).
 No Gallery/Camera product flow, OCR worker, physical power-loss durability or
 independent student review is claimed by this persistence foundation.
+
+## PR-07 — application shell and typed monitoring foundation
+
+Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work**. Codex
+implemented root composition/lifetime, Expo Router tabs, real Library read states,
+shared Figma tokens/assets/fonts and the fail-closed typed telemetry adapters.
+It aligned native peers to the installed Expo SDK and added a project-local
+Windows CMake staging workaround after observing real Ninja/AGP failures.
+
+Host checks passed168 tests in18 suites; the additional staging regression and
+related targeted suites passed37/37. Native build/device results are still pending
+at this source checkpoint. Current evidence and limitations are maintained in
+[shell-verification.md](docs/shell-verification.md). Real Sentry delivery/privacy
+and independent human review are not asserted.

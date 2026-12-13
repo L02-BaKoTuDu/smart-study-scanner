@@ -1,91 +1,61 @@
 import type { ReactNativeOptions } from '@sentry/react-native';
+import { createEntryMonitoring, type EntrySdk } from '../../src/bootstrap/createEntryMonitoring';
+import { monitoringPolicy } from '../../src/core/infrastructure/monitoring/monitoringPolicy';
 
-jest.mock('@sentry/react-native', () => ({ init: jest.fn(), wrap: jest.fn((component) => component) }));
-jest.mock('expo', () => ({ registerRootComponent: jest.fn() }));
-jest.mock('../../App', () => ({ __esModule: true, default: jest.fn(() => null) }));
+jest.mock('@sentry/react-native',() => ({ init:jest.fn(),wrap:jest.fn((component) => component),getClient:jest.fn(),logger:{ info:jest.fn(),warn:jest.fn() } }));
+jest.mock('expo',() => ({ registerRootComponent:jest.fn() }));
+jest.mock('expo-constants',() => ({ __esModule:true,default:{ expoConfig:{ extra:{} } } }));
+jest.mock('expo-router/entry',() => { jest.requireMock('expo').registerRootComponent('router-root'); return {}; });
 
-const originalDsn = process.env.EXPO_PUBLIC_SENTRY_DSN;
-const originalEnvironment = process.env.EXPO_PUBLIC_APP_ENV;
-
-afterEach(() => {
-  if (originalDsn === undefined) delete process.env.EXPO_PUBLIC_SENTRY_DSN;
-  else process.env.EXPO_PUBLIC_SENTRY_DSN = originalDsn;
-  if (originalEnvironment === undefined) delete process.env.EXPO_PUBLIC_APP_ENV;
-  else process.env.EXPO_PUBLIC_APP_ENV = originalEnvironment;
-});
-
-function loadEntry(dsn?: string, environment?: string, dev = false) {
-  if (dsn === undefined) delete process.env.EXPO_PUBLIC_SENTRY_DSN;
-  else process.env.EXPO_PUBLIC_SENTRY_DSN = dsn;
-  if (environment === undefined) delete process.env.EXPO_PUBLIC_APP_ENV;
-  else process.env.EXPO_PUBLIC_APP_ENV = environment;
-  Object.defineProperty(globalThis, '__DEV__', { value: dev, configurable: true, writable: true });
-  let loaded!: {
-    sdk: { init: jest.Mock<void, [ReactNativeOptions]>; wrap: jest.Mock };
-    register: jest.Mock;
-    app: unknown;
-  };
+const originalDsn=process.env.EXPO_PUBLIC_SENTRY_DSN;
+afterEach(() => { if (originalDsn===undefined) delete process.env.EXPO_PUBLIC_SENTRY_DSN; else process.env.EXPO_PUBLIC_SENTRY_DSN=originalDsn; });
+test.each([undefined,'',' \n\t ','https://public@example.invalid/1'])('entry registers Router exactly once and never initializes an unapproved/test client (%p)',(dsn) => {
+  if (dsn===undefined) delete process.env.EXPO_PUBLIC_SENTRY_DSN; else process.env.EXPO_PUBLIC_SENTRY_DSN=dsn;
   jest.isolateModules(() => {
-    const sdk = jest.requireMock('@sentry/react-native');
-    const register = jest.requireMock('expo').registerRootComponent;
-    const app = jest.requireMock('../../App').default;
+    const sdk=jest.requireMock('@sentry/react-native'), register=jest.requireMock('expo').registerRootComponent;
     jest.requireActual('../../index');
-    loaded = { sdk, register, app };
+    expect(sdk.init).not.toHaveBeenCalled(); expect(sdk.wrap).not.toHaveBeenCalled();
+    expect(register).toHaveBeenCalledTimes(1); expect(register).toHaveBeenCalledWith('router-root');
   });
-  return loaded;
+});
+
+function ready() {
+  const policy=monitoringPolicy({ mode:'monitoring-verification',dsn:' https://public@example.invalid/1 ',consent:true,privacyReady:true,accountReady:true,automated:false });
+  const init=jest.fn<void,[ReactNativeOptions]>(), info=jest.fn(), warn=jest.fn(), wrap=jest.fn((component) => component);
+  const sdk:EntrySdk={ init,logger:{ info,warn },wrap,getClient:() => ({ getOptions:() => ({ release:'verified-package@1+1' }),getSdkMetadata:() => ({ sdk:{ name:'sentry.javascript.react-native',version:'8.28.1' } }) }) };
+  return { policy,sdk,init,info,warn,wrap };
 }
-
-test.each([undefined, '', ' \n\t '])('missing/blank DSN (%p) never initializes or wraps Sentry', (dsn) => {
-  const { sdk, register, app } = loadEntry(dsn);
-  expect(sdk.init).not.toHaveBeenCalled();
-  expect(sdk.wrap).not.toHaveBeenCalled();
-  expect(register).toHaveBeenCalledTimes(1);
-  expect(register).toHaveBeenCalledWith(app);
+test('only a simulated fully approved boundary enables manual JS Logs and retains unrelated opt-outs',() => {
+  const s=ready(); createEntryMonitoring(s.policy,true,s.sdk);
+  expect(s.init).toHaveBeenCalledTimes(1);
+  const options=s.init.mock.calls[0][0];
+  expect(options).toMatchObject({ dsn:'https://public@example.invalid/1',environment:'monitoring-verification',sendDefaultPii:false,
+    enableAutoSessionTracking:false,enableAutoPerformanceTracing:false,enableUserInteractionTracing:false,enableCaptureFailedRequests:false,
+    enableLogs:true,logsOrigin:'js',enableAutoConsoleLogs:false,attachScreenshot:false,attachViewHierarchy:false,tracePropagationTargets:[],maxBreadcrumbs:0 });
+  expect(options.beforeBreadcrumb?.({ message:'private sentinel' },{})).toBeNull();
+  if (typeof options.integrations!=='function') throw new Error('Expected explicit integration filter');
+  expect(options.integrations([{ name:'Breadcrumbs' },{ name:'HttpContext' },{ name:'ConsoleLogs' },{ name:'NativeLogs' },{ name:'Dedupe' }])).toEqual([{ name:'Dedupe' }]);
 });
-
-test.each([
-  [false, undefined, 'production'],
-  [true, undefined, 'development'],
-  [false, 'monitoring-verification', 'monitoring-verification'],
-])('configured DSN uses the selected build environment', (dev, environment, expected) => {
-  const { sdk, register, app } = loadEntry(' https://public@example.invalid/1 ', environment, dev);
-  expect(sdk.init).toHaveBeenCalledTimes(1);
-  expect(sdk.init.mock.calls[0][0]).toMatchObject({ dsn: 'https://public@example.invalid/1', environment: expected });
-  expect(sdk.wrap).toHaveBeenCalledWith(app, {
-    touchEventBoundaryProps: { maxComponentTreeSize: 0, enableRageTapDetection: false, extractTextFromChildren: false },
-  });
-  expect(register).toHaveBeenCalledTimes(1);
+test('diagnostic hook removes private request/scope payloads',async () => {
+  const s=ready(); createEntryMonitoring(s.policy,true,s.sdk);
+  const options=s.init.mock.calls[0][0];
+  const event={ type:undefined,message:'Safe diagnostic',user:{ email:'sentinel@example.invalid' },request:{ url:'https://private.invalid/?q=sentinel' },extra:{ title:'private-title' },breadcrumbs:[{ message:'private-ocr' }] };
+  expect(await options.beforeSend?.(event,{})).toEqual({ type:undefined,message:'Safe diagnostic' });
 });
-
-test('retains opt-out defaults for automatic collection', () => {
-  const { sdk } = loadEntry('https://public@example.invalid/1');
-  const options = sdk.init.mock.calls[0][0];
-  expect(options).toMatchObject({
-    sendDefaultPii: false, enableAutoSessionTracking: false, enableAutoPerformanceTracing: false,
-    enableUserInteractionTracing: false, enableCaptureFailedRequests: false, enableLogs: false,
-    attachScreenshot: false, attachViewHierarchy: false, tracePropagationTargets: [], maxBreadcrumbs: 0,
-  });
-  expect(options.beforeBreadcrumb?.({ message: 'private sentinel' }, {})).toBeNull();
+test('log hook rejects unknown data and reconstructs approved metadata only',() => {
+  const s=ready(); createEntryMonitoring(s.policy,true,s.sdk);
+  const hook=s.init.mock.calls[0][0].beforeSendLog;
+  const attributes={ source:'gallery','sentry.environment':'monitoring-verification','sentry.release':'verified-package@1+1','sentry.sdk.name':'sentry.javascript.react-native','sentry.sdk.version':'8.28.1' };
+  expect(hook?.({ level:'info',message:'document.saved',attributes })).toEqual({ level:'info',message:'document.saved',attributes });
+  expect(hook?.({ level:'info',message:'document.saved',attributes:{ ...attributes,document_id:'private-sentinel' } })).toBeNull();
+  expect(hook?.({ level:'info',message:'document.saved',attributes:{ ...attributes,'sentry.environment':'evaluation' } })).toBeNull();
+  expect(hook?.({ level:'warn',message:'document.saved',attributes })).toBeNull();
 });
-
-test('removes private scope/request payloads before handing an event to the mocked SDK', () => {
-  const { sdk } = loadEntry('https://public@example.invalid/1');
-  const options = sdk.init.mock.calls[0][0];
-  const event = {
-    type: undefined,
-    message: 'Safe diagnostic', user: { email: 'sentinel@example.invalid' },
-    request: { url: 'https://private.invalid/?q=private-sentinel' },
-    extra: { title: 'private-title-sentinel' }, breadcrumbs: [{ message: 'private-ocr-sentinel' }],
-  };
-  const sanitized = options.beforeSend?.(event, {});
-  expect(sanitized).toEqual({ type: undefined, message: 'Safe diagnostic' });
-  expect(JSON.stringify(sanitized)).not.toContain('private-');
-});
-
-test('excludes automatic breadcrumb and HTTP context integrations', () => {
-  const { sdk } = loadEntry('https://public@example.invalid/1');
-  const integrations = sdk.init.mock.calls[0][0].integrations;
-  expect(typeof integrations).toBe('function');
-  if (typeof integrations !== 'function') throw new Error('Expected integration filter');
-  expect(integrations([{ name: 'Breadcrumbs' }, { name: 'Dedupe' }, { name: 'HttpContext' }])).toEqual([{ name: 'Dedupe' }]);
+test('unverified wire, SDK initialization failure and root-wrapper failure cannot break the app',() => {
+  const s=ready(), root=() => null;
+  expect(createEntryMonitoring(s.policy,false,s.sdk).wrapRoot(root)).toBe(root); expect(s.init).not.toHaveBeenCalled();
+  s.init.mockImplementationOnce(() => { throw new Error('private SDK failure'); });
+  expect(createEntryMonitoring(s.policy,true,s.sdk).wrapRoot(root)).toBe(root);
+  s.wrap.mockImplementationOnce(() => { throw new Error('wrap failure'); });
+  expect(createEntryMonitoring(s.policy,true,s.sdk).wrapRoot(root)).toBe(root);
 });

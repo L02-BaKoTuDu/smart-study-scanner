@@ -87,3 +87,23 @@ test('rejects cyclic imports with a useful path', () => {
   expect(result.stderr).toContain('Import cycle:');
   expect(result.stderr).toContain('a.ts');
 });
+
+test('checks root Router routes and permits only composition to build modules',() => {
+  const root=fixture({ 'app/index.tsx':"import '../test-support/Fake';",'test-support/Fake.ts':'export {};',
+    'src/features/library/module.ts':'export const createLibrary=() => ({});',
+    'src/bootstrap/createApplication.ts':"import { createLibrary } from '../features/library/module'; createLibrary();" });
+  const result=spawnSync(process.execPath,[script,'--root',root],{ encoding:'utf8' });
+  expect(result.status).toBe(1); expect(result.stderr).toContain('test/Fake'); expect(result.stderr).not.toContain('composition-only');
+});
+test('rejects application telemetry and bootstrap lookups in Domain',() => {
+  const root=fixture({ 'src/core/contracts/telemetry.ts':'export interface Telemetry {}',
+    'src/bootstrap/bindings.ts':'export const graph={};',
+    'src/features/library/domain/rule.ts':"import type { Telemetry } from '../../../core/contracts/telemetry'; import '../../../bootstrap/bindings'; export type Input=Telemetry;" });
+  const result=spawnSync(process.execPath,[script,'--root',root],{ encoding:'utf8' });
+  expect(result.status).toBe(1); expect(result.stderr).toContain('application telemetry'); expect(result.stderr).toContain('bootstrap lookup');
+});
+test('native UI can import an existing static asset while Domain cannot',() => {
+  const root=fixture({ 'assets/icon.svg':'<svg/>','src/shared/ui/icon.ts':"import icon from '../../../assets/icon.svg'; export { icon };",'src/features/library/domain/rule.ts':"import '../../../../assets/icon.svg';" });
+  const result=spawnSync(process.execPath,[script,'--root',root],{ encoding:'utf8' });
+  expect(result.status).toBe(1); expect(result.stderr).toContain('platform assets'); expect(result.stderr).not.toContain('Unresolved local');
+});

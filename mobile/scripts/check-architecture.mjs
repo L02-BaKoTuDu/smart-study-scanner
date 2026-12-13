@@ -49,6 +49,7 @@ export function checkArchitecture(rootDirectory) {
   }
   const files = [
     ...sourceFiles(path.join(root, 'src')),
+    ...sourceFiles(path.join(root, 'app')),
     ...['index.ts', 'index.tsx', 'App.tsx', 'App.ts'].map((name) => path.join(root, name)).filter(fs.existsSync),
   ];
   const graph = new Map();
@@ -60,7 +61,7 @@ export function checkArchitecture(rootDirectory) {
     const domain = /^src\/features\/[^/]+\/domain\//.test(from);
     const presentation = /^src\/features\/[^/]+\/presentation\//.test(from);
     const data = /^src\/features\/[^/]+\/data\//.test(from);
-    const composition = /^src\/app\/(bootstrap\/|composition(?:\.|\/))/.test(from) || from === 'App.tsx' ||
+    const composition = /^src\/app\/(bootstrap\/|composition(?:\.|\/))/.test(from) || /^src\/bootstrap\//.test(from) || from === 'App.tsx' ||
       /^src\/features\/[^/]+\/module\.ts$/.test(from);
     const edges = [];
     function fail(node, message) {
@@ -73,19 +74,23 @@ export function checkArchitecture(rootDirectory) {
         continue;
       }
       const name = specifier.text;
-      const resolvedName = ts.resolveModuleName(name, file, options, ts.sys).resolvedModule?.resolvedFileName;
+      const asset = name.startsWith('.') && /\.(png|jpe?g|svg|ttf|otf)$/.test(name) ? path.resolve(path.dirname(file), name) : undefined;
+      const resolvedName = ts.resolveModuleName(name, file, options, ts.sys).resolvedModule?.resolvedFileName || (asset && fs.existsSync(asset) ? asset : undefined);
       const resolved = resolvedName && path.resolve(resolvedName);
       const target = resolved && relative(resolved);
       const local = target && !target.startsWith('../') && !target.includes('/node_modules/') && !target.startsWith('node_modules/');
       if (domain && !local) fail(node, `Domain cannot depend on external/platform package "${name}".`);
+      if (domain && asset) fail(node, 'Domain cannot import platform assets.');
       if (!local) {
         if (name.startsWith('.') && !resolved) fail(node, `Unresolved local import "${name}".`);
         continue;
       }
       if (isTest(target)) fail(node, `Production cannot import test/Fake code (${target}).`);
-      if (domain && /\/(data|presentation|application)\/|^src\/(app|core\/infrastructure)\//.test(target)) {
+      if (domain && /\/(data|presentation|application)\/|^src\/(app|bootstrap|shared\/ui|core\/infrastructure)\//.test(target)) {
         fail(node, `Domain must remain independent of application/platform implementations (${target}).`);
       }
+      if (domain && target === 'src/core/contracts/telemetry.ts') fail(node, 'Domain cannot import application telemetry.');
+      if (feature && target.startsWith('src/bootstrap/')) fail(node, 'Features receive explicit dependencies; bootstrap lookup is forbidden.');
       if (presentation && /\/data\//.test(target)) fail(node, `Presentation cannot import a Data implementation (${target}).`);
       if (data && /\/presentation\//.test(target)) fail(node, `Data cannot import Presentation (${target}).`);
       if (from.startsWith('src/core/') && target.startsWith('src/features/')) {
@@ -94,7 +99,7 @@ export function checkArchitecture(rootDirectory) {
       if (/^src\/features\/[^/]+\/module\.ts$/.test(target) && !composition) {
         fail(node, `module.ts is composition-only (${target}).`);
       }
-      if (/^src\/features\/[^/]+\/ui\.ts$/.test(target) && !presentation && !from.startsWith('src/app/') && from !== 'App.tsx') {
+      if (/^src\/features\/[^/]+\/ui\.ts$/.test(target) && !presentation && !from.startsWith('src/app/') && !from.startsWith('app/') && from !== 'App.tsx') {
         fail(node, `ui.ts is UI-only (${target}).`);
       }
       const otherFeature = /^src\/features\/([^/]+)\/(.+)$/.exec(target);

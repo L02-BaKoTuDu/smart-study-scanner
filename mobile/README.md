@@ -257,6 +257,11 @@ screens and OCR processing arrive in their owning later PRs.
 
 ## Mobile Developer responsibilities
 
+PR-07 adds the application shell with Library/Subjects/Search tabs, real local
+read states and a typed, fail-closed monitoring foundation. See
+[shell verification](docs/shell-verification.md) for host/native evidence and
+remaining gates. Subject mutations and acquisition belong to later slices.
+
 Mobile Developers own MVP implementation and decisions about what to monitor: feature error handling, interaction tracking, business analytics/events, privacy policy, and any future optional Sentry products. They also own dependency updates, release version increments, device tests, credential maintenance, and release evidence. This change adds no backend monitoring, dashboards, business metrics, or application-specific events.
 
 ## References
