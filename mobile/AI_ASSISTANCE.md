@@ -268,3 +268,15 @@ related targeted suites passed37/37. Both native builds and API34 release shell,
 offline startup and large-text checks subsequently passed. Current evidence and limitations are maintained in
 [shell-verification.md](docs/shell-verification.md). Real Sentry delivery/privacy
 and independent human review are not asserted.
+
+## PR-08 — local subject management and browsing
+
+Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work**. Codex
+implemented Library-owned subject name rules, transactional CRUD/revision checks,
+bounded sorting, reusable editor/actions, subject document routes and tests. It
+inspected Figma frames/interactions and reused shared tokens/local assets.
+
+Actual host, native public-probe/restart and release UI evidence is recorded in
+[subject-management-verification.md](docs/subject-management-verification.md).
+The native fixture uses an explicitly controlled completed OCR record, not an
+OCR worker or recognition claim. Human/student review remains pending.

@@ -84,16 +84,24 @@ export class SqliteLibrary implements SaveRepository, LibraryQueries {
   }
   async subjects(input: Parameters<LibraryQueries['subjects']>[0] = {}): ReturnType<LibraryQueries['subjects']> {
     if (!input || typeof input !== 'object') return queryFailure();
-    const limit = input.limit ?? 30, after = input.after;
-    if (!sizeValid(limit) || (after && (typeof after.name !== 'string' || after.name.length > 480 || !isUuid(after.id)))) return queryFailure();
+    const limit = input.limit ?? 30, after = input.after,sort=input.sort ?? 'name-asc';
+    if (!sizeValid(limit) || !['name-asc','name-desc','created-asc','created-desc'].includes(sort)) return queryFailure();
+    const byName=sort.startsWith('name-'),asc=sort.endsWith('-asc'),column=byName ? 's.normalized_name' : 's.created_at',op=asc ? '>' : '<',direction=asc ? 'ASC' : 'DESC';
+    let cursor:string|number|undefined;
+    if(after) {
+      if(!isUuid(after.id)) return queryFailure();
+      if(sort==='name-asc') { if(!('name' in after)) return queryFailure(); cursor=after.name; }
+      else { if(!('sort' in after) || after.sort!==sort) return queryFailure(); cursor=after.value; }
+      if(byName ? typeof cursor!=='string' || cursor.length>480 : typeof cursor!=='number' || !Number.isSafeInteger(cursor) || cursor<0) return queryFailure();
+    }
     try {
-      const rows = await this.database.all<{ id: string; display_name: string; normalized_name: string; count: number; revision: number }>(
-        `SELECT s.id,s.display_name,s.normalized_name,s.revision,COUNT(d.id) AS count FROM subjects s LEFT JOIN documents d ON d.subject_id=s.id
-        ${after ? 'WHERE (s.normalized_name>? OR (s.normalized_name=? AND s.id>?))' : ''}
-        GROUP BY s.id ORDER BY s.normalized_name,s.id LIMIT ?`, after ? [after.name,after.name,after.id,limit+1] : [limit+1]);
+      const rows = await this.database.all<{ id: string; display_name: string; normalized_name: string; created_at:number; count: number; revision: number }>(
+        `SELECT s.id,s.display_name,s.normalized_name,s.created_at,s.revision,COUNT(d.id) AS count FROM subjects s LEFT JOIN documents d ON d.subject_id=s.id
+        ${after ? `WHERE (${column}${op}? OR (${column}=? AND s.id${op}?))` : ''}
+        GROUP BY s.id ORDER BY ${column} ${direction},s.id ${direction} LIMIT ?`, after ? [cursor!,cursor!,after.id,limit+1] : [limit+1]);
       const selected = rows.slice(0,limit), last = selected[selected.length-1];
       const items: SubjectSummary[] = selected.map((s) => Object.freeze({ id:s.id,displayName:s.display_name,count:s.count,revision:s.revision }));
-      return ok({ items, next: rows.length > limit ? { name:last.normalized_name,id:last.id } : null });
+      return ok({ items, next: rows.length > limit ? sort==='name-asc' ? { name:last.normalized_name,id:last.id } : { sort,value:byName ? last.normalized_name : last.created_at,id:last.id } : null });
     } catch (error) { return err(safeDatabaseFailure(error)); }
   }
   async uncategorizedCount(): Promise<Result<number, LibraryError>> {

@@ -14,7 +14,7 @@ async function open() {
   const database=await openSqlDatabase(name), writes=new WriteCoordinator();
   check((await migrateDatabase(database,writes)).ok);
   const files=new PrivateImageFiles(randomIds,root);
-  const library=createLibraryModule({ database,writes,files,now:Date.now });
+  const library=createLibraryModule({ database,writes,files,now:Date.now,ids:randomIds });
   return { database,writes,files,library };
 }
 async function draft(files: PrivateImageFiles) {
