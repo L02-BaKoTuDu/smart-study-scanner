@@ -1,0 +1,45 @@
+import type { DraftImageRef, StoredImageRef } from '../../../core/contracts/images';
+import type { Result } from '../../../core/contracts/result';
+import type { LibraryError } from './ocrWork';
+
+export type SaveInput = {
+  readonly id: string; readonly image: DraftImageRef; readonly title: string;
+  readonly subjectId: string | null; readonly source: 'gallery' | 'camera'; readonly capturedAt?: number;
+};
+export type Document = {
+  readonly id: string; readonly title: string; readonly subjectId: string | null;
+  readonly image: StoredImageRef; readonly imageBytes: number; readonly imageRevision: number;
+  readonly source: 'gallery' | 'camera'; readonly capturedAt: number | null;
+  readonly createdAt: number; readonly updatedAt: number; readonly revision: number;
+};
+export type DocumentDetail = Document & {
+  readonly subjectName: string | null;
+  readonly ocrState: 'pending' | 'processing' | 'completed' | 'no_text' | 'failed';
+  readonly ocrText: string | null;
+};
+export type SaveResult = { readonly document: Document; readonly disposition: 'created' | 'replayed' };
+export type SaveReceipt = { readonly identity: string; readonly disposition: 'saved' | 'deleted' };
+export interface DocumentCommands {
+  save(input: SaveInput): Promise<Result<SaveResult, LibraryError>>;
+  getSaveOutcome(id: string): Promise<Result<'absent' | 'saved' | 'deleted', LibraryError>>;
+}
+export type DocumentScope = { readonly kind: 'all' | 'uncategorized' } | { readonly kind: 'subject'; readonly id: string };
+export type DocumentCursor = { readonly date: number; readonly id: string };
+export type DocumentPage = { readonly items: readonly DocumentDetail[]; readonly next: DocumentCursor | null };
+export type SubjectSummary = { readonly id: string; readonly displayName: string; readonly count: number; readonly revision: number };
+export type SubjectCursor = { readonly name: string; readonly id: string };
+export interface LibraryQueries {
+  get(id: string): Promise<Result<DocumentDetail, LibraryError>>;
+  list(input: { readonly scope: DocumentScope; readonly limit?: number; readonly after?: DocumentCursor }): Promise<Result<DocumentPage, LibraryError>>;
+  subjects(input?: { readonly limit?: number; readonly after?: SubjectCursor }): Promise<Result<{ readonly items: readonly SubjectSummary[]; readonly next: SubjectCursor | null }, LibraryError>>;
+  uncategorizedCount(): Promise<Result<number, LibraryError>>;
+}
+export interface SaveRepository {
+  serialize<T>(work: () => Promise<T>): Promise<T>;
+  receipt(id: string): Promise<SaveReceipt | null>;
+  document(id: string): Promise<Document | null>;
+  commit(document: Document, identity: string): Promise<Result<void, LibraryError>>;
+  isImageReferenced(key: string): Promise<boolean>;
+  queueCleanup(key: string, now: number): Promise<void>;
+  publish(): void;
+}

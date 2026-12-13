@@ -241,3 +241,16 @@ and the normal release APK cold-started successfully. Both local native builds
 passed. Codex also corrected generated-output fingerprint instability and Windows
 Jest directory exclusion after observing them in real execution; a regression
 test distinguishes generated outputs from actual native-source changes.
+
+## PR-06 — public document Save and local read model
+
+Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work**. Codex
+implemented the pure Save validation/receipt protocol, transaction repository,
+bounded read/count queries, public composition and explicit native verification
+actions. It wrote real host SQLite fault-injection tests with controlled file
+doubles and reused the compatible isolated debug APK for real native Save probes.
+
+The host checks and API34 public Save/restart evidence, pending CI and limits are
+recorded in [library-save-verification.md](docs/library-save-verification.md).
+No Gallery/Camera product flow, OCR worker, physical power-loss durability or
+independent student review is claimed by this persistence foundation.
