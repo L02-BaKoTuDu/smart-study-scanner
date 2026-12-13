@@ -29,6 +29,22 @@ The task owner approved these policies for PR-06–10:
 - Browse date uses capturedAt when present, otherwise saved/created time. The
   saved time is retained separately; calendar presentation uses device-local time.
 
-H-NATIVE remains an evidence-based decision at the OCR spike. Search semantics,
+Search semantics,
 batch scope, Catalog UX and final signing/API33 decisions belong to later owning
 PRs; this record does not silently resolve them.
+
+## H-NATIVE — implementation route approved; native verification pending
+
+The task owner explicitly approved the local Expo Module proposal for PR-04 on
+2026-12-13. Exact published wrapper5.0.1 was inspected: its Gradle script refers
+to an absent legacy Expo core script, and its Kotlin code creates recognizers
+without closing them. These are source findings, not a claimed wrapper benchmark
+or successful compilation. The wrapper was not installed or patched.
+
+The approved fallback uses the existing Expo Modules toolchain, a small Kotlin
+bridge and pinned bundled Latin `com.google.mlkit:text-recognition:16.0.1`.
+It accepts app-private file inputs, processes off the UI thread, returns text and
+safe error codes, and closes each recognizer. No cloud/model download, SDK downgrade
+or New Architecture disablement. PR-04 must still prove actual builds and API34
+offline/native behavior; production activation remains PR-16. This approval does
+not substitute for technical verification or independent human code review.

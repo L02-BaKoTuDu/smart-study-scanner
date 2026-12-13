@@ -9,8 +9,10 @@ const config = {
   android: {
     package: 'com.smartstudyscanner.mobile',
     versionCode: 1,
+    allowBackup: false,
   },
   plugins: [
+    ['expo-sqlite', { enableFTS: true }],
     [
       '@sentry/react-native/expo',
       {
@@ -21,6 +23,7 @@ const config = {
         disableAutoUpload: !process.env.SENTRY_AUTH_TOKEN,
       },
     ],
+    './plugins/withPrivateDataBackup.js',
   ],
   ...(process.env.EAS_PROJECT_ID
     ? { extra: { eas: { projectId: process.env.EAS_PROJECT_ID } } }

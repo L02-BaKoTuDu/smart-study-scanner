@@ -235,6 +235,11 @@ verification app. See [OCR contract evidence](docs/ocr-contract-verification.md)
 for commands, production exclusion guards and actual native verification status.
 It does not activate production OCR or implement Library persistence.
 
+PR-05 adds the SQLite/FTS and app-private image foundation; see
+[storage verification](docs/storage-foundation-verification.md) for host/native
+checks and restart evidence. Host SQL backup tests require Node22.16+ (or the
+declared compatible24/26 ranges); this session used the existing Node22.17.1.
+
 The application remains a scaffold. API33 runtime, actual Sentry
 delivery/monitoring privacy, OCR/features and final production signing remain
 separate later gates. EAS setup is optional for PR-01. Human review and matching
