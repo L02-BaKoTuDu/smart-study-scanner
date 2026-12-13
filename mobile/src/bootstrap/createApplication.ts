@@ -3,14 +3,14 @@ import { WriteCoordinator } from '../core/infrastructure/database/WriteCoordinat
 import { PrivateImageFiles } from '../core/infrastructure/files/PrivateImageFiles';
 import { randomIds } from '../core/infrastructure/randomIds';
 import { createLibraryModule } from '../features/library/module';
-import type { DocumentCommands, LibraryQueries } from '../features/library';
+import type { DocumentCommands, LibraryQueries, SubjectCommands, SubjectQueries } from '../features/library';
 import type { Telemetry } from '../core/contracts/telemetry';
 import { monotonicClock } from '../core/infrastructure/monitoring/monotonicClock';
 import type { ReadableImages } from '../shared/ui/ReadableImages';
 import { err, ok } from '../core/contracts/result';
 
 export type ApplicationGraph = {
-  readonly library: { readonly commands: DocumentCommands; readonly queries: LibraryQueries; readonly subscribe: (listener: () => void) => () => void };
+  readonly library: { readonly commands: DocumentCommands; readonly queries: LibraryQueries; readonly subjects:SubjectCommands; readonly subjectQueries:SubjectQueries; readonly subscribe: (listener: () => void) => () => void };
   readonly telemetry: Telemetry;
   readonly monotonic: typeof monotonicClock;
   readonly images: ReadableImages;
@@ -22,7 +22,7 @@ export async function createApplication(telemetry: Telemetry): Promise<Applicati
   if (!opened.ok) throw new Error('Library startup unavailable');
   try {
     const files=new PrivateImageFiles(randomIds);
-    const library=createLibraryModule({ database:opened.value,writes,files,now:Date.now });
+    const library=createLibraryModule({ database:opened.value,writes,files,now:Date.now,ids:randomIds });
     let disposed=false;
     const images: ReadableImages={ async lease(image) { try { return ok(await files.lease(image)); } catch { return err({ code:'FileUnavailable' }); } } };
     return Object.freeze({ library,telemetry,monotonic:monotonicClock,images,async dispose() {

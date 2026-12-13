@@ -4,6 +4,7 @@ import { runOcrSmoke } from './runOcrSmoke';
 import { runStorageSmoke, verifyStorageRestart } from './runStorageSmoke';
 import { prepareNativeOcrFixtures, runNativeOcrSmoke } from './runNativeOcrSmoke';
 import { runSaveSmoke, runSaveRestartSmoke } from './runSaveSmoke';
+import { runSubjectSmoke,runSubjectRestartSmoke } from './runSubjectSmoke';
 
 export function VerificationApp() {
   const [result, setResult] = useState('Ready');
@@ -55,6 +56,11 @@ export function VerificationApp() {
     } catch { setResult('FAIL: public Save check'); }
     finally { setBusy(false); }
   }
+  async function subjects(restart:boolean) {
+    setBusy(true); setResult('Running public Subject checks...');
+    try { const outcome=await (restart ? runSubjectRestartSmoke() : runSubjectSmoke()); setResult(`PASS public Subjects ${restart ? 'restart ' : ''}${outcome.passed}/${outcome.total} (native)`); }
+    catch { setResult('FAIL: public Subjects check'); } finally { setBusy(false); }
+  }
   return <ScrollView contentContainerStyle={styles.root}>
     <Text accessibilityRole="header" style={styles.title}>Verification • Fake OCR</Text>
     <Text>Debug test app • App telemetry off • Native OCR only by explicit probe</Text>
@@ -65,6 +71,8 @@ export function VerificationApp() {
     <Button title="Run native OCR checks" disabled={busy || !ocrPrepared} onPress={() => nativeOcr(false)} />
     <Button title="Run public Save checks" disabled={busy} onPress={() => save(false)} />
     <Button title="Verify Save after restart" disabled={busy} onPress={() => save(true)} />
+    <Button title="Run public Subject checks" disabled={busy} onPress={() => subjects(false)} />
+    <Button title="Verify Subjects after restart" disabled={busy} onPress={() => subjects(true)} />
     <Text accessibilityRole="alert">{result}</Text>
   </ScrollView>;
 }

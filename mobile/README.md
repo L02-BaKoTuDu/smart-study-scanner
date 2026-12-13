@@ -255,6 +255,11 @@ contracts. Its real/mocked fault scenarios and public native probe evidence are
 in [Library Save verification](docs/library-save-verification.md). Product acquisition
 screens and OCR processing arrive in their owning later PRs.
 
+PR-08 adds persistent local subject create/rename/delete, Unicode name validation,
+Name/Created sorting, derived counts and subject/Uncategorized browsing. Deleting
+a subject keeps its documents, images and OCR. See
+[subject management evidence](docs/subject-management-verification.md).
+
 ## Mobile Developer responsibilities
 
 PR-07 adds the application shell with Library/Subjects/Search tabs, real local
