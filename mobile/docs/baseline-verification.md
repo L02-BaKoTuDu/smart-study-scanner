@@ -13,7 +13,9 @@ separate from this local verification snapshot.
 - Only runtime dependency changes: Expo `~58.0.26` -> `~58.1.3` and React Native
   `0.88.1` -> `0.88.2`. Both were required by online Expo compatibility/Doctor
   results, then installed through the project's Expo CLI. SDK family stays 58.
-- `App.tsx`, `index.ts`, app/Metro configuration and CI workflow are unchanged.
+- `App.tsx`, `index.ts` and app/Metro configuration are unchanged. The initial
+  baseline commit preserved CI; the subsequent hosted-run prerequisite correction
+  is recorded below and does not change the tested runtime inputs.
 - Pre-existing architecture/monitoring changes and root `HANDOFF.md` are preserved
   outside the PR-01 commit. The ignored local plan is updated separately.
 
@@ -157,3 +159,32 @@ Sentry delivery/privacy remain unverified and are not proved by this baseline.
   PR's current checks for the exact pushed commit/merge SHA.
 - Independent human review: pending; no student approval claimed.
 - No automatic merge or production distribution.
+
+## Hosted CI follow-up — 2026-12-13
+
+The baseline was committed as `a0e6c621f4ad8119d01c6c7804b87bb8c80cd834` and
+opened in [PR #5](https://github.com/L02-BaKoTuDu/smart-study-scanner/pull/5).
+GitHub records that PR as merged by `nguyen2966` at 02:16:59 UTC; the agent did
+not merge it. Merge commit: `2e6579187b974816b40a181a4eef282418aa9b6b`.
+This observed merge does not imply an independent student review or passing CI.
+
+[Android CI run 49055343734](https://github.com/L02-BaKoTuDu/smart-study-scanner/actions/runs/49055343734)
+**Failed** at `Ensure Expo SDK 58 Android build tools`: `command -v sdkmanager`
+exited 1. Locked install, TypeScript, ESLint and Doctor had all passed on Ubuntu;
+Prebuild/native build/APK checks were skipped after the SDK prerequisite failure.
+Cleanup and summary still ran. The runner image was ubuntu24/20261129.29.1.
+
+The [matching image inventory](https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md)
+lists Android command-line tools and the SDK root. The existing SDK step now
+resolves sdkmanager on PATH or under that root's latest/versioned cmdline-tools
+directory, exports SDK roots/PATH for later steps, and calls the resolved tool
+with an explicit SDK root. Missing tools still fail with a clear error. SDK
+versions, build/verification gates, path filters, caching, upload suppression,
+cleanup and permissions are preserved; no action or workflow is added.
+
+Local validation: workflow parsed with installed js-yaml, Bash syntax passed,
+and Git Bash fixtures passed for missing PATH/versioned tool directories, an SDK
+root containing spaces, ANDROID_SDK_ROOT fallback, an existing PATH tool and
+missing-tool failure. SDK commands were stubbed in these shell checks; they are
+not a hosted Android installation/build result. Hosted verification of this
+correction is pending the follow-up PR run.
