@@ -2,6 +2,7 @@
 node_modules/
 .expo/
 .expo-shared/
+.verification/
 dist/
 coverage/
 *.tsbuildinfo
