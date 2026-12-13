@@ -220,3 +220,24 @@ actual API34 debug build and8/8 native storage smoke result. Current evidence,
 later verification updates and limits are in
 [storage-foundation-verification.md](docs/storage-foundation-verification.md).
 Physical low-storage/power loss and independent student review are not asserted.
+
+## PR-04 — bundled native OCR adapter
+
+Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work**. Codex
+reviewed the exact wrapper release, proposed the local Expo Module fallback and,
+after explicit user approval, implemented the Kotlin bridge, lazy TypeScript
+adapter, synthetic fixture generator and isolated native probes. It added tests
+for adapter failures/cancellation/disposal and accidental native access in Fake
+flows. The existing normal application does not activate the adapter.
+
+Host checks passed102 tests, strict typechecking, lint and architecture/production
+guards. Actual native evidence and remaining gates are maintained in
+[native-ocr-verification.md](docs/native-ocr-verification.md). Host doubles do not
+establish real recognition, model quality or device resource behavior. No
+independent student implementation or review is asserted.
+
+Actual API34 checks passed8/8 on the real bundled native adapter with radios off,
+and the normal release APK cold-started successfully. Both local native builds
+passed. Codex also corrected generated-output fingerprint instability and Windows
+Jest directory exclusion after observing them in real execution; a regression
+test distinguishes generated outputs from actual native-source changes.

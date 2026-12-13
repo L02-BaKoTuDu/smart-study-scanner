@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { Button, StyleSheet, Text, View } from 'react-native';
 import { runOcrSmoke } from './runOcrSmoke';
 import { runStorageSmoke, verifyStorageRestart } from './runStorageSmoke';
+import { prepareNativeOcrFixtures, runNativeOcrSmoke } from './runNativeOcrSmoke';
 
 export function VerificationApp() {
   const [result, setResult] = useState('Ready');
   const [busy, setBusy] = useState(false);
+  const [ocrPrepared, setOcrPrepared] = useState(false);
   async function run() {
     setBusy(true);
     try {
@@ -25,12 +27,32 @@ export function VerificationApp() {
     }
     finally { setBusy(false); }
   }
+  async function nativeOcr(prepare: boolean) {
+    setBusy(true);
+    if (prepare) setOcrPrepared(false);
+    setResult(prepare ? 'Preparing local synthetic fixtures...' : 'Running native OCR checks...');
+    try {
+      if (prepare) {
+        const outcome = await prepareNativeOcrFixtures();
+        setOcrPrepared(true);
+        setResult(`PASS fixtures ${outcome.passed}/${outcome.total} (local)`);
+      } else {
+        const outcome = await runNativeOcrSmoke();
+        setResult(`PASS native OCR ${outcome.passed}/${outcome.total}; chars ${outcome.englishChars}/${outcome.vietnameseChars}; median ${outcome.medianMs}ms`);
+      }
+    } catch (error) {
+      const step = error instanceof Error && /^(NativeOcrProbe[1-8]|NativeOcrFixturesUnavailable)$/.test(error.message) ? error.message : 'check';
+      setResult(`FAIL: native OCR ${step}`);
+    } finally { if (!prepare) setOcrPrepared(false); setBusy(false); }
+  }
   return <View style={styles.root}>
     <Text accessibilityRole="header" style={styles.title}>Verification • Fake OCR</Text>
-    <Text>Debug test app • No telemetry • No native OCR</Text>
+    <Text>Debug test app • App telemetry off • Native OCR only by explicit probe</Text>
     <Button title="Run OCR contract checks" disabled={busy} onPress={run} />
     <Button title="Run native storage checks" disabled={busy} onPress={() => storage(false)} />
     <Button title="Verify storage after restart" disabled={busy} onPress={() => storage(true)} />
+    <Button title="Prepare native OCR fixtures" disabled={busy} onPress={() => nativeOcr(true)} />
+    <Button title="Run native OCR checks" disabled={busy || !ocrPrepared} onPress={() => nativeOcr(false)} />
     <Text accessibilityRole="alert">{result}</Text>
   </View>;
 }

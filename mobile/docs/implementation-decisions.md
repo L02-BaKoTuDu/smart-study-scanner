@@ -33,7 +33,7 @@ Search semantics,
 batch scope, Catalog UX and final signing/API33 decisions belong to later owning
 PRs; this record does not silently resolve them.
 
-## H-NATIVE — implementation route approved; native verification pending
+## H-NATIVE — implementation route approved; API34 component verified
 
 The task owner explicitly approved the local Expo Module proposal for PR-04 on
 2026-12-13. Exact published wrapper5.0.1 was inspected: its Gradle script refers
@@ -48,3 +48,8 @@ safe error codes, and closes each recognizer. No cloud/model download, SDK downg
 or New Architecture disablement. PR-04 must still prove actual builds and API34
 offline/native behavior; production activation remains PR-16. This approval does
 not substitute for technical verification or independent human code review.
+
+PR-04 subsequently built debug and normal release APKs, passed8/8 real API34
+offline component probes and verified normal release startup. Details and limits
+are in [native OCR verification](native-ocr-verification.md). Production activation,
+real-image quality/API33 checks and independent human review remain separate.

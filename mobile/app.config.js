@@ -13,6 +13,7 @@ const config = {
   },
   plugins: [
     ['expo-sqlite', { enableFTS: true }],
+    'expo-asset',
     [
       '@sentry/react-native/expo',
       {
