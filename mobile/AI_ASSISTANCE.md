@@ -1,7 +1,9 @@
 # AI Assistance and Contribution Statement
 
-This disclosure covers mobile initialization and Sentry infrastructure on
-`mobile/integrate-sentry-sdk`, not the authorship of the entire assignment.
+This disclosure records separate mobile contributions, not the authorship of the
+entire assignment. The initialization sections below are historical results for
+`mobile/integrate-sentry-sdk`; the PR-01 section records the later baseline work
+and supersedes its installation/tool-access blockers.
 
 ## Tool, involvement, and ownership
 
@@ -23,7 +25,7 @@ implementation. Responsible student maintainers have not yet been identified.
 | `README.md`, `AI_ASSISTANCE.md` | Generated setup instructions, known limitations, scope boundaries, and this statement. | Pending independent student review and report attribution. |
 | Dependency lockfile | Not fabricated. npm dependency and lockfile resolution were blocked. | A maintainer must generate and commit the real npm lockfile. |
 
-## Agent verification
+## Agent verification — historical initialization session
 
 - Inspected repository structure, README files, Git remotes/default-branch tracking,
   Sentry CLI skill, and Android CLI instructions.
@@ -62,8 +64,9 @@ Do not relabel this initial contribution L2 without substantial student work.
 Include the disclosure in the final report's AI Usage and Contribution Statement
 as appropriate. This file does not certify compliance with authorship requirements.
 
-Outstanding evidence includes a real lockfile, TypeScript/lint/Expo checks,
-startup with and without DSN, a real Sentry issue, readable release stack traces,
+At the end of that initialization session, outstanding evidence included a real
+lockfile, TypeScript/lint/Expo checks, startup with and without DSN, a real Sentry
+issue, readable release stack traces,
 a standalone signed APK, and Android 13 installation/execution. Never invent
 student names, contributions, successful tests, builds, or monitoring results.
 
@@ -109,3 +112,51 @@ Students must independently review the skills, understand the architecture, appl
 them to real tasks, execute applicable feature tests, and record their actual work.
 Do not reclassify this initial L3 guidance as independently student-authored or
 treat the skill framework as permission to outsource the assessed implementation.
+
+## PR-01 — locked Expo and Android baseline
+
+Scope: `mobile/verify-mobile-baseline`, resumed 2026-12-12. Tool: **OpenAI Codex**;
+actual involvement: **L3 — Predominantly AI-Generated Work** for the dependency
+correction, verification work and new documentation. Independent student review
+and responsible student maintainers remain pending; no human approval is inferred.
+
+The user supplied the plan and authorization, refreshed/transferred sources and
+reported installing dependencies in the earlier session. Codex inspected that real
+installation, removed an unintended self dependency through npm and previously
+proved an isolated offline clean install. These user actions are not claimed as
+independent student implementation or review.
+
+In the resumed session Codex fetched origin without switching branches, preserved
+the existing architecture/monitoring edits, reran the requested installation and
+read-only access diagnostics, and corrected two demonstrated online compatibility
+failures through Expo CLI: Expo 58.0.26 -> 58.1.3 and RN0.88.1 -> 0.88.2. npm
+generated the genuine lockfile. No test stack, application feature, monitoring
+event, source entry/configuration or CI workflow was added by PR-01.
+
+Executed gates: clean online `npm ci` in an initially empty isolated directory
+(579 packages, matching manifest/lock), dependency-aware typecheck, zero-warning
+lint, public Expo config, online Expo dependency validation, pinned Doctor1.21.9
+(20/20), Prebuild and a compiler-only check of installed Sentry logger/options.
+No SDK client was initialized or event sent by that type check. No unit/component
+test framework is configured yet; that setup belongs to PR-02.
+
+Codex used approved outside-sandbox retries after actual credential/cache/ADB
+permission failures. No global permissions or authentication settings were changed.
+It installed only missing Android build prerequisites, retained existing device
+tools/emulator, and reused Gradle's downloaded Java17 archive in the workspace cache
+after automatic toolchain provisioning failed. Native APK/runtime/CI status is
+recorded separately in [PR-01 evidence](docs/baseline-verification.md); passing
+static checks does not imply those gates passed.
+
+The JDK17 release build subsequently passed (11m29s, 372 tasks). Codex inspected
+actual APK metadata, v2 QA signature, ZIP alignment and embedded bundle, confirmed
+Sentry Android8.57.0 through Gradle dependencyInsight, and executed EMU-001 on
+API34. Installation, first render, force-stop/relaunch and bounded process/crash
+inspection passed with an empty DSN and no Metro server. Installed APK SHA matched
+the inspected artifact. A content-free screenshot was visually reviewed; raw
+logs/APKs/native output remain outside the commit. This is agent-executed smoke
+evidence, not independent student testing or a monitoring/privacy evaluation.
+
+API33, application features/OCR, real Sentry transmission/privacy/evaluation,
+production signing and independent human verification remain later work. This
+disclosure records agent work, not certification of student authorship or review.
