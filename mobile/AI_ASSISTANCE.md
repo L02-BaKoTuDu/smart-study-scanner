@@ -190,3 +190,18 @@ The user explicitly approved the planned H-TEST debug composition and H-DATA
 policies while PR-02 was implemented; they are recorded in implementation-decisions.md.
 These decisions do not establish independent student authorship, test execution
 or review. Responsible student maintainers and human PR review remain pending.
+
+## PR-03 — replaceable OCR and isolated verification host
+
+Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work**. Codex
+wrote the pure image/UUID/result and OCR/work contracts, one-attempt operation,
+deterministic Fake/deferred fixtures, contract tests and labelled debug host. It
+implemented the separate SDK-supported entry/workspace and production guards,
+investigated a Windows directory-link glob loop and a Ninja path-length failure,
+and limited the workarounds to the generated debug verification project.
+
+Actual host validation: 69 tests, app/test typechecking, lint and production
+guards passed. Synthetic/mocked results do not prove native OCR, persistent
+storage or a completed product flow. Actual build/device evidence and limits are
+recorded in [ocr-contract-verification.md](docs/ocr-contract-verification.md).
+No student authorship, independent execution or human review is asserted.

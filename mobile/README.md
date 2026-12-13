@@ -230,6 +230,11 @@ See [test foundation evidence](docs/test-foundation.md) for actual scenarios,
 commands and real/mocked boundaries. Empty test selections fail. Repository
 integration suites are added with their owning implementation PRs.
 
+PR-03 adds pure OCR contracts, deterministic test fixtures and an isolated debug
+verification app. See [OCR contract evidence](docs/ocr-contract-verification.md)
+for commands, production exclusion guards and actual native verification status.
+It does not activate production OCR or implement Library persistence.
+
 The application remains a scaffold. API33 runtime, actual Sentry
 delivery/monitoring privacy, OCR/features and final production signing remain
 separate later gates. EAS setup is optional for PR-01. Human review and matching

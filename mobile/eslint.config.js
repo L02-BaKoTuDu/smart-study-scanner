@@ -4,7 +4,7 @@ const globals = require('globals');
 const tseslint = require('typescript-eslint');
 
 module.exports = defineConfig([
-  { ignores: ['node_modules/**', '.expo/**', 'dist/**', 'android/**', 'ios/**'] },
+  { ignores: ['node_modules/**', '.expo/**', '.verification/**', 'dist/**', 'android/**', 'ios/**'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {

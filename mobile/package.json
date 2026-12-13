@@ -13,7 +13,12 @@
     "test:unit": "jest --runInBand --testPathPatterns=unit",
     "test:presentation": "jest --runInBand --testPathPatterns=presentation",
     "test:components": "npm run test:presentation",
+    "test:integration": "jest --runInBand --testPathPatterns=integration",
     "check:architecture": "node scripts/check-architecture.mjs",
+    "check:production": "node scripts/check-production.mjs",
+    "android:verify:prepare": "node scripts/build-verification.mjs --prepare-only",
+    "android:verify:build": "node scripts/build-verification.mjs --build",
+    "android:verify:start": "node scripts/build-verification.mjs --start",
     "doctor": "npx expo-doctor",
     "config": "expo config --type public",
     "build:apk": "npx eas-cli@latest build --platform android --profile apk"
@@ -21,6 +26,7 @@
   "dependencies": {
     "@sentry/react-native": "~8.28.0",
     "expo": "~58.1.3",
+    "expo-constants": "~58.0.16",
     "react": "19.3.0",
     "react-native": "0.88.2"
   },
