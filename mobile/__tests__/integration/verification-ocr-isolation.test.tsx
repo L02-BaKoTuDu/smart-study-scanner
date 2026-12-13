@@ -9,6 +9,7 @@ jest.mock('expo-file-system', () => jest.requireActual('../support/FakeFiles'));
 jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn() } }));
 jest.mock('../../src/features/ocr/module', () => ({ createNativeOcrModule: jest.fn(() => { throw new Error('Native OCR forbidden in Fake flow'); }) }));
 jest.mock('../../test-support/native/runStorageSmoke', () => ({ runStorageSmoke: jest.fn(), verifyStorageRestart: jest.fn() }));
+jest.mock('../../test-support/native/runSaveSmoke', () => ({ runSaveSmoke: jest.fn(), runSaveRestartSmoke: jest.fn() }));
 
 test('real verification composition can render and run Fake OCR without touching native factory or fixtures', async () => {
   await render(<VerificationApp />);

@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { Button, ScrollView, StyleSheet, Text } from 'react-native';
 import { runOcrSmoke } from './runOcrSmoke';
 import { runStorageSmoke, verifyStorageRestart } from './runStorageSmoke';
 import { prepareNativeOcrFixtures, runNativeOcrSmoke } from './runNativeOcrSmoke';
+import { runSaveSmoke, runSaveRestartSmoke } from './runSaveSmoke';
 
 export function VerificationApp() {
   const [result, setResult] = useState('Ready');
@@ -45,7 +46,16 @@ export function VerificationApp() {
       setResult(`FAIL: native OCR ${step}`);
     } finally { if (!prepare) setOcrPrepared(false); setBusy(false); }
   }
-  return <View style={styles.root}>
+  async function save(restart: boolean) {
+    setBusy(true);
+    setResult('Running public Save checks...');
+    try {
+      const outcome = await (restart ? runSaveRestartSmoke() : runSaveSmoke());
+      setResult(`PASS public Save ${restart ? 'restart ' : ''}${outcome.passed}/${outcome.total} (native)`);
+    } catch { setResult('FAIL: public Save check'); }
+    finally { setBusy(false); }
+  }
+  return <ScrollView contentContainerStyle={styles.root}>
     <Text accessibilityRole="header" style={styles.title}>Verification • Fake OCR</Text>
     <Text>Debug test app • App telemetry off • Native OCR only by explicit probe</Text>
     <Button title="Run OCR contract checks" disabled={busy} onPress={run} />
@@ -53,7 +63,9 @@ export function VerificationApp() {
     <Button title="Verify storage after restart" disabled={busy} onPress={() => storage(true)} />
     <Button title="Prepare native OCR fixtures" disabled={busy} onPress={() => nativeOcr(true)} />
     <Button title="Run native OCR checks" disabled={busy || !ocrPrepared} onPress={() => nativeOcr(false)} />
+    <Button title="Run public Save checks" disabled={busy} onPress={() => save(false)} />
+    <Button title="Verify Save after restart" disabled={busy} onPress={() => save(true)} />
     <Text accessibilityRole="alert">{result}</Text>
-  </View>;
+  </ScrollView>;
 }
-const styles = StyleSheet.create({ root: { flex: 1, justifyContent: 'center', padding: 24, gap: 20, backgroundColor: 'white' }, title: { fontSize: 24, fontWeight: '700' } });
+const styles = StyleSheet.create({ root: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 20, backgroundColor: 'white' }, title: { fontSize: 24, fontWeight: '700' } });
