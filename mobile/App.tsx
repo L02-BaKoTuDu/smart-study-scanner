@@ -1,35 +1,19 @@
-import { StatusBar, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState, useSyncExternalStore, type PropsWithChildren } from 'react';
+import { View } from 'react-native';
+import { ApplicationRuntime } from './src/bootstrap/ApplicationRuntime';
+import { createApplication } from './src/bootstrap/createApplication';
+import { AppBindings } from './src/bootstrap/AppBindings';
+import { appMonitoring } from './src/bootstrap/monitoring';
+import { Feedback } from './src/shared/ui/Feedback';
+import { colors } from './src/shared/theme/tokens';
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <StatusBar barStyle="dark-content" />
-      <Text accessibilityRole="header" style={styles.title}>
-        Smart Study Scanner
-      </Text>
-      <Text style={styles.subtitle}>Your study companion.</Text>
-    </View>
-  );
+export default function App({ children }: PropsWithChildren) {
+  const [runtime]=useState(() => new ApplicationRuntime(() => createApplication(appMonitoring.telemetry)));
+  const state=useSyncExternalStore(runtime.subscribe,runtime.getSnapshot,runtime.getSnapshot);
+  useEffect(() => runtime.acquire(),[runtime]);
+  if (state.kind==='ready') return <AppBindings.Provider value={state.graph}>{children}</AppBindings.Provider>;
+  return <View style={{ flex:1,justifyContent:'center',backgroundColor:colors.surface }}>
+    {state.kind==='loading' ? <Feedback title="Opening your library" loading />
+      : <Feedback title="Couldn't open your library" message="Your saved files are kept. Try again." retry={runtime.retry} />}
+  </View>;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-    backgroundColor: '#ffffff',
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: '600',
-    textAlign: 'center',
-    color: '#111827',
-  },
-  subtitle: {
-    marginTop: 12,
-    fontSize: 16,
-    textAlign: 'center',
-    color: '#4b5563',
-  },
-});

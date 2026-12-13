@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 export const mobileRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageId = 'com.smartstudyscanner.mobile.test';
 const name = 'Smart Study Scanner (Verification)';
-const sourceDirectories = ['src', 'test-support', 'assets', 'modules', 'plugins'];
+const sourceDirectories = ['src', 'app', 'test-support', 'assets', 'modules', 'plugins'];
 
 function replaceOwnedDirectory(workspace, item, source) {
   const target = path.resolve(workspace, item);
@@ -58,9 +58,11 @@ export function prepareVerification(workspace = path.join(mobileRoot, '.verifica
   fs.mkdirSync(target, { recursive: true });
   const source = JSON.parse(fs.readFileSync(path.join(mobileRoot, 'package.json'), 'utf8'));
   const fingerprint = createHash('sha256').update(JSON.stringify(source.dependencies))
-    .update('debug-v3-no-sentry-all-cmake240')
+    .update('debug-v7-early-short-staging-locked-native-fonts')
+    .update(fs.readFileSync(path.join(mobileRoot, 'package-lock.json')))
     .update(fs.readFileSync(path.join(mobileRoot, 'app.config.js')))
     .update(nativeSource(path.join(mobileRoot, 'modules')))
+    .update(nativeSource(path.join(mobileRoot, 'assets', 'fonts')))
     .update(nativeSource(path.join(mobileRoot, 'plugins'))).digest('hex');
   fs.writeFileSync(markerFile, JSON.stringify({ ...previous, version: 1, sourceRoot: mobileRoot, nativeFingerprint: fingerprint }, null, 2));
   for (const item of sourceDirectories) {
@@ -82,7 +84,7 @@ export function prepareVerification(workspace = path.join(mobileRoot, '.verifica
     devDependencies: source.devDependencies, engines: source.engines,
   }, null, 2) + '\n');
   fs.writeFileSync(path.join(target, 'app.config.js'), `const base = require(${JSON.stringify(path.join(mobileRoot, 'app.config.js'))});
-module.exports = { ...base, name: ${JSON.stringify(name)}, slug: 'smart-study-scanner-verification',
+module.exports = { ...base, name: ${JSON.stringify(name)}, slug: 'smart-study-scanner-verification', scheme: 'smart-study-scanner-verification',
   android: { ...base.android, package: ${JSON.stringify(packageId)} },
   plugins: (base.plugins || []).filter((entry) => (Array.isArray(entry) ? entry[0] : entry) !== '@sentry/react-native/expo'),
   extra: { verificationMode: 'debug-only' } };
@@ -99,7 +101,7 @@ function execute(command, args, cwd, env) {
   if (result.status !== 0) throw new Error(`Verification command failed with exit ${result.status ?? 'signal'}.`);
 }
 
-export function configureWindowsObjectPaths(android) {
+export function configureWindowsObjectPaths(android, stagingBase = process.env.SCANNER_NATIVE_BUILD_ROOT) {
   // RN's 1024-byte default exceeds Windows Ninja's directory limit in worktrees.
   // Change only the generated verification project; CMake hashes long object paths.
   const file = path.join(android, 'app', 'build.gradle');
@@ -113,6 +115,36 @@ export function configureWindowsObjectPaths(android) {
     child.android.defaultConfig.externalNativeBuild.cmake.arguments.add("-DCMAKE_OBJECT_PATH_MAX=240")
   }
 }\n`);
+  if (stagingBase) {
+    if (!path.isAbsolute(stagingBase)) throw new Error('Native staging root must be absolute.');
+    const directory = path.resolve(stagingBase);
+    fs.mkdirSync(directory, { recursive: true });
+    const literal = "'" + directory.replaceAll('\\', '/').replaceAll("'", "\\'") + "'";
+    const shortMarker = '// verification: short isolated CMake staging';
+    let project = fs.readFileSync(projectFile, 'utf8');
+    const previous = project.indexOf(shortMarker);
+    if (previous >= 0) {
+      const end = project.indexOf('\n}\n', previous);
+      if (end < 0 || !project.slice(previous, end).includes('buildStagingDirectory = new File')) throw new Error('Unexpected staging marker.');
+      let tail = end + 3;
+      if (project[tail] === '\n') tail++;
+      project = project.slice(0, previous) + project.slice(tail);
+    }
+    const rootPlugin = 'apply plugin: "expo-root-project"';
+    if (!project.includes(rootPlugin)) throw new Error('Unsupported generated Expo root build file.');
+    const staging = `${shortMarker}\nsubprojects { child ->
+  ["com.android.application", "com.android.library"].each { pluginId ->
+    child.plugins.withId(pluginId) {
+      def seed = rootProject.projectDir.canonicalPath + ":" + child.path
+      def key = java.security.MessageDigest.getInstance("SHA-256").digest(seed.getBytes("UTF-8")).encodeHex().toString().substring(0, 10)
+      child.android.externalNativeBuild.cmake.buildStagingDirectory = new File(${literal}, key)
+    }
+  }
+}\n`;
+    // Expo's root plugin eagerly configures children. Register before it reads
+    // the staging property; AGP correctly rejects changing it afterwards.
+    fs.writeFileSync(projectFile, project.replace(rootPlugin, staging + '\n' + rootPlugin));
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -1,8 +1,34 @@
-import { render, screen } from '@testing-library/react-native';
+import { StrictMode } from 'react';
+import { Text } from 'react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import App from '../../App';
+import { createApplication, type ApplicationGraph } from '../../src/bootstrap/createApplication';
+import { deferred } from '../../test-support/testing/deferred';
 
-test('renders the accessible baseline without a network or monitoring dependency', async () => {
-  await render(<App />);
-  expect(screen.getByRole('header', { name: 'Smart Study Scanner' })).toBeOnTheScreen();
-  expect(screen.getByText('Your study companion.')).toBeVisible();
+jest.mock('../../src/bootstrap/createApplication',() => ({ createApplication:jest.fn() }));
+jest.mock('../../src/bootstrap/monitoring',() => ({ appMonitoring:{ telemetry:{ emit:jest.fn() } } }));
+function graph():ApplicationGraph {
+  return { library:{ commands:{ save:jest.fn(),getSaveOutcome:jest.fn() },queries:{ get:jest.fn(),list:jest.fn(),subjects:jest.fn(),uncategorizedCount:jest.fn() },subscribe:jest.fn(() => jest.fn()) },
+    telemetry:{ emit:jest.fn() },monotonic:{ nowMs:() => 0 },images:{ lease:jest.fn() },dispose:jest.fn(async () => undefined) };
+}
+test('root shows honest loading, then supplies the initialized graph without a network dependency',async () => {
+  const pending=deferred<ApplicationGraph>(), ready=graph(); jest.mocked(createApplication).mockReturnValueOnce(pending.promise);
+  await render(<App><Text>Available routes</Text></App>);
+  expect(screen.getByText('Opening your library')).toBeVisible();
+  await act(async () => pending.resolve(ready));
+  expect(await screen.findByText('Available routes')).toBeVisible();
+});
+test('startup failure preserves safe wording and a real retry',async () => {
+  jest.mocked(createApplication).mockRejectedValueOnce(new Error('private path sentinel')).mockResolvedValueOnce(graph());
+  await render(<App><Text>Library ready</Text></App>);
+  expect(await screen.findByText("Couldn't open your library")).toBeVisible(); expect(screen.queryByText('private path sentinel')).toBeNull();
+  await fireEvent.press(screen.getByRole('button',{ name:'Try again' }));
+  expect(await screen.findByText('Library ready')).toBeVisible(); expect(createApplication).toHaveBeenCalledTimes(2);
+});
+test('StrictMode effect replay initializes once and final unmount disposes the graph',async () => {
+  const ready=graph(); jest.mocked(createApplication).mockResolvedValue(ready);
+  const view=await render(<StrictMode><App><Text>Ready</Text></App></StrictMode>);
+  expect(await screen.findByText('Ready')).toBeVisible(); expect(createApplication).toHaveBeenCalledTimes(1);
+  await view.unmount(); await act(async () => { await Promise.resolve(); });
+  expect(ready.dispose).toHaveBeenCalledTimes(1);
 });
