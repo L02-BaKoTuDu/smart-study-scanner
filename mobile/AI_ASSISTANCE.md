@@ -264,7 +264,7 @@ It aligned native peers to the installed Expo SDK and added a project-local
 Windows CMake staging workaround after observing real Ninja/AGP failures.
 
 Host checks passed168 tests in18 suites; the additional staging regression and
-related targeted suites passed37/37. Native build/device results are still pending
-at this source checkpoint. Current evidence and limitations are maintained in
+related targeted suites passed37/37. Both native builds and API34 release shell,
+offline startup and large-text checks subsequently passed. Current evidence and limitations are maintained in
 [shell-verification.md](docs/shell-verification.md). Real Sentry delivery/privacy
 and independent human review are not asserted.
