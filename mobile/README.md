@@ -250,6 +250,11 @@ verification app. Production activation remains PR-16. See
 [native OCR evidence](docs/native-ocr-verification.md) for the dependency decision,
 safe URI/cancellation contract, actual checks and pending verification.
 
+PR-06 adds the common durable Save/receipt operation and bounded Library read/count
+contracts. Its real/mocked fault scenarios and public native probe evidence are
+in [Library Save verification](docs/library-save-verification.md). Product acquisition
+screens and OCR processing arrive in their owning later PRs.
+
 ## Mobile Developer responsibilities
 
 Mobile Developers own MVP implementation and decisions about what to monitor: feature error handling, interaction tracking, business analytics/events, privacy policy, and any future optional Sentry products. They also own dependency updates, release version increments, device tests, credential maintenance, and release evidence. This change adds no backend monitoring, dashboards, business metrics, or application-specific events.

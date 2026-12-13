@@ -2,9 +2,11 @@ import { render, screen, fireEvent } from '@testing-library/react-native';
 import { VerificationApp } from '../../test-support/native/VerificationApp';
 import { runStorageSmoke } from '../../test-support/native/runStorageSmoke';
 import { prepareNativeOcrFixtures, runNativeOcrSmoke } from '../../test-support/native/runNativeOcrSmoke';
+import { runSaveSmoke } from '../../test-support/native/runSaveSmoke';
 
 jest.mock('../../test-support/native/runStorageSmoke', () => ({ runStorageSmoke: jest.fn(), verifyStorageRestart: jest.fn() }));
 jest.mock('../../test-support/native/runNativeOcrSmoke', () => ({ prepareNativeOcrFixtures: jest.fn(), runNativeOcrSmoke: jest.fn() }));
+jest.mock('../../test-support/native/runSaveSmoke', () => ({ runSaveSmoke: jest.fn(), runSaveRestartSmoke: jest.fn() }));
 
 test('labelled host runs the controlled OCR contract checks', async () => {
   await render(<VerificationApp />);
@@ -36,4 +38,14 @@ test('native OCR stays disabled until explicit fixture preparation (drivers mock
   await fireEvent.press(screen.getByRole('button', { name: 'Run native OCR checks' }));
   expect(await screen.findByText('PASS native OCR 8/8; chars 30/40; median 200ms')).toBeVisible();
   expect(screen.getByRole('button', { name: 'Run native OCR checks' })).toBeDisabled();
+});
+
+test('public Save probe failure exposes only safe stage and successful retry metadata', async () => {
+  jest.mocked(runSaveSmoke).mockRejectedValueOnce(new Error('private path/title sentinel')).mockResolvedValueOnce({ passed:7,total:7 });
+  await render(<VerificationApp />);
+  await fireEvent.press(screen.getByRole('button',{ name:'Run public Save checks' }));
+  expect(await screen.findByText('FAIL: public Save check')).toBeVisible();
+  expect(screen.queryByText('private path/title sentinel')).toBeNull();
+  await fireEvent.press(screen.getByRole('button',{ name:'Run public Save checks' }));
+  expect(await screen.findByText('PASS public Save 7/7 (native)')).toBeVisible();
 });

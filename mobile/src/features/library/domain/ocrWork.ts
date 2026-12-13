@@ -2,7 +2,7 @@ import type { StoredImageRef } from '../../../core/contracts/images';
 import type { Result } from '../../../core/contracts/result';
 
 export type LibraryError =
-  | { readonly code: 'Validation'; readonly field: 'title' | 'subject' | 'image' | 'id' }
+  | { readonly code: 'Validation'; readonly field: 'title' | 'subject' | 'image' | 'id' | 'source' | 'capturedAt' | 'query' }
   | { readonly code: 'DuplicateSubject' | 'NotFound' | 'AlreadyDeleted' | 'Conflict' | 'StorageFull' | 'FileUnavailable' | 'DatabaseUnavailable' };
 export type OcrFailureCode = 'Unavailable' | 'UnsupportedInput' | 'RecognitionFailed' | 'Interrupted';
 export type OcrClaim = {
