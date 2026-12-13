@@ -13,7 +13,7 @@ module.exports = defineConfig([
     },
   },
   {
-    files: ['*.config.js'],
+    files: ['*.config.js', 'plugins/*.js'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {

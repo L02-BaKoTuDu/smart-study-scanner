@@ -205,3 +205,18 @@ guards passed. Synthetic/mocked results do not prove native OCR, persistent
 storage or a completed product flow. Actual build/device evidence and limits are
 recorded in [ocr-contract-verification.md](docs/ocr-contract-verification.md).
 No student authorship, independent execution or human review is asserted.
+
+## PR-05 — SQLite and private image foundation
+
+Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work**. Codex
+implemented the schema/FTS triggers, write coordinator, non-destructive migrations,
+dedicated native transaction/backup adapter and private image operations/leases.
+It selected Expo-compatible SQLite/filesystem/Crypto packages, wrote reproducible
+backup exclusions and extended the generated debug CMake path workaround after a
+real SQLite build failure. Production feature composition remains later work.
+
+Validation includes real host SQLite and explicit native-file doubles, plus an
+actual API34 debug build and8/8 native storage smoke result. Current evidence,
+later verification updates and limits are in
+[storage-foundation-verification.md](docs/storage-foundation-verification.md).
+Physical low-storage/power loss and independent student review are not asserted.

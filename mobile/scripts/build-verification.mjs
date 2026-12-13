@@ -57,6 +57,7 @@ export function prepareVerification(workspace = path.join(mobileRoot, '.verifica
   fs.mkdirSync(target, { recursive: true });
   const source = JSON.parse(fs.readFileSync(path.join(mobileRoot, 'package.json'), 'utf8'));
   const fingerprint = createHash('sha256').update(JSON.stringify(source.dependencies))
+    .update('debug-v3-no-sentry-all-cmake240')
     .update(fs.readFileSync(path.join(mobileRoot, 'app.config.js')))
     .update(nativeSource(path.join(mobileRoot, 'modules')))
     .update(nativeSource(path.join(mobileRoot, 'plugins'))).digest('hex');
@@ -104,6 +105,13 @@ export function configureWindowsObjectPaths(android) {
   const marker = '// verification: bounded Windows CMake object paths';
   const source = fs.readFileSync(file, 'utf8');
   if (!source.includes(marker)) fs.appendFileSync(file, `\n${marker}\nandroid.defaultConfig.externalNativeBuild.cmake.arguments.add("-DCMAKE_OBJECT_PATH_MAX=240")\n`);
+  const projectFile = path.join(android, 'build.gradle');
+  const projectSource = fs.readFileSync(projectFile, 'utf8');
+  if (!projectSource.includes(marker)) fs.appendFileSync(projectFile, `\n${marker}\nsubprojects { child ->
+  child.plugins.withId("com.android.library") {
+    child.android.defaultConfig.externalNativeBuild.cmake.arguments.add("-DCMAKE_OBJECT_PATH_MAX=240")
+  }
+}\n`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
