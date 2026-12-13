@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "types": ["react", "react-native", "node", "jest"] },
-  "include": ["__tests__/**/*.ts", "__tests__/**/*.tsx", "src/**/__tests__/**/*.ts", "src/**/__tests__/**/*.tsx"],
+  "include": ["__tests__/**/*.ts", "__tests__/**/*.tsx", "src/**/__tests__/**/*.ts", "src/**/__tests__/**/*.tsx", "test-support/**/*.d.ts"],
   "exclude": ["node_modules", "android", "ios", "tmp", ".verification"]
 }

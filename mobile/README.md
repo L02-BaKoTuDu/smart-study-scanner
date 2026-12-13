@@ -245,6 +245,11 @@ delivery/monitoring privacy, OCR/features and final production signing remain
 separate later gates. EAS setup is optional for PR-01. Human review and matching
 CI must be recorded before merge.
 
+PR-04 adds an explicitly invoked bundled native OCR capability in the isolated
+verification app. Production activation remains PR-16. See
+[native OCR evidence](docs/native-ocr-verification.md) for the dependency decision,
+safe URI/cancellation contract, actual checks and pending verification.
+
 ## Mobile Developer responsibilities
 
 Mobile Developers own MVP implementation and decisions about what to monitor: feature error handling, interaction tracking, business analytics/events, privacy policy, and any future optional Sentry products. They also own dependency updates, release version increments, device tests, credential maintenance, and release evidence. This change adds no backend monitoring, dashboards, business metrics, or application-specific events.

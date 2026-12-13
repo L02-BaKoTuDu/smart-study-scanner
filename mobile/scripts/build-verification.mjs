@@ -32,10 +32,11 @@ function replaceOwnedDirectory(workspace, item, source) {
   } });
 }
 
-function nativeSource(directory) {
+export function nativeSource(directory) {
   if (!fs.existsSync(directory)) return '';
-  return fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).map((entry) => {
-    if (['node_modules', 'build', '.cxx', '.gradle', '.git'].includes(entry.name)) return '';
+  return fs.readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => !['node_modules', 'build', '.cxx', '.gradle', '.git'].includes(entry.name))
+    .sort((a, b) => a.name.localeCompare(b.name)).map((entry) => {
     const file = path.join(directory, entry.name);
     return entry.isDirectory() ? nativeSource(file) : entry.name + createHash('sha256').update(fs.readFileSync(file)).digest('hex');
   }).join('\n');

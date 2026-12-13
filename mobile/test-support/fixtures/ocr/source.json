@@ -1,0 +1,11 @@
+{
+  "width": 1000,
+  "height": 420,
+  "font": "Arial",
+  "fontPixels": 42,
+  "fixtures": [
+    { "name": "english", "lines": ["SMART STUDY SCANNER", "Offline OCR test", "Library document 12345"] },
+    { "name": "vietnamese", "lines": ["KỸ THUẬT ĐIỆN TỬ", "Tài liệu học tập", "Nhận dạng chữ ngoại tuyến"] },
+    { "name": "blank", "lines": [] }
+  ]
+}
