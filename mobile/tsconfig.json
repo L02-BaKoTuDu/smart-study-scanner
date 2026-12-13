@@ -4,5 +4,6 @@
     "strict": true,
     "noEmit": true
   },
-  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts"]
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts"],
+  "exclude": ["node_modules", "android", "ios", "tmp", "**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"]
 }

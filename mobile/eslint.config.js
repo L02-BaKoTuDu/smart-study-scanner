@@ -16,4 +16,8 @@ module.exports = defineConfig([
     files: ['*.config.js'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
+  {
+    files: ['**/__tests__/**/*.{ts,tsx,js,jsx}'],
+    languageOptions: { globals: globals.jest },
+  },
 ]);

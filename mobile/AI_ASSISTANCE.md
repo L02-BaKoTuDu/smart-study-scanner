@@ -169,3 +169,24 @@ inventory, and checked YAML/Bash syntax plus temporary shell fixtures with stubb
 SDK commands. These are Codex L3 changes; hosted native CI and human review remain
 separate gates. The same local branch was fast-forwarded to the merged main;
 pre-existing architecture/monitoring/HANDOFF edits were preserved outside commits.
+
+## PR-02 — test foundation and architecture enforcement
+
+Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work**. Codex
+selected SDK-compatible Jest30/Expo/RNTL14 development dependencies, wrote the
+Jest/typecheck configuration, existing-entry privacy and scaffold render tests,
+and the TypeScript-based import/cycle checker with regression fixtures. It
+corrected Windows path/glob issues demonstrated by real failing tests and matched
+the installed Sentry ErrorEvent declaration (`type: undefined`) without a type cast.
+
+Actual results: 28 substantive tests, strict app/test typechecking, ESLint, Expo
+dependency validation and Doctor20/20 passed. Temporary negative probes proved
+failing assertions and empty selections return exit1. Sentry/native boundaries
+are mocked; no real event or device behavior is claimed from those tests. Native
+runtime inputs and CI workflow are unchanged. Full details and limits are in
+[test-foundation.md](docs/test-foundation.md).
+
+The user explicitly approved the planned H-TEST debug composition and H-DATA
+policies while PR-02 was implemented; they are recorded in implementation-decisions.md.
+These decisions do not establish independent student authorship, test execution
+or review. Responsible student maintainers and human PR review remain pending.
