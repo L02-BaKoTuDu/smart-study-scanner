@@ -124,11 +124,26 @@ jobs:
       - name: Ensure Expo SDK 58 Android build tools
         id: sdk
         run: |
-          # Command-line tools and licenses are supplied by the hosted Ubuntu image.
-          command -v sdkmanager
-          sdkmanager --install 'platforms;android-37.0' 'build-tools;37.0.0'
-          test -x "$ANDROID_HOME/build-tools/37.0.0/aapt"
-          test -x "$ANDROID_HOME/build-tools/37.0.0/apksigner"
+          # Hosted images supply the SDK, but sdkmanager need not be on PATH.
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager_path=$(command -v sdkmanager || true)
+          if [[ -z "$sdkmanager_path" ]]; then
+            for candidate in "$sdk_root/cmdline-tools/latest/bin/sdkmanager" "$sdk_root"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$candidate" ]]; then
+                sdkmanager_path=$candidate
+                break
+              fi
+            done
+          fi
+          if [[ ! -x "$sdkmanager_path" ]]; then
+            echo "::error::Android sdkmanager was not found on PATH or under $sdk_root/cmdline-tools."
+            exit 1
+          fi
+          printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\n' "$sdk_root" "$sdk_root" >> "$GITHUB_ENV"
+          printf '%s\n' "$(dirname "$sdkmanager_path")" "$sdk_root/platform-tools" >> "$GITHUB_PATH"
+          "$sdkmanager_path" --sdk_root="$sdk_root" --install 'platforms;android-37.0' 'build-tools;37.0.0'
+          test -x "$sdk_root/build-tools/37.0.0/aapt"
+          test -x "$sdk_root/build-tools/37.0.0/apksigner"
 
       - name: Prepare the native Android project
         id: prebuild

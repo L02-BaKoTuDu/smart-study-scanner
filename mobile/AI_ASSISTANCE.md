@@ -160,3 +160,12 @@ evidence, not independent student testing or a monitoring/privacy evaluation.
 API33, application features/OCR, real Sentry transmission/privacy/evaluation,
 production signing and independent human verification remain later work. This
 disclosure records agent work, not certification of student authorship or review.
+
+CI follow-up, 2026-12-13: the user merged PR#5 on GitHub while the session was
+interrupted. Codex observed that its hosted run had passed install/type/lint/Doctor
+but failed because sdkmanager was absent from PATH. It authored a narrow fix to
+the existing SDK prerequisite step, resolved against the matching runner-image
+inventory, and checked YAML/Bash syntax plus temporary shell fixtures with stubbed
+SDK commands. These are Codex L3 changes; hosted native CI and human review remain
+separate gates. The same local branch was fast-forwarded to the merged main;
+pre-existing architecture/monitoring/HANDOFF edits were preserved outside commits.
