@@ -217,8 +217,20 @@ That record supersedes the initial setup session's registry/credential/tool
 blockers. Sandbox failures were retried through approved execution; no global
 permission changes, tool reinstallations or credential rewrites were needed.
 
-Tests are not configured yet (PR-02); no placeholder suite or test success is
-claimed. The application remains a scaffold. API33 runtime, actual Sentry
+PR-02 configures substantive Jest30/Expo/RNTL14 tests and an import-graph checker:
+
+```sh
+npm run test:ci
+npm run test:unit
+npm run test:components
+npm run check:architecture
+```
+
+See [test foundation evidence](docs/test-foundation.md) for actual scenarios,
+commands and real/mocked boundaries. Empty test selections fail. Repository
+integration suites are added with their owning implementation PRs.
+
+The application remains a scaffold. API33 runtime, actual Sentry
 delivery/monitoring privacy, OCR/features and final production signing remain
 separate later gates. EAS setup is optional for PR-01. Human review and matching
 CI must be recorded before merge.
