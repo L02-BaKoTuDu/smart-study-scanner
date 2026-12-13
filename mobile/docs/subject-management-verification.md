@@ -56,7 +56,39 @@ APK51,006,089 bytes SHA256
 048F867D52C0027E711B55D53F2F573798105E2604CE381FF7B3448F011AB772.
 Normal release install-r/COLD startup succeeded. Initial UI checks passed blank
 validation, retained duplicate draft, keyboard Done create and Cancel preserving
-Created sort. Remaining final-APK UI checks, screenshots and CI are in progress.
+Created sort. The final APK retained the created subject across install-r/COLD
+restart893ms, then successfully renamed it to PR08 math renamed, refreshed the
+list and opened S07 with the correct name/count and the Subjects tab still visible.
+The editor resized above the actual soft keyboard with Save/Cancel visible.
+Delete confirmation named the selected subject and explained preservation;
+Cancel returned to the same S07. The synthetic subject was then deleted via the
+list menu, leaving only Uncategorized. Opening Uncategorized showed real empty
+content without edit/delete options. No production document fixtures were added.
+
+At system font scale2.0 the list, longer subject name, sort chips, FAB and blank
+create dialog remained readable with all controls visible. Android Back canceled
+that form without writing. The absent font setting was restored by deleting the
+temporary setting; hardware-keyboard IME setting stayed at its original1.
+An attempted multi-key automation sequence did not enter the intended rename;
+no pass was inferred from it. The successful rename was performed after reading
+the actual focused input/keyboard and is evidenced below. A bounded800-line
+current-PID log scan after final UI checks found no fatal/JS exception matches.
+
+Screenshots were immediately visually inspected:
+[duplicate draft](evidence/pr08-duplicate.png) (initial APK),
+[editor/keyboard](evidence/pr08-editor-keyboard.png),
+[S07](evidence/pr08-subject-documents.png),
+[delete confirmation](evidence/pr08-delete-confirmation.png),
+[large list](evidence/pr08-large-subjects.png),
+[large editor](evidence/pr08-large-editor.png),
+[native8/8](evidence/pr08-native-subjects.png),
+[cold restart3/3](evidence/pr08-native-restart.png).
+
+CI manual run [49114446359](https://github.com/L02-BaKoTuDu/smart-study-scanner/actions/runs/49114446359)
+on source d6e78e7 initially passed TypeScript/lint/Doctor/tests and failed fetching
+the upstream Foojay resolver1.0.0 plugin. A retry is in progress. Local direct
+artifact HTTP200 is not evidence of runner connectivity. PR07 encountered the
+same upstream resolution failure. CI success is not claimed until the retry ends.
 
 API33 runtime, physical-device durability and independent human review remain
 pending; no merge or completion of later feature PRs is asserted.
