@@ -1,0 +1,39 @@
+import { useCallback, useEffect, useState } from 'react';
+import { AppState, FlatList, StyleSheet, Text, View } from 'react-native';
+import type { DocumentCursor, LibraryQueries } from '../domain/documents';
+import type { Subject, SubjectCommands, SubjectQueries } from '../domain/subjects';
+import { useLibraryPage } from './useLibraryPage';
+import { SubjectActions } from './SubjectActions';
+import { Screen } from '../../../shared/ui/Screen';
+import { ActionButton, Feedback } from '../../../shared/ui/Feedback';
+import { IconButton } from '../../../shared/ui/IconButton';
+import { PrivateImage } from '../../../shared/ui/PrivateImage';
+import type { ReadableImages } from '../../../shared/ui/ReadableImages';
+import { colors, type } from '../../../shared/theme/tokens';
+
+export function SubjectDocumentsScreen({ id,queries,subjectQueries,commands,images,subscribe,onBack }: { id:string; queries:LibraryQueries; subjectQueries:SubjectQueries; commands:SubjectCommands; images:ReadableImages; subscribe:(listener:()=>void)=>()=>void; onBack:()=>void }) {
+  const [header,setHeader]=useState<{ id:string; subject:Subject|null; kind:'ready'|'error'|'missing' }|null>(null),[options,setOptions]=useState(false),[attempt,setAttempt]=useState(0);
+  const virtual=id==='uncategorized';
+  useEffect(() => {
+    let alive=true,generation=0;
+    const refresh=async () => { const token=++generation; try {
+      const result=virtual ? await queries.uncategorizedCount() : await subjectQueries.get(id);
+      if(!alive || token!==generation) return;
+      if(!result.ok) { setHeader({ id,subject:null,kind:result.error.code==='NotFound' || result.error.code==='Validation' ? 'missing' : 'error' }); return; }
+      setHeader({ id,kind:'ready',subject:typeof result.value==='number' ? { id,displayName:'Uncategorized',normalizedName:'',code:null,color:null,description:null,createdAt:0,updatedAt:0,revision:0,count:result.value } : result.value });
+    } catch { if(alive && token===generation) setHeader({ id,subject:null,kind:'error' }); } };
+    const reload=() => { void refresh(); },unsubscribe=subscribe(reload),lifecycle=AppState.addEventListener('change',state => { if(state==='active') reload(); });
+    reload(); return () => { alive=false; generation++; unsubscribe(); lifecycle.remove(); };
+  },[id,virtual,queries,subjectQueries,subscribe,attempt]);
+  const load=useCallback((after:DocumentCursor|null) => queries.list({ scope:virtual ? { kind:'uncategorized' } : { kind:'subject',id },limit:30,after:after ?? undefined }),[id,virtual,queries]);
+  const { state,retry,more }=useLibraryPage(load,subscribe),current=header?.id===id ? header : null;
+  const subject=current?.subject;
+  return <Screen><View style={s.heading}><IconButton name="back" label="Back to Subjects" onPress={onBack} /><View style={{ flex:1 }}><Text accessibilityRole="header" style={s.title}>{subject?.displayName ?? 'Subject'}</Text>{subject && <Text style={s.caption}>{subject.count} {subject.count===1 ? 'document' : 'documents'}</Text>}</View>{subject && !virtual && <IconButton name="more" label={`Options for ${subject.displayName}`} onPress={() => setOptions(true)} />}</View>
+    {!current ? <Feedback title="Loading subject" loading /> : current.kind==='missing' ? <Feedback title="Subject not found" message="It may have been deleted. Your documents are kept in Uncategorized." /> : current.kind==='error' ? <Feedback title="Couldn't load subject" retry={() => setAttempt(n => n+1)} />
+      : state.kind==='loading' ? <Feedback title="Loading documents" loading /> : state.kind==='error' ? <Feedback title="Couldn't load documents" retry={retry} />
+        : <FlatList data={state.items} keyExtractor={item => item.id} contentContainerStyle={s.list} ListEmptyComponent={<Feedback title="No documents yet" message="Documents assigned here will appear in this subject." />} renderItem={({ item }) => <View style={s.row}><PrivateImage image={item.image} reader={images} style={s.thumbnail} /><View style={{ flex:1 }}><Text style={s.name}>{item.title}</Text><Text style={s.caption}>{item.subjectName ?? 'Uncategorized'}</Text><Text style={s.caption}>{item.ocrState==='pending' ? 'OCR pending' : item.ocrState==='processing' ? 'OCR processing' : item.ocrState==='completed' ? 'OCR completed' : item.ocrState==='no_text' ? 'No text found' : 'OCR failed'}</Text></View></View>}
+          ListFooterComponent={state.next ? <View style={{ padding:16 }}>{state.moreError && <Text accessibilityRole="alert" style={s.caption}>Couldn't load more documents.</Text>}<ActionButton label="Load more" disabled={state.moreBusy} onPress={more} /></View> : undefined} />}
+    {options && subject && !virtual && <SubjectActions key={subject.id} target={subject} queries={subjectQueries} commands={commands} onClose={() => setOptions(false)} />}
+  </Screen>;
+}
+const s=StyleSheet.create({ heading:{ minHeight:64,paddingHorizontal:8,paddingVertical:8,gap:8,flexDirection:'row',alignItems:'center' },title:{ ...type.compact,color:colors.text },caption:{ ...type.caption,color:colors.secondary },name:{ ...type.card,color:colors.text },list:{ paddingHorizontal:16 },row:{ paddingVertical:12,gap:12,flexDirection:'row',alignItems:'center',borderBottomWidth:1,borderBottomColor:colors.border },thumbnail:{ width:64,height:64,borderRadius:8 } });

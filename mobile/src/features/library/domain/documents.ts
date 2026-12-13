@@ -27,11 +27,12 @@ export type DocumentScope = { readonly kind: 'all' | 'uncategorized' } | { reado
 export type DocumentCursor = { readonly date: number; readonly id: string };
 export type DocumentPage = { readonly items: readonly DocumentDetail[]; readonly next: DocumentCursor | null };
 export type SubjectSummary = { readonly id: string; readonly displayName: string; readonly count: number; readonly revision: number };
-export type SubjectCursor = { readonly name: string; readonly id: string };
+export type SubjectSort = 'name-asc' | 'name-desc' | 'created-asc' | 'created-desc';
+export type SubjectCursor = { readonly name: string; readonly id: string } | { readonly sort:Exclude<SubjectSort,'name-asc'>; readonly value:string | number; readonly id:string };
 export interface LibraryQueries {
   get(id: string): Promise<Result<DocumentDetail, LibraryError>>;
   list(input: { readonly scope: DocumentScope; readonly limit?: number; readonly after?: DocumentCursor }): Promise<Result<DocumentPage, LibraryError>>;
-  subjects(input?: { readonly limit?: number; readonly after?: SubjectCursor }): Promise<Result<{ readonly items: readonly SubjectSummary[]; readonly next: SubjectCursor | null }, LibraryError>>;
+  subjects(input?: { readonly limit?: number; readonly after?: SubjectCursor; readonly sort?:SubjectSort }): Promise<Result<{ readonly items: readonly SubjectSummary[]; readonly next: SubjectCursor | null }, LibraryError>>;
   uncategorizedCount(): Promise<Result<number, LibraryError>>;
 }
 export interface SaveRepository {

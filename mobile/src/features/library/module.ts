@@ -1,19 +1,23 @@
-import { isUuid } from '../../core/contracts/ids';
+import { isUuid, type IdGenerator } from '../../core/contracts/ids';
 import { err, ok, type Result } from '../../core/contracts/result';
 import type { SqlDatabase } from '../../core/infrastructure/database/SqlDatabase';
 import type { WriteCoordinator } from '../../core/infrastructure/database/WriteCoordinator';
 import type { PrivateImageFiles } from '../../core/infrastructure/files/PrivateImageFiles';
 import { createPrivateImageStore } from './data/PrivateImageStore';
 import { SqliteLibrary } from './data/SqliteLibrary';
+import { SqliteSubjects } from './data/SqliteSubjects';
 import { SaveDocument } from './domain/SaveDocument';
 import type { LibraryError } from './domain/ocrWork';
 
 /** Composition only. Bootstrap owns the migrated database and its lifetime. */
-export function createLibraryModule(input: { database: SqlDatabase; writes: WriteCoordinator; files: PrivateImageFiles; now: () => number }) {
+export function createLibraryModule(input: { database: SqlDatabase; writes: WriteCoordinator; files: PrivateImageFiles; now: () => number; ids:IdGenerator }) {
   const repository = new SqliteLibrary(input.database,input.writes);
   const images = createPrivateImageStore(input.files);
   const save = new SaveDocument(repository,images,input.now);
+  const subjects=new SqliteSubjects(input.database,input.writes,input.ids,input.now,repository.publish.bind(repository));
   return {
+    subjects: { create:subjects.create.bind(subjects),rename:subjects.rename.bind(subjects),delete:subjects.delete.bind(subjects) },
+    subjectQueries: { get:subjects.get.bind(subjects) },
     commands: {
       save: save.execute.bind(save),
       async getSaveOutcome(id: string): Promise<Result<'absent' | 'saved' | 'deleted', LibraryError>> {
