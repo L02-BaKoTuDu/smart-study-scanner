@@ -8,4 +8,4 @@ mobile/tmp/plans/*.md text eol=lf
 # Audit archive retains original bytes/formatting; validate by its recorded hash.
 mobile/tmp/plans/archive/original-plan.md -text -whitespace
 # Preserve the approved imported monitoring document's original EOF formatting.
-mobile/docs/monitoring.md whitespace=-blank-at-eof
+mobile/docs/monitoring.md text eol=lf whitespace=-blank-at-eof

@@ -1,7 +1,8 @@
 # M1 Capture verification — original PR-09/10
 
-Status: mandatory M1 implementation/verification passed; local review/integration
-is being recorded in PROGRESS. External/final production gates remain pending.
+Status: mandatory M1 implementation/verification and local review passed.
+Integrated into mobile/dev by --no-ff merge34d1bb1; tested source f11a5e5.
+External/final production gates remain pending. PROGRESS is the live handoff.
 Normal composition uses PlaceholderOcrEngine. This is a pre-integration build.
 Live integration state belongs in `tmp/plans/PROGRESS.md`.
 

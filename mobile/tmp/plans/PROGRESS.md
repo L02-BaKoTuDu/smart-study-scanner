@@ -1,23 +1,25 @@
 # Progress and handoff
 
-Current execution: M1 (original PR-09/10) implemented; mandatory local host,
-native and API34 checks Passed on2026-12-14. Active branch mobile/m1-capture;
-local mobile/dev remains the verified c10da46 base until the recorded local merge.
-Local review completed: scope/import/resource/permissions/privacy/diff checks passed.
-Source commit/local merge pending; no remote operations.
-Main/existing branches and original dirty inputs are preserved. No remote Git/
-GitHub operations. Remote CI and independent human review remain Pending.
+Current execution: M1 (original PR-09/10) completed and locally integrated on
+2026-12-14. Active branch mobile/dev; feature mobile/m1-capture preserved.
+Source commit f11a5e59f75f29c7275c6d2e0cdc50fd66c3933f; local --no-ff merge
+34d1bb1d7dd5108305b3b8a5de725091797f0108. Mandatory local checks Passed.
+Application/native/config content equals the tested feature commit; no conflict
+resolution or source change occurred during integration. No test/build rerun is
+needed for this documentation checkpoint. Main and existing branches are intact.
+No push/fetch/pull/GitHub operation. Remote CI and human review remain Pending.
+Next ready scope: M2 (PR-11/12), awaiting task-owner authorization.
 
 ## Local facts (read without network)
 
 | Item | Observed local state |
 | --- | --- |
 | Original/planning checkout | D:/BTL2-Mobile/smart-study-scanner; mobile/verify-mobile-baseline at 5f3803d |
-| Implementation checkout | D:/BTL2-Mobile/.worktrees/mobile-implementation; mobile/m1-capture from c10da46; verified M1 working snapshot |
-| Verified local base candidate for future mobile/dev | c10da4614d2b9394330206ac6d52ad429457afeb; cached origin/mobile/application-shell; entire tree equals 0d67341 |
+| Implementation checkout | D:/BTL2-Mobile/.worktrees/mobile-implementation; mobile/dev, M1 merge34d1bb1 |
+| Historical verified mobile/dev base | c10da4614d2b9394330206ac6d52ad429457afeb; cached origin/mobile/application-shell; entire tree equals 0d67341 |
 | Local main | 714f338, older implementation; do not modify it |
 | Cached origin/main | 77b26f2; includes PR-07, does not contain final PR-08 commit (ancestor exit1) |
-| Existing mobile/dev | Created locally at verified c10da46 for authorized M1; no milestone merge yet |
+| Existing mobile/dev | M1 locally merged --no-ff at34d1bb1; source f11a5e5, feature branch retained |
 | Historical GitHub numbers | #13 PR-07; #14 PR-08 into dependency branch; #15 integration follow-up. Current remote state not checked; never assume pushed/merged from names |
 | Current remote CI / independent human review | Pending/not checked in local-only workflow; no remote operations permitted |
 
@@ -60,7 +62,7 @@ and read-only shell constitute the Gallery-to-Preview product flow.
 | ID | Status | Next acceptance/evidence |
 | --- | --- | --- |
 | M0 / PR-01–08 | Implemented; historical local evidence inspected | Regression only when affected; no feature redo |
-| M1 / PR-09/10 | Local implementation/verification Passed; review/integration pending | AC-09.1–4 + AC-10.1–4; docs/capture-verification.md |
+| M1 / PR-09/10 | Completed; locally integrated34d1bb1 | AC-09.1–4 + AC-10.1–4; docs/capture-verification.md |
 | M2 / PR-11/12 | Not started | Durable lifecycle + placeholder unavailable; deterministic Fake retrieval/recovery; Search |
 | M3 / PR-13/14 | Not started | Metadata/delete/GC/races, Zoom/Copy/context |
 | M4 / PR-15 | Not started | Ordered batch/persistent manifest/per-item retry |
@@ -124,8 +126,7 @@ bytes, not a measured tokenizer count); optional trace/case/history files load o
 when relevant. App tests, APK/device checks and remote operations were not run.
 Remote CI and independent human review remain Pending.
 
-M1 is implemented and locally verified; finish only its recorded local review/
-integration. Do not repeat PR-01–10. Next ready milestone is M2 (PR-11/12),
+M1 is complete and locally merged. Do not repeat PR-01–10. Next ready milestone is M2 (PR-11/12),
 phase-02-ocr-search.md, after task-owner authorization for that scope. Normal OCR
 is placeholder unavailable; external E-OCR owns the real engine. Reuse the SDK58
 dependencies, existing AVD and compatible native artifacts; no remote Git/GitHub.
@@ -168,6 +169,11 @@ authorized/actually verified. No per-command diary or duplicate status tables.
 - APK is local Android Debug signed, pre-integration, x86_64 QA only. Physical
   optics/flash, API33/final artifact, external real OCR, Sentry delivery/privacy,
   independent human review and remote CI remain Pending under their later owners.
-- Local integration SHA: pending. No push/fetch/pull/GitHub operation.
+- Local review Passed; source commit f11a5e59f75f29c7275c6d2e0cdc50fd66c3933f;
+  local --no-ff merge 34d1bb1d7dd5108305b3b8a5de725091797f0108. App/source/config
+  diff versus the tested feature commit is empty. No remote operations.
+- Post-merge archive/spec hashes and native fingerprint were verified unchanged.
+  File-scoped attributes preserve the immutable archive and approved monitoring
+  formatting plus native/plan line endings across Windows branch switches.
 - Next: M2 OCR lifecycle and Search, original PR-11/12; do not start outside
   current M1 authorization. H-SEARCH approval/remaining phase dependencies apply.
