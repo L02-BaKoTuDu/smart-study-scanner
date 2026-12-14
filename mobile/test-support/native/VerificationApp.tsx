@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Button, ScrollView, StyleSheet, Text } from 'react-native';
 import { runOcrSmoke } from './runOcrSmoke';
 import { runStorageSmoke, verifyStorageRestart } from './runStorageSmoke';
 import { prepareNativeOcrFixtures, runNativeOcrSmoke } from './runNativeOcrSmoke';
 import { runSaveSmoke, runSaveRestartSmoke } from './runSaveSmoke';
 import { runSubjectSmoke,runSubjectRestartSmoke } from './runSubjectSmoke';
+const CaptureVerificationHost=lazy(()=>import('./CaptureVerificationHost'));
 
 export function VerificationApp() {
   const [result, setResult] = useState('Ready');
   const [busy, setBusy] = useState(false);
   const [ocrPrepared, setOcrPrepared] = useState(false);
+  const [capture,setCapture]=useState(false);
   async function run() {
     setBusy(true);
     try {
@@ -61,6 +63,7 @@ export function VerificationApp() {
     try { const outcome=await (restart ? runSubjectRestartSmoke() : runSubjectSmoke()); setResult(`PASS public Subjects ${restart ? 'restart ' : ''}${outcome.passed}/${outcome.total} (native)`); }
     catch { setResult('FAIL: public Subjects check'); } finally { setBusy(false); }
   }
+  if(capture) return <Suspense fallback={<Text>Opening Capture verification</Text>}><CaptureVerificationHost onClose={()=>setCapture(false)} /></Suspense>;
   return <ScrollView contentContainerStyle={styles.root}>
     <Text accessibilityRole="header" style={styles.title}>Verification • Fake OCR</Text>
     <Text>Debug test app • App telemetry off • Native OCR only by explicit probe</Text>
@@ -73,6 +76,7 @@ export function VerificationApp() {
     <Button title="Verify Save after restart" disabled={busy} onPress={() => save(true)} />
     <Button title="Run public Subject checks" disabled={busy} onPress={() => subjects(false)} />
     <Button title="Verify Subjects after restart" disabled={busy} onPress={() => subjects(true)} />
+    <Button title="Open Capture failure verification" disabled={busy} onPress={()=>setCapture(true)} />
     <Text accessibilityRole="alert">{result}</Text>
   </ScrollView>;
 }

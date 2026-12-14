@@ -269,6 +269,24 @@ offline startup and large-text checks subsequently passed. Current evidence and 
 [shell-verification.md](docs/shell-verification.md). Real Sentry delivery/privacy
 and independent human review are not asserted.
 
+## M1 — Capture and image review (original PR-09/10)
+
+Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work**.
+Codex implemented scoped private drafts, Gallery/Camera adapters, crop/rotate,
+metadata/subject selection, basic Preview, Library thumbnails and unavailable OCR
+composition. It added a small Android camera-flash capability query without
+changing the frozen native OCR implementation. Common Save observation uses
+serialized business execution evidence, including ambiguous acknowledgements.
+
+Final host regression: 221 tests/27 suites, TypeScript, lint, architecture,
+production preflight, Expo dependency compatibility and Doctor20/20 passed.
+Native debug/release builds and scoped API34 Gallery/Camera/transform/failure/
+restart/offline/200% checks passed; see docs/capture-verification.md for actual
+artifact identities, failed fixture attempts and evidence boundaries. Codex also
+corrected Metro watch mode and scoped the debug build to its APK task. Live local
+integration outcomes belong in tmp/plans/PROGRESS.md. External real OCR, physical
+quality, final production/privacy gates and human/student review remain pending.
+
 ## PR-08 — local subject management and browsing
 
 Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work**. Codex

@@ -1,0 +1,13 @@
+# Preserve reviewed native inputs across Windows branch switches.
+mobile/package-lock.json text eol=lf
+mobile/modules/scanner-camera/** text eol=lf
+mobile/plugins/withStillCamera.js text eol=lf
+mobile/AGENTS.md text eol=lf
+mobile/tmp/plan.md text eol=lf
+mobile/tmp/plans/*.md text eol=lf
+# Audit archive retains original bytes/formatting; validate by its recorded hash.
+mobile/tmp/plans/archive/original-plan.md -text -whitespace
+# Preserve the approved imported monitoring document's original EOF formatting.
+mobile/docs/monitoring.md text eol=lf whitespace=-blank-at-eof
+# Preserve supplied product specification snapshots exactly.
+mobile/docs/specifications/** -text -whitespace

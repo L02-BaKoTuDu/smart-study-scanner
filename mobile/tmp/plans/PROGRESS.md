@@ -1,0 +1,196 @@
+# Progress and handoff
+
+Current execution: M1 (original PR-09/10) completed and locally integrated on
+2026-12-14. Active branch mobile/dev; feature mobile/m1-capture preserved.
+Source commit f11a5e59f75f29c7275c6d2e0cdc50fd66c3933f; local --no-ff merge
+34d1bb1d7dd5108305b3b8a5de725091797f0108. Mandatory local checks Passed.
+Application/native/config content equals the tested feature commit; no conflict
+resolution or source change occurred during integration. No test/build rerun is
+needed for this documentation checkpoint. Main and existing branches are intact.
+M1 implementation used no remote operations. On2026-12-14 the owner authorized
+one push of mobile/dev to publish this handoff. No other remote operations are
+authorized; remote CI and human review remain Pending.
+Next ready scope: M2 (PR-11/12), awaiting task-owner authorization.
+
+## Local facts (read without network)
+
+| Item | Observed local state |
+| --- | --- |
+| Original/planning checkout | D:/BTL2-Mobile/smart-study-scanner; mobile/verify-mobile-baseline at 5f3803d |
+| Implementation checkout | D:/BTL2-Mobile/.worktrees/mobile-implementation; mobile/dev, M1 merge34d1bb1 |
+| Historical verified mobile/dev base | c10da4614d2b9394330206ac6d52ad429457afeb; cached origin/mobile/application-shell; entire tree equals 0d67341 |
+| Local main | 714f338, older implementation; do not modify it |
+| Cached origin/main | 77b26f2; includes PR-07, does not contain final PR-08 commit (ancestor exit1) |
+| Existing mobile/dev | M1 locally merged --no-ff at34d1bb1; source f11a5e5, feature branch retained |
+| Historical GitHub numbers | #13 PR-07; #14 PR-08 into dependency branch; #15 integration follow-up. Current remote state not checked; never assume pushed/merged from names |
+| Current remote CI / independent human review | Pending/not checked in local-only workflow; no remote operations permitted |
+
+Planning documents are mirrored byte-for-byte in both checkouts, because the old
+checkout owns the original plan/spec amendments while the implementation checkout
+owns current code/evidence. They are one logical plan, not separate roadmaps.
+Keep their handoff synchronized when deliberately updating this workspace.
+tmp remains ignored under existing Git rules; use explicit file inspection.
+
+## Completed work — exclude from remaining implementation
+
+| Original ID | Source commit | Implemented / recorded evidence in implementation mobile/ |
+| --- | --- | --- |
+| PR-01 | a0e6c62 + baseline fix5f3803d | Locked SDK/toolchain/build/startup; docs/baseline-verification.md |
+| PR-02 | 97c82ff | Jest/RNTL/architecture/production guards; docs/test-foundation.md |
+| PR-03 | 4d70f25 | OcrEngine + ProcessOcr contracts; deterministic Fake; isolated test app; docs/ocr-contract-verification.md |
+| PR-04 | 1fd9793 | Historical native spike exists; debug/release + real API34 component evidence in docs/native-ocr-verification.md. Frozen legacy work, not production integration or a new task |
+| PR-05 | 31e0869 | SQLite/migrations/FTS/private files/leases; native8/8 and restart; docs/storage-foundation-verification.md |
+| PR-06 | 0ccc09d | Shared durable Save/receipts/compensation and queries; native public Save7/7 + restart3/3; docs/library-save-verification.md |
+| PR-07 | 3a8419d + evidence317314c | One graph, Router/tokens/fonts, real read states, strict gated telemetry; API34 tabs/Back/resume/offline/200% and both native builds; docs/shell-verification.md |
+| PR-08 | d6e78e7 + evidence0d67341 | Subject CRUD/name/revision rules, counts/4 sorts/Uncategorized/S07/editor; native8/8 + restart3/3, actual UI/keyboard/200%; docs/subject-management-verification.md |
+
+Recorded aggregate: 187 tests/22 suites; strict app/test TypeScript, lint,
+architecture (61 production files) and production guard passed in the prior
+implementation session; final affected tests21/21 passed. These were inspected,
+not rerun during documentation work. Historical checkpoint records source CI
+49113585962 (PR-07,169 tests/19 suites) and49114446359 (PR-08,187/22) successful;
+they are historical evidence, not fresh remote status or a current local merge gate.
+Existing evidence is immutable for this refactor, including older checkpoint
+wording. Live status belongs here rather than triggering CI-only source commits.
+
+The normal composition currently has no OCR runner/engine, Capture acquisition,
+Search implementation, document edit/delete, advanced Preview, Batch or Catalog.
+PlaceholderOcrEngine does not yet exist. Existing native factory is not activated
+by normal bootstrap. Do not redo OcrEngine/Fake/contracts or assume storage Save
+and read-only shell constitute the Gallery-to-Preview product flow.
+
+## Remaining milestone status
+
+| ID | Status | Next acceptance/evidence |
+| --- | --- | --- |
+| M0 / PR-01–08 | Implemented; historical local evidence inspected | Regression only when affected; no feature redo |
+| M1 / PR-09/10 | Completed; locally integrated34d1bb1 | AC-09.1–4 + AC-10.1–4; docs/capture-verification.md |
+| M2 / PR-11/12 | Not started | Durable lifecycle + placeholder unavailable; deterministic Fake retrieval/recovery; Search |
+| M3 / PR-13/14 | Not started | Metadata/delete/GC/races, Zoom/Copy/context |
+| M4 / PR-15 | Not started | Ordered batch/persistent manifest/per-item retry |
+| M5 / PR-17/18 | Not started | Actual Catalog import + monitored Save/Search/Catalog/failure/privacy/query gates; real-OCR portion deferred to M7 |
+| M6 / PR-19–21 preparation | Not started | Full pre-integration regression, API33 candidate, standalone placeholder APK explicitly labelled pre-integration |
+| E-OCR / PR-16 | External; pending | Compatible real engine/evaluation evidence per ocr-handoff |
+| M7 / PR-19–21 final | Blocked on external/final gates | Real engine, full production metrics/study, exact signed API34/API33 APK |
+
+## Decisions / blockers
+
+- Approved and retained: H-TEST isolated .test/Fake/Noop; H-DATA virtual
+  Uncategorized, non-destructive subject deletion, title1–200 Unicode codepoints,
+  subject1–120 NFC/whitespace/case-insensitive retaining accents, effective browse
+  date capturedAt ?? createdAt. H-MONITOR fixed success/failure scope is approved.
+- Current request supersedes historical H-NATIVE/ADR-06 production ownership:
+  no app-team ML Kit installation/native adapter/model choice/accuracy benchmark.
+  Existing PR-04 code/evidence is preserved; external engine is not activated.
+- Batch remains in scope; do not reopen inclusion as a routine approval question.
+  H-SEARCH exact literal AND/prefix/folding/date semantics and H-CATALOG live
+  deployment/UX suitability still need their recorded decisions reconciled with
+  relevant specs at M2/M5; resolve only real ambiguity, not settled architecture.
+- Actual Sentry account/final-wire/IP/SDK metadata/query/privacy/retention gates
+  remain unverified; remote collection stays fail-closed/Noop until proven.
+  Placeholder/Fake/pre-integration data cannot establish production OCR metrics.
+- API33 device access, physical capture/flash/ABI evidence, signing custodian,
+  distribution authorization and >=5 non-team participants remain final blockers.
+  They do not block independent M1–M5 development or justify fake completion.
+
+## Authoritative source / evidence map
+
+- Current code, package scripts/lock, AI_ASSISTANCE and all verification documents/
+  screenshots: implementation checkout mobile/ above. Expo58.1.3/RN0.88.2/React19.3
+  observed in its manifest; do not reinstall or upgrade to start the next phase.
+- Normative architecture/monitoring amendments and product inputs: ORIGINAL
+  checkout mobile/docs/architecture.md, mobile/docs/monitoring.md,
+  mobile/tmp/Features.txt, mobile/tmp/04-MVP-Scope-and-Implementation-Plan.md.
+  Implementation copies now match the amended sources byte-for-byte; product
+  inputs were copied for self-contained execution. Preserve the originals.
+- Original dirty files to preserve: mobile/docs/architecture.md SHA256
+  dfb8151289e8dde176c3484dcc74f9ea28f7630da4cb2fe0536c75a56f0f8a7f;
+  untracked mobile/docs/monitoring.md SHA256
+  023e223e473e3055683b4d278ca1b496e9d3f83584247358d3b63fc145b4f470;
+  untracked root HANDOFF.md. Old HANDOFF/cache progress is historical, not current
+  authorization or workflow. Preserve all those files without overwriting.
+- Archive exact input:312327 bytes, SHA256 f13cd5691a510fb51c150c66855ad8d043f2774527809b1b9b0892ad6713d4bd.
+  [archive/original-plan.md](archive/original-plan.md) is audit-only, unchanged.
+
+## Next session
+
+### Historical documentation-refactor validation
+
+Local validator Passed: all21 original PR mappings/requirements/dependencies,
+75 exact original AC bodies (once each),32 original EMU step/result scenarios,
+acyclic original/local dependency graphs,130 local links across two identical
+planning mirrors, and1501 protected source/evidence/spec files unchanged. Archive
+is byte-identical at312327 bytes and the SHA above. No current branch/ref was
+created or rewritten; tracked edits are documentation only. tmp/plans files are
+present on disk under existing ignore rules and were explicitly inspected.
+Default M1 context is about34 KB versus328 KB for old plan+AGENTS (about90% fewer
+bytes, not a measured tokenizer count); optional trace/case/history files load only
+when relevant. App tests, APK/device checks and remote operations were not run.
+Remote CI and independent human review remain Pending.
+
+M1 is complete and locally merged. Do not repeat PR-01–10. Next ready milestone is M2 (PR-11/12),
+phase-02-ocr-search.md, after task-owner authorization for that scope. Normal OCR
+is placeholder unavailable; external E-OCR owns the real engine. Reuse the SDK58
+dependencies, existing AVD and compatible native artifacts; no remote Git/GitHub.
+
+At meaningful checkpoints replace this handoff with: milestone/branch/base/tested
+SHA and dirty scope; completed original AC IDs; actual command exits/test/native
+fingerprint/device/engine/evidence; local review/merge SHA; remaining blockers and
+next ready milestone. Keep remote CI/human review Pending unless separately
+authorized/actually verified. No per-command diary or duplicate status tables.
+
+## M1 verified checkpoint — 2026-12-14
+
+- Original PR-09/10 and AC-09.1–4/AC-10.1–4: scoped local checks Passed.
+  EMU-009/010/011/012 and affected005/006/007/008 checks passed. Full evidence and
+  failed fixture attempts: implementation mobile/docs/capture-verification.md (source map above).
+- Final source: typecheck, lint, test:ci221/221 in27 suites, architecture79 files,
+  production guard exit0. Expo dependency check up to date; Doctor20/20.
+- Normal composition uses real existing OcrEngine contract + explicit unavailable
+  Placeholder. No runner yet; no Fake/native factory in normal import graph.
+  Legacy native factory is frozen in ocr/native-module.ts for existing probes.
+- Gallery/Camera, permission/fallback/retake/flash facts, private immutable drafts,
+  genuine crop/rotate/EXIF, retained metadata/SubjectEditor, common receipt-aware
+  Save observation, saved-ID Preview and actual Library/Subject photos/counts done.
+  Persisted terminal OCR outcomes remain visible; no recognized text is fabricated.
+- Native debug/release builds Passed; final native fingerprint
+  0491d0c0a9aff75e112efc8f3032473b05ef7db99c2b19043f55e0e0c1f651fa.
+  Optional Camera barcode/document-scanner runtimes disabled; no native OCR source,
+  model or dependency change. Normal APK SHA256
+  b2ad9525b4337466a93ec2ddcbe3c97f7a049cf648a5b70af11067b279bfdf94.
+- API34 x86_64 Medium_Phone/emulator-5554: native Save7/7 + restart3/3,
+  Subjects8/8 + restart3/3; native PNG/DB readback3/3, exact saved receipts,
+  original Gallery hashes unchanged; real rollback/retry FakeTelemetry1/1.
+- Normal release Gallery→Subject/create→Save→Preview→Library and subject-origin
+  Camera denial/grant/fallback/retake→Save→Preview→same subject Passed.
+  Two controlled documents persist in M1_NormalGeometry. No data wipe/uninstall.
+- Font200%/keyboard/48dp controls verified; unsaved large-font draft discarded.
+  Metro stopped; Wi-Fi/data0 and no default route, cold PID12208→13542 restored
+  both photos/subject offline. Background/resume retained context; bounded current
+  PID log had0 fatal/JS matches. Font1.0/Wi-Fi1/data1/IME1 restored. Metro stopped.
+- APK is local Android Debug signed, pre-integration, x86_64 QA only. Physical
+  optics/flash, API33/final artifact, external real OCR, Sentry delivery/privacy,
+  independent human review and remote CI remain Pending under their later owners.
+- Local review Passed; source commit f11a5e59f75f29c7275c6d2e0cdc50fd66c3933f;
+  local --no-ff merge 34d1bb1d7dd5108305b3b8a5de725091797f0108. App/source/config
+  diff versus the tested feature commit is empty. No remote operations.
+- Post-merge archive/spec hashes and native fingerprint were verified unchanged.
+  File-scoped attributes preserve the immutable archive and approved monitoring
+  formatting plus native/plan line endings across Windows branch switches.
+- Next: M2 OCR lifecycle and Search, original PR-11/12; do not start outside
+  current M1 authorization. H-SEARCH approval/remaining phase dependencies apply.
+
+## Publication / portable handoff — 2026-12-14
+
+Owner request: package current work and push mobile/dev once. This exception
+supersedes earlier no-push wording only for this checkpoint; local workflow
+continues for future implementation. No main/other branch update or CI polling.
+Start at mobile/HANDOFF.md, then the standard context order. M2 remains next and
+is not authorized by this packaging request.
+
+Tracked portable inputs: docs/architecture.md, docs/monitoring.md,
+docs/specifications/features.txt (Features.txt), docs/specifications/mvp-scope.md
+(MVP scope document). Use these on a new checkout; ignored tmp input files and
+machine cache paths are historical/local conveniences, not required handoff files.
+Previous source/merge/test/APK/evidence identities remain unchanged. This is a
+documentation-only packaging checkpoint; no app tests/builds were rerun.

@@ -1,0 +1,421 @@
+BAKOTUDU / SMART STUDY SCANNER
+MÔ TẢ TÍNH NĂNG VÀ ÁNH XẠ LUỒNG FIGMA
+
+Ngày tổng hợp: 12/12/2026
+
+Phạm vi tài liệu
+- Tổng hợp tính năng theo MVP spec và các thay đổi Figma/prototype đã thực hiện trong session.
+- Giữ mã F1–F5 của api-contracts/spec.md; các mục con giúp tách tính năng thành luồng triển khai và kiểm thử.
+- “Có trong Figma” không đồng nghĩa đã triển khai trong app Android. Camera, OCR, lưu trữ, nhập liệu và clipboard thật phải kiểm tra trên app.
+- Node ID bên dưới lấy từ lần làm việc đã xác nhận trong session, không phải một lần kiểm tra lại Figma trực tiếp ngày lập tài liệu. Nếu node thay đổi, tra theo tên màn hình và luồng tương ứng.
+
+File Figma:
+https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/bakotudu-smart-study-scanner-prototype
+
+============================================================
+1. DANH MỤC MÀN HÌNH VÀ THÀNH PHẦN HỖ TRỢ
+============================================================
+
+S01 — Home / Library
+Node: 428:7902
+Vai trò: Duyệt tài liệu đã lưu, mở tài liệu, tìm kiếm, lọc theo ngày và bắt đầu thêm tài liệu.
+Link: https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/?node-id=428-7902
+
+S02 — Gallery Import
+Node: 428:7871
+Vai trò: Chọn một hoặc nhiều ảnh đã chụp, thể hiện lựa chọn và đi tiếp tới Review hoặc Batch Import.
+Link: https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/?node-id=428-7871
+
+S03 — Camera Capture
+Node: 428:7821
+Vai trò: Chụp ảnh mới, điều khiển flash, xử lý quyền và chuyển sang Gallery khi cần.
+Link: https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/?node-id=428-7821
+
+S04 — Review Image
+Node đại diện Gallery: 428:7894
+Node đại diện Camera: 439:15667
+Vai trò: Xem ảnh đã chọn/chụp, crop/rotate, thay ảnh/chụp lại và xác nhận đi tiếp.
+Link: https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/?node-id=428-7894
+
+S05 — Save Document
+Node: 428:7833
+Vai trò: Kiểm tra ảnh, nhập tiêu đề, chọn/tạo Subject và lưu tài liệu.
+Link: https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/?node-id=428-7833
+
+S06 — Subjects
+Node: 428:7847
+Vai trò: Duyệt Subject, xem số lượng tài liệu, tạo Subject, sắp xếp và mở menu quản lý Subject.
+Link: https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/?node-id=428-7847
+
+S07 — Subject Documents
+Node đại diện Digital Electronics: 428:7859
+Vai trò: Duyệt tài liệu trong một Subject, thêm tài liệu vào Subject, sửa Subject và tìm kiếm trong Subject.
+Link: https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/?node-id=428-7859
+
+S08 — Search
+Node Global Search: 428:7931
+Vai trò: Tìm theo tiêu đề và OCR text, kết hợp bộ lọc Subject/ngày, xem kết quả và mở Preview.
+Link: https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/?node-id=428-7931
+
+S09 — Document Preview
+Node đại diện: 428:7919
+Vai trò: Xem ảnh đã lưu, metadata, trạng thái/nội dung OCR, zoom và sửa thông tin tài liệu.
+Link: https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/?node-id=428-7919
+
+Các màn hình/overlay bổ trợ:
+- M01 Add Document / Source Picker: 428:7955.
+- M02 Create Subject — Default: 428:9049.
+- M02 Create Subject — From Save: 428:8519.
+- M02 Edit Subject — Digital Electronics: 428:9058.
+- M03 OCR Status/Error: nhóm trạng thái OCR và phản hồi trong Preview; không bắt buộc một màn hình OCR riêng.
+- Batch Import / Setup: 551:27636.
+- Batch Document Preview: 551:28059.
+- Batch Zoom: 680:43522.
+- Edit Document Details — tài liệu mẫu đầu tiên: 437:14649.
+- Subject selector — từ Save: 428:8513.
+- Subject selector — từ Edit Details: 437:14573.
+- Subject filter: 478:15596.
+- Date range filter: 478:15247.
+- Calendar: 478:15316.
+- Document options: 530:26502.
+- Confirm Delete Document: 530:26477.
+- Confirm Delete Subject: 530:26452; Subject bổ sung có ngữ cảnh xác nhận tương ứng.
+
+Số màn hình chức năng chính là 9. Các frame loading, empty, error, zoom, dialog và từng tài liệu/môn mẫu là trạng thái/ngữ cảnh bổ trợ, không phải các tính năng độc lập.
+
+============================================================
+2. MÔ TẢ TÍNH NĂNG VÀ MAP LUỒNG FIGMA
+============================================================
+
+F1 — NHẬP ẢNH BÀI GIẢNG
+MVP mapping: F1; US-01, US-02.
+
+F1.1. Nhập một ảnh từ Gallery
+Mô tả:
+- Sử dụng ảnh đã chụp bằng camera mặc định, không bắt người dùng chụp lại trong app.
+- Cho phép chọn, kiểm tra và thay ảnh trước khi lưu.
+Luồng Figma:
+  S01 Library hoặc S07 Subject Documents
+  → nhấn FAB “+ Document”
+  → M01 Add Document
+  → “Choose photo”
+  → quyền truy cập ảnh nếu cần
+  → S02 Gallery: chọn một ảnh, Continue
+  → S04 Review
+  → S05 Save Document
+  → S09 Preview
+  → Back về Library hoặc Subject ban đầu.
+Màn hình: S01/S07, M01, S02, S04, S05, S09.
+Trạng thái cần xử lý: chưa cấp quyền, từ chối quyền, loading, Gallery rỗng, lỗi nhập, chưa chọn ảnh, đã chọn ảnh, hủy.
+Quy tắc: Hủy trước Save không tạo tài liệu rỗng; không yêu cầu quyền camera để nhập ảnh Gallery.
+
+F1.2. Chụp ảnh bằng Camera
+Mô tả:
+- Chụp mới ảnh bảng/slide, xem lại và chụp lại khi cần.
+- Gallery là lựa chọn thay thế khi camera không khả dụng hoặc không được cấp quyền.
+Luồng Figma:
+  S01/S07 → FAB “+ Document” → M01 → “Take a photo”
+  → xin quyền nếu chưa có → Camera loading → S03 Camera
+  → “Capture image” → S04 Camera Review
+  → Continue → S05 Save → S09 Preview.
+Nhánh phục hồi:
+  Permission denied/error → retry, Not now hoặc Gallery.
+  Camera Review → Retake → S03 Camera.
+Màn hình: M01, S03, S04, S05, S09.
+Node quyền Camera đại diện: 428:8220; Camera loading: 428:8229.
+Quy tắc: Prototype có nhánh ghi nhớ quyền; việc cấp quyền OS và camera thật cần triển khai/kiểm thử riêng.
+
+F1.3. Kiểm tra và điều chỉnh ảnh
+Mô tả:
+- Xem ảnh trước khi lưu; crop, rotate và xác nhận.
+- Với ảnh Gallery dùng “Change photo”; với ảnh Camera dùng “Retake”.
+Luồng Figma:
+  S02/S03 → S04 Review → Crop/Rotate → Review đã điều chỉnh
+  → Continue → S05 Save.
+Nhánh thay ảnh:
+  Gallery Review → Change photo → S02.
+  Camera Review → Retake → S03.
+Màn hình: S04 và các trạng thái crop/rotate theo tài liệu/nguồn ảnh.
+Giới hạn: Các trạng thái ảnh trong prototype không chứng minh thuật toán crop/perspective, khử lóa hoặc xử lý ảnh thật.
+
+F1.4. Batch Import nhiều ảnh
+Phạm vi: Mở rộng luồng nhập ảnh đã có trong thiết kế; spec tối thiểu không bắt buộc batch.
+Mô tả:
+- Chọn nhiều ảnh theo thứ tự và dùng chung Subject/tiêu đề cơ sở.
+- Mỗi ảnh trở thành một document riêng; các tiêu đề có thứ tự tương ứng.
+- Có thể bỏ ảnh khỏi danh sách trước khi import.
+Luồng Figma:
+  S01/S07 → M01 → S02: chọn nhiều ảnh → Continue
+  → Batch Import / Setup (551:27636)
+  → chọn Subject, chỉnh tiêu đề cơ sở, kiểm tra/bỏ ảnh
+  → “Import N Documents”
+  → S07 của Subject đã chọn
+  → chọn một tài liệu → Batch Preview (551:28059)
+  → Zoom (680:43522) → Back về Batch Preview.
+Quy tắc: Giữ thứ tự lựa chọn, số lượng document và ngữ cảnh Subject; trạng thái OCR theo từng ảnh, không dùng một kết quả OCR chung cho cả batch.
+
+F1.5. Lưu ảnh và metadata
+MVP mapping: Hỗ trợ F1 và F4.
+Mô tả:
+- Nhập tiêu đề, chọn Subject hoặc Uncategorized, tạo Subject mới khi cần.
+- Lưu ảnh và metadata; không đợi OCR hoàn tất mới cho phép lưu.
+Luồng Figma:
+  S04 → S05 Save
+  → nhập/kiểm tra tiêu đề
+  → chọn Subject; nếu chưa có: Create Subject → M02 → quay lại Save
+  → Save document → S09 Preview
+  → Back về nơi bắt đầu thêm tài liệu.
+Trạng thái: field empty/focused/filled/error, Subject selector, tên Subject trống/trùng, lỗi lưu và Retry Save.
+Node lỗi lưu đại diện: 428:8529.
+Quy tắc:
+- Chỉ báo lỗi tiêu đề khi Save với giá trị không hợp lệ; không báo lỗi chỉ vì chạm vào field.
+- Không ghi đè tiêu đề đã nhập bằng tên tài liệu mẫu cũ.
+- Lỗi lưu giữ draft để retry; không giả báo thành công.
+- Trong app thật, phải lưu ảnh và metadata bền vững trước khi báo thành công.
+- Các frame saving/success cũ có thể còn làm tham chiếu; luồng Save hiện đã sửa đi thẳng Preview, không bắt qua một trang success riêng.
+
+F2 — OCR OFFLINE VÀ LẬP CHỈ MỤC
+MVP mapping: F2; US-03.
+
+F2.1. Theo dõi OCR cho từng tài liệu
+Mô tả:
+- Trích xuất text hỗ trợ tìm kiếm theo định hướng OCR on-device của spec.
+- Phân biệt pending/processing, completed, failed và no-text.
+- Ảnh vẫn có thể xem, duyệt và tìm theo tiêu đề khi OCR chưa xong hoặc thất bại.
+Luồng Figma:
+  S05 Save hoặc Batch Import
+  → S09/Batch Preview có trạng thái OCR
+  → processing → completed, failed hoặc no-text
+  → Library/Subject Documents/Search hiển thị trạng thái tương ứng.
+Màn hình/component: S05, S09, S01, S07, S08; M03; Status/OCR và Document/OCRSection.
+Node component nguồn: Status/OCR 428:7725; Document/OCRSection 428:7759.
+Quy tắc:
+- Đổi màn hình, zoom hoặc sửa metadata không tự biến failed thành completed.
+- No-text là kết quả không nhận diện được chữ, khác với lỗi xử lý.
+- Không xem keyword mẫu trong Figma là kết quả chạy OCR thật.
+
+F2.2. Retry OCR và xem nội dung nhận diện
+Mô tả:
+- Retry khi lỗi; hiển thị text khi có kết quả.
+- OCR dài có chế độ thu gọn/mở rộng; chỉ hiển thị các dòng hoàn chỉnh.
+- Copy Text có trong giao diện.
+Luồng Figma:
+  S09 OCR failed → Retry OCR → processing → kết quả.
+  S09 completed → Show more/Show less → mở rộng/thu gọn text.
+  S09 completed → Copy Text → phản hồi demo.
+Màn hình: S09, trạng thái OCR và M03 liên quan.
+Giới hạn: Copy Text trong prototype là phản hồi mô phỏng, chưa xác nhận ghi clipboard. OCR engine, retry job và index thật phải kiểm tra trên app.
+
+F3 — TÌM KIẾM TÀI LIỆU
+MVP mapping: F3; US-04.
+
+F3.1. Global Search
+Mô tả:
+- Một trường tìm kiếm cho tiêu đề và OCR text khả dụng.
+- Kết quả có thumbnail, tiêu đề, Subject, trạng thái OCR và snippet/highlight phù hợp.
+- Một tài liệu không nên lặp thành nhiều kết quả chỉ vì khớp cả title và OCR.
+Luồng Figma:
+  S01: nhấn Search hoặc bottom navigation Search
+  → S08 Global Search (428:7931)
+  → nhập/chọn query mẫu → results
+  → chọn kết quả → S09
+  → Back về kết quả với query/filter trước đó.
+Trạng thái: query rỗng, focused, có query, loading, results, no results, error và Retry.
+Node error đại diện: 428:9135; empty: 428:9126.
+Quy tắc: Query rỗng vẫn có thể duyệt danh sách; pending/failed/no-text OCR không loại tài liệu khỏi title search. Error và loading không đồng thời hiển thị thông báo “không có kết quả”.
+
+F3.2. Search trong Subject
+Mô tả:
+- Tìm tài liệu trong Subject đang mở; không tự chuyển sang tất cả Subject khi clear query.
+Luồng Figma:
+  S06 → S07: chọn Subject
+  → “Search in this subject” → S08 có Subject scope
+  → query/results → S09 → Back giữ query và Subject.
+Ngữ cảnh mẫu:
+- Digital Electronics: Search empty query 435:14352; kết quả mẫu 428:9238.
+- Cryptography: Search empty query 435:14525; kết quả mẫu 428:9252.
+- Genetic Engineering: Search empty query 435:14696; kết quả mẫu 428:9266.
+- Bảy Subject bổ sung: xem mục F4.2.
+Quy tắc: Subject scope hiện ở bộ lọc; không lặp thành header/chip không cần thiết. Việc đổi scope phải do thao tác rõ ràng của người dùng.
+
+F3.3. Kết hợp keyword, Subject và ngày
+Mô tả:
+- Lọc kết quả bằng Subject và khoảng ngày, độc lập với keyword.
+- Mở bộ chọn ngày, calendar hoặc danh sách Subject; Apply để cập nhật.
+Luồng Figma:
+  S08 → Subject filter (478:15596) → chọn Subject → Apply → S08.
+  S08 → Date range (478:15247) → Calendar (478:15316)
+  → chọn From/To → Apply → S08.
+Các thao tác Clear:
+- Clear query: xóa keyword, giữ Subject/ngày.
+- Clear dates: xóa khoảng ngày, giữ Subject/keyword.
+- Clear filters: xóa Subject/ngày áp dụng, giữ keyword.
+Quy tắc: Clear query chỉ hiện khi có keyword; thông điệp empty phân biệt chưa có dữ liệu, không khớp keyword hoặc không khớp filter. Không có kết quả OCR không đồng nghĩa ảnh đã bị mất.
+
+F4 — TỔ CHỨC SUBJECT VÀ DUYỆT TÀI LIỆU
+MVP mapping: F4; US-05.
+
+F4.1. Home / Library và điều hướng chính
+Mô tả:
+- Xem thumbnail, tiêu đề, ngày và trạng thái OCR của tài liệu đã lưu.
+- Mở tài liệu, tìm kiếm hoặc thêm tài liệu mới.
+- Bottom navigation giữa Library, Subjects và Search.
+Luồng Figma:
+  Mở app → S01 Library → chọn tài liệu → S09 → Back về Library.
+  S01 → Subjects → S06; S01 → Search → S08.
+Trạng thái: loading, thư viện rỗng, lỗi tải, có dữ liệu và sau khi lưu.
+Quy tắc: Thumbnail, title, Subject và document mở ra phải cùng một tài liệu. FAB “+ Document” tách khỏi nội dung cuộn và không che phần cuối danh sách.
+
+F4.2. Subjects và Subject Documents
+Mô tả:
+- Liệt kê Subject và số tài liệu; sắp xếp Name/Created theo các trạng thái thiết kế.
+- Mở Subject để duyệt tài liệu, thêm tài liệu vào đúng ngữ cảnh và tìm trong Subject.
+- Uncategorized xuất hiện khi cần để truy cập tài liệu chưa phân loại.
+Luồng Figma:
+  Bottom navigation Subjects → S06 → chọn Subject → S07
+  → chọn document → S09 → Back về Subject.
+  S07 → FAB “+ Document” → M01 → nhập/chụp → Review → Save
+  → Preview → Back về Subject ban đầu.
+Các Subject bổ sung đã được tạo để không bỏ sót tài liệu mẫu:
+  Subject                    | Subject Documents | Scoped Search
+  Discrete Mathematics       | 685:52265         | 685:52707
+  Plant Anatomy              | 685:53487         | 685:53929
+  Optics                     | 685:54709         | 685:55151
+  Data Acquisition           | 685:55931         | 685:56373
+  Applied Mathematics        | 685:57153         | 685:57595
+  Algebraic Topology         | 685:58375         | 685:58817
+  Architecture               | 685:59597         | 685:60039
+Ngữ cảnh khác: Cryptography 428:9092; Genetic Engineering 428:9104; Linear Algebra 428:9084; Uncategorized 553:28123.
+Trạng thái: Subject loading/empty/error, danh sách có dữ liệu, Subject mới, Subject có hoặc không có tài liệu.
+Quy tắc: Không xóa nhãn môn để che lỗi thiếu navigation; số lượng phải cập nhật theo tài liệu thực tế trong ngữ cảnh prototype.
+
+F4.3. Tạo, sửa và xóa Subject
+Mô tả:
+- Tạo Subject từ trang Subjects hoặc trong lúc Save.
+- Sửa tên Subject đúng đối tượng; Save/Cancel quay lại ngữ cảnh ban đầu.
+- Có menu Delete và bước xác nhận; không xóa nhầm tài liệu khi quản lý Subject.
+Luồng Figma:
+  S06 → FAB “+ Subject” → M02 Create Subject → Save → S06.
+  S05 → Create Subject → M02 → Save → quay lại S05 để chọn/lưu.
+  S06: menu trên card hoặc S07: menu header
+  → Edit Subject → M02 Edit → Save/Cancel → nơi mở dialog.
+  S06: menu Subject → Delete Subject → Confirm → danh sách cập nhật.
+Trạng thái: tên trống, tên trùng, hợp lệ, Cancel và xác nhận xóa.
+Quy tắc: Gán Subject là thủ công; không cần “Detection keywords” trong form cơ bản và không ngụ ý AI tự phân loại.
+Giới hạn đã biết: Menu Subject sau sort/scroll có thể lệch vị trí. Đây là lỗi còn lại của prototype, không được ghi là đã sửa hoàn toàn.
+
+F4.4. Sửa thông tin tài liệu
+Mô tả:
+- Đổi tiêu đề/Subject của tài liệu đã lưu, giữ ảnh và OCR hiện có.
+- Cancel bỏ thay đổi draft; Save cập nhật metadata và trở về màn hình mở editor.
+Luồng Figma:
+  S09 → Edit details → Edit Document Details → Save/Cancel → S09.
+  S07: document menu → Edit document → Edit Document Details
+  → Save/Cancel → S07 ban đầu.
+Node editor đại diện: 437:14649; các tài liệu khác có editor theo ngữ cảnh.
+Quy tắc: Không chạy lại OCR chỉ vì đổi title/Subject; không lưu draft khi Cancel; danh sách/count/search phải phản ánh metadata mới khi Save.
+
+F4.5. Xóa tài liệu
+Phạm vi: Thao tác quản lý bổ sung đã có trong thiết kế.
+Mô tả:
+- Cho phép xóa document qua menu và xác nhận rõ đối tượng.
+- Cancel giữ tài liệu; xác nhận xóa cập nhật danh sách và số lượng.
+Luồng Figma:
+  S07 hoặc danh sách có document menu
+  → “…” → Document options (530:26502)
+  → Delete document → Confirm (530:26477)
+  → Delete → danh sách hiện tại/count cập nhật.
+Nhánh: Confirm → Cancel → quay lại danh sách, không xóa.
+Giới hạn: Xóa trong prototype thay đổi trạng thái mô phỏng; chưa chứng minh file/DB/index thật được xử lý nhất quán.
+
+F5 — PREVIEW VÀ XÁC NHẬN ĐÚNG ẢNH
+MVP mapping: F5; US-06.
+
+F5.1. Xem tài liệu và Zoom
+Mô tả:
+- Mở ảnh đọc được, xem title/Subject, ngày và OCR nếu có.
+- Phóng to để xác nhận nội dung rồi quay về đúng document/list.
+Luồng Figma:
+  S01/S07/S08 → chọn document → S09
+  → Zoom → Zoom của document → Back → S09
+  → Back → Library/Subject/Search ban đầu.
+Batch:
+  S07 → Batch Preview (551:28059) → Zoom (680:43522)
+  → Back về Batch Preview.
+Quy tắc: Giữ ảnh, tiêu đề, Subject và OCR state; quay về cùng query/filter/ngữ cảnh. Preview không bắt buộc Side-Drawer riêng.
+Giới hạn: Liên kết Zoom không chứng minh pinch/pan hoặc khả năng phục hồi scroll trên app thật.
+
+============================================================
+3. CÁC LUỒNG END-TO-END ĐỂ TRIỂN KHAI / KIỂM THỬ
+============================================================
+
+FLOW-01 — Chụp và lưu
+S01 → M01 → S03 → S04 Camera Review → S05 → S09 → S01.
+Tính năng: F1.2, F1.3, F1.5, F2, F5.
+
+FLOW-02 — Nhập một ảnh
+S01 → M01 → S02 chọn một ảnh → S04 Gallery Review → S05 → S09 → S01.
+Tính năng: F1.1, F1.3, F1.5, F2, F5.
+
+FLOW-03 — Nhập nhiều ảnh
+S01/S07 → M01 → S02 chọn nhiều ảnh → Batch Import → S07 đã chọn.
+Tính năng: F1.4, F1.5, F2, F4.2.
+
+FLOW-04 — Thêm từ Subject
+S06 → S07 → M01 → Gallery/Camera → Review → Save → Preview → S07 ban đầu.
+Tính năng: F4.2, F1, F2, F5.
+
+FLOW-05 — Tìm trong Subject
+S06 → S07 → scoped Search → results → S09 → Back giữ Subject/query.
+Tính năng: F3.2, F3.3, F5.
+
+FLOW-06 — Tìm toàn bộ và dùng filter
+S01 hoặc tab Search → S08 → query → Subject/Date filter → results → S09 → Back.
+Tính năng: F3.1, F3.3, F5.
+Kiểm tra riêng: Clear query, Clear dates, Clear filters và error → Retry.
+
+FLOW-07 — Sửa metadata
+S09 hoặc document menu ở S07 → Edit Details → Save/Cancel → nơi mở editor.
+Tính năng: F4.4; liên quan cập nhật F3 và F4.2.
+
+FLOW-08 — Quản lý Subject/document
+S06/S07 → context menu → Edit hoặc Delete → form/confirm → quay lại danh sách.
+Tính năng: F4.3, F4.4, F4.5.
+
+FLOW-09 — OCR lỗi nhưng ảnh vẫn dùng được
+Save → Preview failed/no-text → Back → Library/Subject → title search/Preview.
+Nhánh: failed → Retry OCR → processing → kết quả; Zoom/Back không tự đổi OCR state.
+Tính năng: F2, F3, F4, F5.
+
+============================================================
+4. NGOÀI PHẠM VI / KHÔNG ĐƯỢC GHI LÀ ĐÃ TRIỂN KHAI
+============================================================
+
+- AI auto-classification, smart session clustering và tự động hiểu môn học.
+- Cloud sync/backup hai chiều, collaboration và phân quyền nhiều người.
+- Tích hợp Docs/Notion; Favorites và sửa OCR thủ công đang được hoãn.
+- Cam kết nhận diện hoàn hảo công thức, code hoặc chữ viết tay.
+- Quét hóa đơn/CCCD, ký điện tử và dịch thuật.
+- Backend/web service, analytics, CI và APK release không có luồng Figma chức năng được xác nhận trong tài liệu này; phải mô tả từ implementation thật.
+- Các mẫu title/OCR/query, timed transition và Copy feedback trong Figma không phải bằng chứng engine hoặc native API đã hoạt động.
+
+============================================================
+5. NGUỒN ĐỐI CHIẾU VÀ TÌNH TRẠNG XÁC MINH
+============================================================
+
+Tài liệu trong workspace:
+- api-contracts/spec.md: phạm vi F1–F5 và user stories.
+- api-contracts/survey-report.md: phân loại màn hình và chức năng ở thời điểm khảo sát thiết kế.
+- api-contracts/contracts-proposal.md: đề xuất data model và lifecycle Save/OCR, chưa phải API triển khai.
+- docs/ux-feedback-consolidation/implementation-report.md: các sửa UX đã áp dụng.
+- docs/ux-feedback-consolidation/interaction-map.md, .csv, .json: snapshot interaction map ở giai đoạn tương ứng; không bao phủ mọi sửa đổi diễn ra sau đó.
+- docs/figma-consistency-audit.md: audit, bảy Subject bổ sung và các sửa tiếp theo.
+- BTL3-Plan/report.md: tổng hợp cải tiến, quyết định thiết kế và yêu cầu Assignment 3.
+- Lịch sử session: các sửa Search, metadata Save, title, Preview Back, OCR layout và Presentation checks sau các báo cáo cũ.
+
+Kết quả đã ghi nhận trong session:
+- Đã kiểm tra đại diện các luồng Camera, Gallery single/batch, thêm từ Subject, scoped Search, edit metadata, menu/delete và cập nhật count trong Presentation.
+- 871 kiểm tra logic Back trên 13 handler đã pass; đây không phải số người dùng, số lần user testing hoặc test Android.
+- Menu sau sort/scroll còn giới hạn anchoring: MCP báo overlayPositionType là read-only, editor bridge không khả dụng khi thử.
+- Lần scan toàn bộ liên kết cuối gặp lỗi backend MCP; không tuyên bố đã kiểm tra hoàn toàn mọi frame/interaction.
+- Sau khi triển khai app cần kiểm tra riêng lưu trữ, OCR/index, quyền thiết bị, lifecycle, offline, clipboard, zoom, runtime Android 13 và usability với người dùng thật.

@@ -1,8 +1,7 @@
-import { GoogleMlKitOcrEngine, type OcrImageReader } from './data/GoogleMlKitOcrEngine';
+import { PlaceholderOcrEngine } from './data/PlaceholderOcrEngine';
 import type { OcrEngine } from './domain/OcrEngine';
 
-/** Composition-only factory. Ordinary product composition is not activated yet. */
-export function createNativeOcrModule(images: OcrImageReader): { engine: OcrEngine; dispose(): Promise<void> } {
-  const engine = new GoogleMlKitOcrEngine(images);
-  return { engine, dispose: () => engine.dispose() };
+/** Normal composition has no transitive native or Fake engine import. */
+export function createOcrModule(): { readonly engine: OcrEngine } {
+  return Object.freeze({ engine: new PlaceholderOcrEngine() });
 }
