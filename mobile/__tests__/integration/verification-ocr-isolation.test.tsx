@@ -1,13 +1,13 @@
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import { Asset } from 'expo-asset';
-import { createNativeOcrModule } from '../../src/features/ocr/module';
+import { createNativeOcrModule } from '../../src/features/ocr/native-module';
 import { VerificationApp } from '../../test-support/native/VerificationApp';
 
 // Import the REAL native-probe driver so accidental eager factory/preparation
 // calls fail this test. Only platform entry points are deterministic doubles.
 jest.mock('expo-file-system', () => jest.requireActual('../support/FakeFiles'));
 jest.mock('expo-asset', () => ({ Asset: { fromModule: jest.fn() } }));
-jest.mock('../../src/features/ocr/module', () => ({ createNativeOcrModule: jest.fn(() => { throw new Error('Native OCR forbidden in Fake flow'); }) }));
+jest.mock('../../src/features/ocr/native-module', () => ({ createNativeOcrModule: jest.fn(() => { throw new Error('Native OCR forbidden in Fake flow'); }) }));
 jest.mock('../../test-support/native/runStorageSmoke', () => ({ runStorageSmoke: jest.fn(), verifyStorageRestart: jest.fn() }));
 jest.mock('../../test-support/native/runSaveSmoke', () => ({ runSaveSmoke: jest.fn(), runSaveRestartSmoke: jest.fn() }));
 
