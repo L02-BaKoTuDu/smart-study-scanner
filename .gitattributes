@@ -9,3 +9,5 @@ mobile/tmp/plans/*.md text eol=lf
 mobile/tmp/plans/archive/original-plan.md -text -whitespace
 # Preserve the approved imported monitoring document's original EOF formatting.
 mobile/docs/monitoring.md text eol=lf whitespace=-blank-at-eof
+# Preserve supplied product specification snapshots exactly.
+mobile/docs/specifications/** -text -whitespace

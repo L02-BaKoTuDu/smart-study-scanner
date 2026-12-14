@@ -7,7 +7,9 @@ Source commit f11a5e59f75f29c7275c6d2e0cdc50fd66c3933f; local --no-ff merge
 Application/native/config content equals the tested feature commit; no conflict
 resolution or source change occurred during integration. No test/build rerun is
 needed for this documentation checkpoint. Main and existing branches are intact.
-No push/fetch/pull/GitHub operation. Remote CI and human review remain Pending.
+M1 implementation used no remote operations. On2026-12-14 the owner authorized
+one push of mobile/dev to publish this handoff. No other remote operations are
+authorized; remote CI and human review remain Pending.
 Next ready scope: M2 (PR-11/12), awaiting task-owner authorization.
 
 ## Local facts (read without network)
@@ -177,3 +179,18 @@ authorized/actually verified. No per-command diary or duplicate status tables.
   formatting plus native/plan line endings across Windows branch switches.
 - Next: M2 OCR lifecycle and Search, original PR-11/12; do not start outside
   current M1 authorization. H-SEARCH approval/remaining phase dependencies apply.
+
+## Publication / portable handoff — 2026-12-14
+
+Owner request: package current work and push mobile/dev once. This exception
+supersedes earlier no-push wording only for this checkpoint; local workflow
+continues for future implementation. No main/other branch update or CI polling.
+Start at mobile/HANDOFF.md, then the standard context order. M2 remains next and
+is not authorized by this packaging request.
+
+Tracked portable inputs: docs/architecture.md, docs/monitoring.md,
+docs/specifications/features.txt (Features.txt), docs/specifications/mvp-scope.md
+(MVP scope document). Use these on a new checkout; ignored tmp input files and
+machine cache paths are historical/local conveniences, not required handoff files.
+Previous source/merge/test/APK/evidence identities remain unchanged. This is a
+documentation-only packaging checkpoint; no app tests/builds were rerun.

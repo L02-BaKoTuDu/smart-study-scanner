@@ -49,3 +49,7 @@ Specification sections: architecture A§6–13/18–20, monitoring §§3–14,
 Features.txt/FLOW definitions, and the MVP scope document. Resolve their actual
 checkouts using PROGRESS's source map; these files have not been rewritten here.
 Deferred Auth, Sync/Backup, AI classification and unapproved cloud OCR stay out.
+
+Portable product inputs: ../../docs/specifications/features.txt (Features.txt) and
+../../docs/specifications/mvp-scope.md (MVP scope document). Approved architecture
+and monitoring are in ../../docs/. See ../../HANDOFF.md for a short new-owner entry.
