@@ -11,8 +11,12 @@ const config = {
     package: 'com.smartstudyscanner.mobile',
     versionCode: 1,
     allowBackup: false,
+    blockedPermissions: ['android.permission.RECORD_AUDIO', 'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE', 'android.permission.READ_MEDIA_IMAGES', 'android.permission.READ_MEDIA_VIDEO', 'android.permission.READ_MEDIA_VISUAL_USER_SELECTED'],
   },
   plugins: [
+    ['expo-camera', { recordAudioAndroid: false, microphonePermission: false, barcodeScannerEnabled: false }],
+    './plugins/withStillCamera.js',
+    ['expo-image-picker', { microphonePermission: false }],
     ['expo-sqlite', { enableFTS: true }],
     'expo-asset',
     'expo-router',

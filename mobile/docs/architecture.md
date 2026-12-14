@@ -1,12 +1,18 @@
 # Smart Study Scanner Mobile Architecture
 
-**Status: proposal for development-team review; not an implementation or approval.**
+**Status: architecture proposal, with the narrow monitoring scope in ADR-14 approved
+by the task owner; no implementation or verification is implied.**
 Prepared 2026-12-12 against local revision `07e9daecb9c7604ac56eeaec5fc3cb05e9f479af`.
 This is the single architecture source of truth proposed for subsequent mobile work.
 All source trees, contracts, SQL structures and TypeScript below are illustrative
 designs unless explicitly labelled **Existing**. No new runtime capability is
 claimed. Decisions marked **Proposed** require review; **Spike-gated** decisions
 also require the stated technical evidence before adoption.
+
+Monitoring amendment, 2026-12-12: Assignment 3 §4.2/4.3 authorizes allowlisted
+interaction success/failure telemetry using the existing SDK. [monitoring.md](monitoring.md)
+is the monitoring source of truth. This approval resolves H-MONITOR's scope;
+SDK/account/privacy/query/delivery and actual participant evidence remain unverified.
 
 ## 1. Executive Summary
 
@@ -43,6 +49,9 @@ Key proposed decisions:
   workflow; selected subjects become local data. Do not send lecture images/text.
 - Future Auth and Sync are separate modules. Reliable Sync will require ownership
   migrations and transactional change tracking, not merely an in-memory subscriber.
+- Reuse Sentry for a small typed, privacy-safe application-event catalog and safe
+  crashes/errors. Domain remains SDK/telemetry independent; no new analytics module,
+  provider, persistent queue or automatic tap collection. See section 20/ADR-14.
 
 ## 2. Source Materials and Requirements
 
@@ -129,7 +138,7 @@ files, and a 20-item result page. These are test parameters, not surveyed limits
 | C03 | Older success/settings frames vs Features Save -> Preview and nine main screens | Save directly opens Preview; no mandatory success page, settings feature or Side-Drawer | Features refinement |
 | C04 | Backend subject delete cascades slides; mobile says do not delete documents when managing subjects | Local subject deletion unassigns documents atomically; never invoke remote cascade for local management | Proposed policy; approval required |
 | C05 | Backend keywords/slide creation support auto-classification and remote OCR records | MVP remains manual tagging; use read-only subject catalog only. Do not mirror server slide/search/keyword behavior into offline modules | Explicit scope |
-| C06 | Wiki T31–T34 defer backend/mention analytics; task requires meaningful integration and privacy | Add optional catalog workflow after local core. Operational error monitoring only; research metrics gathered by consented test protocol, no generic analytics framework | Task constraint |
+| C06 | Wiki T31–T34 defer backend/mention analytics; Assignment 3 requires real interaction and reliability analysis | Keep bounded Catalog integration; approved manual allowlisted success/failure events plus actual external-participant study per monitoring.md. Error reporting alone is insufficient; no generic analytics framework | Explicit monitoring amendment; H-MONITOR scope resolved |
 | C07 | Figma S02 resembles custom Gallery; Android system picker has platform UI/order constraints | Prefer system image picker; verify batch ordering and add explicit review/reorder if needed. Custom gallery is not assumed authorized | UX/platform spike |
 | C08 | Prototype date labels vary Taken/Saved | Propose browse/filter date = `capturedAt ?? createdAt`, displayed consistently in device-local calendar; preserve saved time separately | Product approval |
 | C09 | “Keyword” does not specify substring, token, accent or ranking semantics | Propose literal AND token-prefix search, case/diacritic folding incl. Vietnamese đ; newest-first default, optional oldest-first. Validate with real queries | Product/search spike |
@@ -172,7 +181,7 @@ flowchart LR
     Mobile --> Files[(Persistent private image files)]
     Mobile --> OCR[Bundled on-device OCR]
     Mobile -. explicit catalog GET .-> API[Existing backend API]
-    Mobile -. sanitized optional errors .-> Sentry[Sentry]
+    Mobile -. allowlisted events and safe crashes .-> Sentry[Sentry]
     API -. future authenticated sync contracts .-> Cloud[Future account storage]
 ```
 
@@ -288,8 +297,9 @@ notifications for complete history.
 
 ## 7. Proposed Directory Structure
 
-Only `docs/architecture.md` is created by this task. Existing root files stay
-where they are. Below, **E** means existing, **P** proposed MVP/foundation, **F**
+This document defines proposed source files, without creating them. The monitoring
+amendment changes documentation only. Existing root files stay where they are.
+Below, **E** means existing, **P** proposed MVP/foundation, **F**
 future; brace/grouped names describe concrete related files, not generated files.
 
 ```text
@@ -301,6 +311,7 @@ mobile/
   package.json                          E: later authorized compatible dependencies
   package-lock.json                     P: real npm-generated lockfile prerequisite
   docs/architecture.md                  this proposal
+  docs/monitoring.md                    event/metric/evaluation source of truth
   src/                                  P
     app/                                thin Expo Router routes only
       _layout.tsx                       shell initialization/providers/root Stack
@@ -333,6 +344,7 @@ mobile/
       BootstrapOwner.ts                 idempotent startup/retry, no service lookup
     core/
       contracts/{clock,ids,images,result}.ts
+      contracts/telemetry.ts            application-only typed port/event union
       text/foldText.ts                   pure shared search folding/offset mapping
       infrastructure/
         database/
@@ -342,7 +354,7 @@ mobile/
         files/AppFileStore.ts           scoped native file operations
         lifecycle/ForegroundLifecycle.ts
         http/{HttpClient,FetchHttpClient}.ts
-        monitoring/SentryErrorReporter.ts
+        monitoring/{SentryErrorReporter,SentryTelemetry,NoopTelemetry,validateTelemetryEvent}.ts
     shared/
       theme/tokens.ts                   verified Figma token mapping
       ui/{Button,TextField,EmptyState,ErrorState,ConfirmDialog}.tsx
@@ -357,6 +369,7 @@ mobile/
           ports/{DocumentRepository,SubjectRepository,OcrWorkPort,LibraryQueries,ImageStore}.ts
           use-cases/{SaveDocument,UpdateDocumentMetadata,DeleteDocument}.ts
           use-cases/{CreateSubject,RenameSubject,DeleteSubject,ImportSubjects}.ts
+        application/withSaveTelemetry.ts  observes internal commit disposition
         data/
           sqlite/{SqliteDocumentRepository,SqliteSubjectRepository,SqliteOcrWorkStore,SqliteLibraryQueries}.ts
           sqlite/{SearchProjectionWriter,SaveReceiptStore}.ts
@@ -380,18 +393,22 @@ mobile/
         domain/{OcrEngine,ProcessOcr,RetryOcr}.ts
         data/GoogleMlKitOcrEngine.ts
         application/ForegroundOcrRunner.ts
+        application/OcrTelemetryObserver.ts
         __tests__/{domain,contract,integration}/
       search/
         {index,module,ui}.ts
         domain/{SearchDocuments,SearchCriteria,BuildSnippet}.ts
+        application/acceptedSearchTelemetry.ts
         presentation/{SearchScreen,useSearchModel,SearchReducer}.tsx
         __tests__/{domain,presentation,integration}/
       remote-catalog/
         {index,module,ui}.ts
         domain/{CatalogProvider,CatalogCandidate,LoadCatalog,ImportSelection}.ts
         data/{BackendSubjectCatalogProvider,SubjectDtoMapper}.ts
+        application/withImportTelemetry.ts
         presentation/{CatalogScreen,useCatalogModel}.tsx
         __tests__/{domain,data,presentation,integration}/
+  test-support/monitoring/FakeTelemetry.ts
   modules/scanner-ocr/                   P only if local native fallback is selected
     expo-module.config.json
     android/{build.gradle,src/main/java/.../ScannerOcrModule.kt}
@@ -430,7 +447,9 @@ async function createInfrastructure(config: AppConfig) {
     const writes = createWriteCoordinator(db); // transaction work uses its txn handle
     const ids = createUuidGenerator();
     const clock = createClock();
+    const monotonic = createMonotonicClock(); // verified performance.now intervals
     const reporter = createSanitizedErrorReporter(); // no-op without configured Sentry
+    const telemetry = createTelemetry({ config }); // one safe Sentry/Noop adapter
     const lifecycle = createForegroundLifecycleAdapter(); // subscribe only at start
     const engine = createGoogleMlKitAdapter({ files }); // lazy availability check
     const http = createFetchHttpClient({
@@ -438,7 +457,7 @@ async function createInfrastructure(config: AppConfig) {
       timeoutMs: config.catalogTimeoutMs,
       credentials: null,             // no Auth module in MVP
     });
-    return { db, writes, files, ids, clock, reporter, lifecycle, engine, http,
+    return { db, writes, files, ids, clock, monotonic, reporter, telemetry, lifecycle, engine, http,
       async dispose() {
         await engine.dispose(); lifecycle.dispose(); await db.close();
       } };
@@ -474,7 +493,8 @@ function createLibraryModule(deps: LibraryFactoryDependencies) {
 // bootstrap/createModules.ts: explicit graph; no runtime module registration scan.
 function createModules(i: Infrastructure) {
   const library = createLibraryModule({ db: i.db, writes: i.writes,
-    files: i.files, ids: i.ids, clock: i.clock, reporter: i.reporter });
+    files: i.files, ids: i.ids, clock: i.clock, reporter: i.reporter,
+    telemetry: i.telemetry }); // application wrapper, never a Domain dependency
   const capture = createCaptureModule({
     documents: library.api.documents, subjects: library.api.subjects,
     acquisition: createExpoAcquisitionAdapter(i.files),
@@ -483,13 +503,16 @@ function createModules(i: Infrastructure) {
     ids: i.ids, clock: i.clock,
   });
   const ocr = createOcrModule({ engine: i.engine,
-    work: library.processing, clock: i.clock, ids: i.ids });
+    work: library.processing, clock: i.clock, ids: i.ids, telemetry: i.telemetry,
+    monotonic: i.monotonic, changes: library.api.changes }); // committed retry observer
   const search = createSearchModule({
-    queries: library.api.queries, changes: library.api.changes,
+    queries: library.api.queries, changes: library.api.changes, telemetry: i.telemetry,
+    monotonic: i.monotonic,
   });
   const catalog = createRemoteCatalogModule({
     provider: createBackendSubjectCatalogProvider(i.http),
     importSubjects: library.api.subjects.importSelected,
+    telemetry: i.telemetry,
   });
   return { library, capture, ocr, search, catalog };
 }
@@ -565,10 +588,23 @@ inside render or `useMemo` as a persistence guarantee. React Strict Mode effect
 replay resubscribes UI without initializing a second database/runner. Test explicit
 owner start/retry/dispose, development reload and partial-start failure.
 
+If a monotonic source is unavailable, disable/report the timing capability and
+block its monitoring acceptance; never make local startup/persistence depend on
+telemetry timing or silently replace intervals with a wall-clock guess.
+
 `AppProviders.tsx` composes Safe Area, theme, bootstrap-ready screen bindings and
 navigation state. Route adapters consume a named binding and pass narrow props;
 business code never reads provider Context. Later `AuthProvider` wraps online
 routes at this boundary, without changing offline screens' prop contracts.
+
+Monitoring composition supplies the same owned application-only Telemetry port
+and monotonic clock to the affected factories (section 20). Factories attach
+their specific application wrappers/observers as delivered. SDK initialization
+stays once at index/root; createTelemetry selects the adapter, not a second SDK
+client. Automated/Fake builds select Fake/Noop before initialization, irrespective
+of a DSN. Consent/environment changes recreate/dispose the owned configuration;
+no hidden mutable registry is introduced. Business shutdown does not require a
+successful telemetry flush.
 
 ### 8.2. Entry and navigation adoption
 
@@ -1023,6 +1059,12 @@ remains accessible. Per-item batch documents use the exact same lifecycle; batch
 UI progress is not a shared OCR result. Replacing an engine for future work does
 not automatically rewrite historical completed text; a reprocessing feature would
 need explicit scope, user-visible behavior and tests.
+
+Application telemetry observes these guarded transitions, not a second lifecycle:
+started at actual engine call, terminal only after applied persistence and explicit
+retried only after accepted requeue. No-text/cancellation/stale/deleted/interrupted
+work is not a technical failure. Recovery may leave unmatched started samples;
+monitoring.md defines durations, exclusions and honest aggregate limitations.
 
 ### 11.5. Spike gate
 
@@ -1479,7 +1521,7 @@ All future additions require their own implementation authorization.
 | Add Cloud Synchronization | `features/sync/{domain,data,application,presentation,module,index}` | Library SQLite mutation adapters, write coordination, composition and scope bindings | Acquisition, OCR engine contract, most Domain rules/UI | Atomic journal + scoped repositories + sync public API | Workspaces, outbox, versions/tombstones/cursors | Atomicity/idempotency/conflict/crash tests; no event-only reliability |
 | Add multi-device restoration | `sync/domain/RestoreWorkspace.ts`, manifest validation/download staging | Sync adapters/migrations and workspace bootstrap; Library import/read API if needed | Capture, OCR processing contract, Search semantics | Workspace manifest + UUID/asset identity | Remote-version/restore checkpoints | Partial/corrupt download/restart tests; device-specific paths and identity collisions |
 | Add remote catalog provider | `remote-catalog/data/OtherCatalogProvider.ts` | `bootstrap/createModules.ts` provider selection | Library subject rules, Capture, OCR, Search | `CatalogProvider` | Normally none; provenance schema if meaning changes | Provider contract/mapping/dedup tests; origin identity or schema drift |
-| Monitor a business operation | Narrow application/Data operation decorator or subscriber | Bootstrap registration and allowlist/privacy tests | Domain and unrelated features | Existing operation boundary/change feed | None for errors; analytics persistence is not implied | Inspect actual sanitized payloads/dedup; content leakage or excessive events |
+| Monitor a business operation | Specific application wrapper/observer and reviewed typed event if needed | Affected module factory, Telemetry allowlist/tests and monitoring.md query/report definition | Domain and unrelated features | Existing commit/CAS/accepted operation boundary + injected application Telemetry | None; no analytics store/outbox | Timing/dedup/Noop/failure-isolation and actual safe payload/query tests; loss, content leakage or excess events |
 | Replace local repository | New `library/data/...` implementations | `library/module.ts`, infrastructure construction and lock/config if needed | Domain use cases/public APIs and consumers if semantics retained | Repository ports + behavioral contract tests | Data transfer/schema migration likely | Transaction/FTS/file consistency tests; replacement must honor atomicity and recovery, not only method signatures |
 
 The backup/sync rows intentionally acknowledge Library Data/API changes. A new
@@ -1835,6 +1877,8 @@ arbitrary sleeps, meaningless snapshots, fabricated coverage or weakened tests.
 | T-CAP-02 | Camera denial/unavailable -> Gallery; capture/retake/confirm and permission request timing |
 | T-CAP-03 | Crop/rotate/replace drafts retain source context, readable orientation and no premature DB record |
 | T-SAVE-01 | File copy failure, disk full, DB rollback, acknowledgement loss and duplicate same-ID Save; never false success/duplicate or overwritten durable image |
+| T-MON-01 | FakeTelemetry contract/allowlist, post-commit/guarded timing, duplicate/cancel/stale exclusions, Noop/Fake isolation and transport failures; monitoring.md MON-* scenarios define feature details |
+| T-MON-02 | Actual SDK success/failure Logs, numeric queries/dashboard, environment/release/privacy/quotas on API34; separately actual >=5 external-participant data interpretation and limitations |
 | T-BATCH-01 | Confirmed order/title numbering/removal, partial failures, interruption and receipt reconciliation; retry only unsaved; no resurrection after deletion |
 | T-OCR-01 | Same `ProcessOcr` with fake and alternate engine: text, whitespace/no-text, unsupported input and native failure |
 | T-OCR-02 | Atomic claims, repeated Retry, deleted/replaced image guard, stale attempt, metadata edit during OCR and failed result persistence |
@@ -1942,37 +1986,121 @@ APK compilation/device/OCR/performance evidence is pending, not produced here.
 
 ### 20.2. Monitoring boundaries and privacy
 
-Existing `index.ts` conditionally initializes Sentry and wraps the root. It disables
-automatic interaction tracing, logs, Replay-related attachments, auto session/
-performance/request capture and breadcrumbs; `beforeSend` removes user/request/
-extra/breadcrumb fields. `metro.config.js`/Expo plugin supply build integration.
-No Sentry changes or event generation occur in this task.
+**Approved amendment / H-MONITOR resolved:** Assignment 3 §4.3 requires independently
+countable user interaction and technical reliability, relevance, interpretation of
+actual data and limitations. Error reporting alone is insufficient. §4.2 requires
+at least five actual participants outside the team. [monitoring.md](monitoring.md)
+owns the exact catalog, types, attributes, timing, formulas, privacy and evaluation
+procedure; do not invent feature-specific event variants elsewhere.
 
-The JS hook is not proof that exception messages/native payloads are sanitized.
-Never interpolate document titles/OCR/URIs/tokens into errors. Do not attach an
-original unsafe exception as `cause`/extra if it may be serialized. Native crash
-and server-side scrubbing require separate inspection before monitored user tests.
+Existing `index.ts` still has logs/automatic sessions/tracing/requests/breadcrumbs
+disabled and conditional no-DSN startup. This documentation does not change it.
+PR-07 may narrowly enable **manual structured JS logs**, subject to resolved SDK
+and account/privacy gates, with automatic console/native logs disabled and a
+fail-closed beforeSendLog allowlist. All unrelated privacy defaults stay off.
+Domain never imports Sentry or Telemetry; the SDK remains at infrastructure/root.
 
-| Integration point | Suitable signal | Privacy/noise policy |
-| --- | --- | --- |
-| Application error boundary/startup | Unexpected safe initialization/render failure code | No provider state, document payload, screenshot or component text capture |
-| Native OCR/acquisition adapter | Unexpected native integration failure, engine ID/version and safe operation code | No raw image, extracted text, original filename/path or native exception body; expected denial/cancel/no-text is not a crash event |
-| SQLite/file adapter | Sanitized DB/storage failure category and migration version | No SQL bindings, document IDs/titles/content or private paths; do not emit repeatedly on every render |
-| HTTP adapter | Sanitized operation/status category for unexpected catalog failure | No query/body/auth headers/response payload; offline/timeout UI recovery need not generate excessive events |
-| Business operation boundary | Optional narrow error decorator or committed-event observer when an approved requirement needs it | Domain has no Sentry import; deduplicate to one boundary report; no automatic analytics success events |
-| Relevant user interaction | Only safe failure context such as operation=`save`/`retry_ocr` if required | No tap trail, entered search string or interaction tracking infrastructure; current automatic collection remains off |
+| Boundary / implementation owner | Approved signal and authoritative point |
+| --- | --- |
+| Library application Save wrapper, PR-09 | document.saved after new durable commit; document.save_failed only for accepted conclusive operational failure; receipt replay and unresolved acknowledgement excluded |
+| Capture Camera/batch, PR-10/15 | Reuse the same Save boundary, stable camera/gallery source; no second UI/batch success event |
+| OCR application observer, PR-11/16 | ocr.started at actual engine invocation; completed/failed only after accepted current terminal persistence; retried only after accepted explicit requeue |
+| Search application/model, PR-12 | search.performed once for latest accepted nonempty completed initial query, with numeric duration/page result count/global-or-subject scope; no raw query or automatic refresh counts |
+| Remote Catalog application wrapper, PR-17 | Included optional catalog.import_completed/import_failed for actual selected local import commit/failure; loading GET failures and no-change reimports excluded |
+| Existing root/Data ErrorReporter and native SDK | Safe genuine application/native diagnostics/crashes, separate from usage Logs; no routine success error issues |
 
-An outer `ErrorReporter` can be a no-op or Sentry adapter injected into application/
-Data decorators. Report allowlisted codes/module names, not raw result/error
-objects. Monitoring failures cannot change a committed save outcome or block local
-work. No business dashboards, generic analytics/event store or identity tracking is
-proposed. UX research metrics require an explicit consented study and honest
-evidence reporting; they are not automatically collected through Sentry.
+Preview, subject-created and batch-summary events are deferred: current Save/Search/
+Retry counts plus observed tasks provide enough value. No automatic taps, Replay,
+profiling, new provider/backend/analytics module or persistent event queue.
+
+### 20.3. Typed port, injection and transition correctness
+
+PR-07 adds the application-only `core/contracts/telemetry.ts` union/Telemetry port,
+SentryTelemetry, NoopTelemetry and test-only FakeTelemetry; section 8 composition
+supplies one adapter and the core monotonic clock to narrow feature factories.
+Application wrappers/observers are created in module.ts, without screen-level SDK
+calls or injecting telemetry into Domain use cases. The composition pseudocode
+abbreviates those internal wrappers; it does not authorize passing telemetry to
+createDocumentUseCases/ProcessOcr/RetryOcr Domain code.
+
+Save's internal commit acknowledgement distinguishes created/receipt_replayed/
+not_committed/unresolved; the public DocumentCommands.save result can remain
+unchanged. Do not infer newness from a pre-save read. Preserve the public
+OcrWorkPort.requeue Result<void> contract: Library's existing committed
+OcrStateChanged notification with reason=explicit_retry observes an accepted
+transition; unchanged/rejected requeues publish no such notification. Register one
+bounded retry observer at composition. finish/fail retain applied/stale and must
+CAS the current processing state; repeated acknowledgements are not new applied
+transitions. Internal commit facts are neutral, not telemetry database columns.
+No storage migration/event outbox
+is introduced for monitoring. Internal IDs guard local emissions only and never
+enter telemetry payloads.
+
+OCR timing starts immediately before engine.recognize and ends after the accepted
+terminal persistence acknowledgement, excluding pending queue/claim/preprocessing;
+no-text is completed with outcome=no_text. Stale/deleted/cancelled results and
+interrupted recovery are not technical OCR failures. Search timing spans initial
+query/mapping/latest-intent acceptance, excluding typing/debounce/render/pagination.
+Use verified monotonic intervals, not epoch timestamps across process restarts.
+Detailed edge cases and numeric ranges are normative in monitoring.md §§3–4.
+
+emit never throws, blocks business operations or awaits network/flush; adapter
+failure cannot change a durable result. No DSN/consent/approved runtime means Noop;
+all automated/Fake-OCR compositions use Fake/Noop even with an inherited DSN.
+The root selects this policy before JS/native SDK initialization and verifies
+native auto-initialization gates; choosing Noop after SDK initialization is not
+sufficient to prevent independent native crash/log transmissions.
+Deduplication uses bounded active-execution state plus existing receipts/CAS,
+not a global unbounded set, persisted analytics ledger or in-memory reliable queue.
+Post-commit process death can lose samples; SDK retries may duplicate them.
+Exactly-once telemetry is not promised and historical records are not backfilled.
+
+### 20.4. Metrics, verification and actual evaluation
+
+Interaction metrics: save/search counts, no-result rate and accepted OCR retries.
+Reliability: observed terminal Save success rate; OCR starts/completion/failure/
+no-text ratios; OCR/search average/P50/P95 durations; actual application crashes.
+Use explicit denominators, exact environment/release/window and real engine
+filters. OCR completion is not recognition accuracy. Start/terminal aggregate
+ratios can be distorted by interruption/window/delivery loss; report limitations.
+Crash-free sessions are Not configured while autoSessionTracking remains false;
+do not silently enable sessions or claim 100% crash-free users.
+
+Proposed transport is one manual structured Log per approved event. Numeric Logs
+queries/dashboard or supported saved-query/report views must be proven in the
+actual account. No lockfile/resolved SDK/account proof exists yet: PR-01 resolves
+versions, PR-07 checks types/filter behavior, PR-18 proves SDK success/failure
+receipt, safe final payloads, aggregation, release/environment filters and quota/
+sampling. An unsupported capability remains Blocked, not a fabricated chart.
+
+Instrumentation belongs to delivering feature PRs, not a late PR-18 sweep. PR-19
+conducts >=5 non-team participant tests with production OCR, records actual counts/
+tasks/denominators and interprets findings with observations, limitations and
+improvement recommendations. Synthetic verification and real evaluation use
+separate environments/windows; Fake tests never transmit. PR-21 reviews that
+evidence and independently checks the final production artifact/configuration.
+
+### 20.5. Payload and automatically collected metadata gate
+
+Never transmit images, OCR text, titles, keywords, subject names, local paths,
+document/personal identifiers, tokens, bodies or unsafe original error causes.
+Strictly allowlist manual attributes and inspect final SDK/native envelopes,
+scope, automatic console/native/network fields, trace/session/install identifiers,
+stack strings, attachments and server-side IP retention/scrubbing. Current JS
+beforeSend and sendDefaultPii=false do not prove native/log/server privacy.
+Keep remote collection off until the required metadata policy can be verified.
+Do not send sentinel secrets/private values to test remote scrubbing.
+
+No new analytics persistence is authorized. Offline operations stay independent;
+SDK buffering/drops, query/retention limits, sampling/quotas and incomplete delivery
+must be measured/documented. Participant/consent observation records remain in
+approved restricted team storage outside Sentry/Git, without telemetry identities.
 
 ## 21. Architecture Decision Records
 
-All decisions below are **Proposed**, not independently approved. Technical source
-findings do not change that approval status.
+ADRs 01–13 remain **Proposed**, not independently approved. ADR-14's narrow scope
+is explicitly approved by this task; implementation/transport gates remain pending.
+Technical source findings do not change other approval or verification status.
 
 ### ADR-01 — Feature-based Modular Clean Architecture
 
@@ -2119,6 +2247,28 @@ for backup/restore. **Rationale:** durable intent/idempotency and account safety
 defer implementation. **Validation:** T-SYNC-01/02, migration/ownership/offline
 regressions. **Status:** Proposed future capability; team/API approval required.
 
+### ADR-14 — Minimal allowlisted telemetry and actual product evaluation
+
+**Context:** Assignment 3 §4.3 requires interaction and technical-reliability data,
+interpretation and collection limits; §4.2 requires >=5 non-team participants.
+**Alternatives:** error issues alone, breadcrumbs, automatic tap tracking, new
+provider/backend, custom persistent analytics queue, dual Metrics/Logs transport.
+**Selected approach:** application-only typed port/manual DI, Noop/Fake/Sentry
+adapters; feature-owned committed/accepted event boundaries and one proposed
+manual Structured Logs dataset; monitoring.md is normative.
+**Rationale:** existing SDK can potentially provide independently countable
+events/numeric aggregates with minimal configuration change and no content/identity.
+**Consequences:** PR-07 foundation, instrumentation in feature slices, PR-18 actual
+account/delivery/query/privacy validation, PR-19 real participant study, PR-21
+production evidence. Domain ownership/business behavior remains independent.
+**Trade-offs:** manual allowlist maintenance, lossy offline telemetry, no reliable
+cohort joins/exactly-once/user funnels, no automatic crash-free-session metric.
+**Validation requirements:** resolved SDK API/options, account Logs/aggregations,
+final JS/native metadata, deterministic dedup/failure isolation, actual API34
+success/failure receipt and >=5 external-participant analysis. No gate is passed.
+**Status:** narrow scope approved by task owner; proposed transport is conditional
+on technical/account evidence; implementation and student review pending.
+
 ## 22. Implementation Roadmap
 
 No step below is executed or authorized as source implementation by this document.
@@ -2127,12 +2277,12 @@ Obtain review of major pending decisions, then use separate scoped development t
 | Increment | Deliverable / dependency | Parallel development and gate |
 | --- | --- | --- |
 | 0. Review + native/data spikes | Approve C01–C10 policies, module contracts and ADRs; restore registry access, resolve real lockfile; verify ML Kit vehicle, FTS/files/API33 and picker order | Native/OCR spike and local persistence/search spike can proceed independently with shared fixture definitions; do not promise compatibility beforehand |
-| 1. Architecture foundation | Compatible test stack, manual bootstrap/lifecycle, explicit module/public boundaries, approved Router adoption, SQLite migrations/files, privacy/backup policy | Agree public contracts and migration ownership before dividing work; no empty full-tree generation |
+| 1. Architecture foundation | Compatible test stack, manual bootstrap/lifecycle, typed telemetry/Noop/Fake/Sentry foundation, explicit module/public boundaries, approved Router adoption, SQLite migrations/files, privacy/backup policy | Agree public contracts and migration ownership before dividing work; no empty full-tree generation; telemetry SDK/types/privacy gates remain explicit |
 | 2. Library + single Gallery path (T23–T25) | Subjects, Uncategorized, durable Save/receipts, title index, Library/Subject/Preview; Gallery review/metadata | Library persistence and Capture UI/adapters can work against contract fakes; merge a meaningful offline vertical slice first |
 | 3. Camera + OCR (T26–T27) | Camera permission/retake, review transformations; native engine, foreground worker/claims/recovery and persisted text/index | Camera and OCR work independently once draft/save/work contracts stabilize; native release/API33 gate |
 | 4. Retrieval + management (T28–T30) | Global/scoped search, independent filters/clears, snippets, metadata editing, deletion/GC, subject management, zoom/clipboard and context restoration | Search Presentation, Library management and accessibility can run in parallel against agreed query models; atomic integration tests required |
 | 5. Designed extensions / backend (T31–T33 adjusted) | Optional F1.4 ordered batch/restart recovery; approved Remote Catalog GET/select/local import | Catalog is independent of native OCR; batch depends on proven single-save/receipt protocol. Confirm timeline and scope before including |
-| 6. Hardening/evidence (T34–T38) | Appropriate sanitized error boundaries, unit/integration/device tests, offline/private-data checks, APK verification, OCR/search/UX measurements and honest report | All module owners supply actual command/device evidence; no fabricated backend/device/coverage results |
+| 6. Hardening/evidence (T34–T38) | Feature instrumentation already landed with slices; real Sentry delivery/dashboard/query checks, unit/integration/device/offline/privacy tests, APK verification, independent OCR benchmark and >=5 external-participant usage analysis | All module owners supply actual command/device/count/denominator evidence and findings/improvements; no fabricated results |
 | Future A | Auth module/session/provider and protected online capability | Requires real auth backend contract; no forced change to guest flows |
 | Future B | Workspace migration, explicit consent and one-way backup/restore | Depends on ownership/security policy and remote asset/snapshot contract |
 | Future C | Transactional Sync outbox, remote versions, conflict handling and multi-device recovery | Depends on stable local transactions, workspace isolation and approved server protocol; substantial separate project work |
@@ -2166,6 +2316,8 @@ Scenario IDs refer to section 19; they are planned tests, not passed results.
 | Confirmed document removal and consistent files/DB/index | F4.5 | Library | DeleteDocument | DocumentRepository, receipt, file_gc, stale OCR guard | T-DEL-01, T-OCR-02 |
 | Readable original, zoom and return context; US-06 | F5.1 | Library, shell | queries.get, Preview/Zoom | StoredImageRef, DocumentDetail, route/scroll context | T-UI-01 |
 | Core independent of network/account; error recovery | F1–F5; task constraint | All offline modules | Local operations without catalog/session | Local repositories + fake HTTP/Auth boundaries | T-CAT-01, T-EXT-02 |
+| Actual interaction plus technical reliability and interpretation | Assignment 3 §4.3 | Application wrappers/bootstrap, existing SDK | Approved Save/OCR/Search/Catalog event boundaries | Typed Telemetry; internal commit/CAS acknowledgement, safe Logs | monitoring.md MON-FOUNDATION/SAVE/OCR/SEARCH/CATALOG/SDK-QUERY/PRIVACY |
+| Actual application tests with >=5 participants outside development team | Assignment 3 §4.2 | Product evaluation across MVP | Observed tasks and received metrics, separate synthetic traffic | Release/window/tasks/counts/denominators and restricted consent records | MON-EVALUATION; plan PR-19; not automated-test participants |
 | Meaningful backend data import, selected data available offline | Assignment 3 proposed online workflow | Remote Catalog -> Library | LoadCatalog, ImportSelection | Existing GET envelope; CatalogProvider; catalog_origins | T-CAT-01/02 |
 | OCR quality/native framework risk R1/R6 | F2, T26–T27 | OCR/Data/native | Inject engine, benchmark | Exact locked wrapper/native model and image fixtures | T-OCR-01/03, section 11.5 spike |
 | Browse vs Search value / R2; organization effort R3 | F3/F4, US-04/05 | Search, Library | Search/browse workflows | Same consented fixture/task set | T-SEARCH-04 + actual usability protocol; >=30 OCR images is separate |
@@ -2200,12 +2352,16 @@ No future US-07/X capability is silently included in current MVP acceptance.
 | Q14 | Only representative Figma context verified; assets/fonts/licensing/other variants and menus pending | Design/mobile: verify needed nodes/assets and Android adaptation; no fake iOS system chrome |
 | Q15 | Local privacy/Android Auto Backup and native Sentry exception strings not guaranteed by current config | Maintainers/security: backup exclusions and actual payload inspection before real user data |
 | Q16 | Snapshot/outbox/ownership migrations may exceed current student timeline | Team: deliver offline vertical slice first; keep Auth/Sync outside current implementation scope |
+| Q17 | H-MONITOR scope resolved, but resolved SDK/Logs/account queries/privacy/delivery and participant data remain unverified | PR-01/07/18 owners verify SDK/metadata/account/aggregations; PR-19 recruits >=5 external participants and interprets actual data; no paid service or persistent queue assumed |
 
 Required spikes are narrowly scoped: **S-NATIVE-OCR** (wrapper/model/New Architecture/
 API33/first-launch offline/resources), **S-LOCAL-DATA** (Expo SQLite FTS, migrations,
 transaction/file failure/restart), **S-ACQUISITION** (Camera/Gallery permissions,
 order/orientation/crop/private staging), **S-SEARCH** (semantics/normalization/
 snippets/declared latency), and **S-CATALOG** (deployed GET validation/import/offline).
+**S-MONITOR-TRANSPORT** in PR-07/18 verifies actual resolved SDK options, safe
+envelope enrichment, account numeric Logs aggregation and delivery/isolation;
+this is a technical gate, not an unresolved authorization for success events.
 Future **S-OWNERSHIP-SYNC** evaluates consent/isolation/version/idempotency protocols
 before Cloud Backup/Sync. These are required future experiments, not completed POCs.
 
@@ -2242,10 +2398,13 @@ claim implemented functionality. A reviewer can trace each to sections/tests abo
 - [ ] File-level impact matrix and unavoidable ownership/Data/migration changes are reviewed before future extension work.
 - [ ] Tests identify real/mocked boundaries; APK compilation, metadata inspection and API33 runtime checks are reported separately.
 - [ ] No credentials/private document content enters Git, network workflows or Sentry; backup/native payload policy verified.
+- [ ] Typed allowlisted success/failure events follow monitoring.md, authoritative commits/CAS and monotonic timing; no duplicates from replay/UI/batch/stale work.
+- [ ] Fake/Noop tests prove payload privacy/failure isolation; actual API34 SDK receipt, numeric queries, environment/release/traffic separation and account limits are verified separately.
+- [ ] At least five external participants actually tested the app; usage/reliability counts, denominators, interpretations, limitations and evidence-based improvements are recorded.
 - [ ] Applicable typecheck/lint/test/Expo/Android checks have real results and documented blockers.
 - [ ] Student review, AI contribution disclosure and understanding are recorded; proposal approval is explicit before major implementation.
 
-### Design-task verification record
+### Original design-task verification record
 
 This task is documentation only. Source reading, selected-skill consultation,
 official-document/library inspection and representative read-only Figma inspection
@@ -2262,5 +2421,11 @@ rendered UI verification is claimed by this document.
 AI assistance: OpenAI Codex authored this proposal and illustrative pseudocode
 (L3, predominantly AI-generated). External product/source authorship remains with
 the supplied materials and their authors. Independent student architectural
-review/approval is pending. The task restricts modifications to this file, so
+review/approval is pending. The original task restricted modifications to this file, so
 `AI_ASSISTANCE.md` and all instructions/source/configuration files remain untouched.
+
+The subsequent authorized monitoring amendment updates only this document,
+monitoring.md and tmp/plan.md. It records approved scope and future validation;
+no SDK change/event/dashboard/user study, implementation test or successful
+delivery is claimed. Codex authored the documentation amendment (L3); no student
+review/contribution is fabricated. Actual document validation is recorded in plan.md.

@@ -166,7 +166,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       execute(process.execPath, [expoCli, 'prebuild', '--platform', 'android', '--no-install'], prepared.workspace, env);
       const android = path.join(prepared.workspace, 'android');
       if (process.platform === 'win32') configureWindowsObjectPaths(android);
-      const args = ['assembleDebug', '--no-daemon', '--max-workers', '2', '-PreactNativeArchitectures=x86_64', '--console=plain'];
+      const args = [':app:assembleDebug', '--no-daemon', '--max-workers', '2', '-PreactNativeArchitectures=x86_64', '--console=plain'];
       if (process.platform === 'win32') execute(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', 'gradlew.bat', ...args], android, env);
       else execute('./gradlew', args, android, env);
       const markerFile = path.join(prepared.workspace, 'verification-owner.json');
@@ -175,7 +175,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log('Debug verification APK built. Install android/app/build/outputs/apk/debug/app-debug.apk from the isolated workspace.');
     } else if (action === '--start') {
       if (prepared.builtFingerprint !== prepared.fingerprint) throw new Error('Native fingerprint changed or verification APK not built; run --build first.');
-      execute(process.execPath, [expoCli, 'start', '--localhost', '--port', '8081'], prepared.workspace, env);
+      // CI mode disables Metro watches and can silently serve an older JS probe.
+      // Keep telemetry/upload exclusions while enabling local incremental verification.
+      execute(process.execPath, [expoCli, 'start', '--localhost', '--port', '8081', '--max-workers', '2'], prepared.workspace, { ...env, CI: '' });
     } else console.log(`Prepared isolated debug entry at ${prepared.workspace}; production manifest unchanged.`);
   } catch (error) {
     console.error(error instanceof Error ? error.message : 'Verification preparation failed.');

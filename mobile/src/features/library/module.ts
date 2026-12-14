@@ -8,9 +8,11 @@ import { SqliteLibrary } from './data/SqliteLibrary';
 import { SqliteSubjects } from './data/SqliteSubjects';
 import { SaveDocument } from './domain/SaveDocument';
 import type { LibraryError } from './domain/ocrWork';
+import type { Telemetry } from '../../core/contracts/telemetry';
+import { observeSave } from './application/observeSave';
 
 /** Composition only. Bootstrap owns the migrated database and its lifetime. */
-export function createLibraryModule(input: { database: SqlDatabase; writes: WriteCoordinator; files: PrivateImageFiles; now: () => number; ids:IdGenerator }) {
+export function createLibraryModule(input: { database: SqlDatabase; writes: WriteCoordinator; files: PrivateImageFiles; now: () => number; ids:IdGenerator; telemetry?: Telemetry }) {
   const repository = new SqliteLibrary(input.database,input.writes);
   const images = createPrivateImageStore(input.files);
   const save = new SaveDocument(repository,images,input.now);
@@ -19,7 +21,7 @@ export function createLibraryModule(input: { database: SqlDatabase; writes: Writ
     subjects: { create:subjects.create.bind(subjects),rename:subjects.rename.bind(subjects),delete:subjects.delete.bind(subjects) },
     subjectQueries: { get:subjects.get.bind(subjects) },
     commands: {
-      save: save.execute.bind(save),
+      save: async (...args: Parameters<typeof save.execute>) => observeSave(await save.executeWithDisposition(...args), input.telemetry),
       async getSaveOutcome(id: string): Promise<Result<'absent' | 'saved' | 'deleted', LibraryError>> {
         if (!isUuid(id)) return err({ code: 'Validation', field: 'id' });
         try { return ok((await repository.receipt(id))?.disposition ?? 'absent'); }

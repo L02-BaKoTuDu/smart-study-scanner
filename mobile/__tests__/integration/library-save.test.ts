@@ -11,6 +11,7 @@ import type { SaveInput } from '../../src/features/library/domain/documents';
 import type { ImageStore } from '../../src/features/library/domain/ImageStore';
 import type { StoredImageRef } from '../../src/core/contracts/images';
 import { err, ok } from '../../src/core/contracts/result';
+import { observeSave } from '../../src/features/library/application/observeSave';
 
 const id = '11111111-1111-4111-8111-111111111111';
 const draft = { kind: 'draft' as const, key: '22222222-2222-4222-8222-222222222222', width: 10, height: 20, mimeType: 'image/png' as const };
@@ -33,6 +34,68 @@ async function setup(database: SqlDatabase = new NodeSqlDatabase()) {
   const repository = new SqliteLibrary(database,writes), files = fileDouble();
   return { database, repository, ...files, save:new SaveDocument(repository,files.images,() => 1000) };
 }
+
+test.each(['camera','gallery'] as const)('Save observation emits %s only after new durable commit; replay and validation are excluded', async source => {
+  const s=await setup(),emit=jest.fn();
+  try {
+    const execution=await s.save.executeWithDisposition({ ...input,source });
+    expect(emit).not.toHaveBeenCalled();
+    expect(await s.repository.receipt(id)).toMatchObject({ disposition:'saved' });
+    expect(observeSave(execution,{ emit })).toMatchObject({ ok:true });
+    observeSave(await s.save.executeWithDisposition({ ...input,source }),{ emit });
+    observeSave(await s.save.executeWithDisposition({ ...input,source,title:'changed' }),{ emit });
+    observeSave(await s.save.executeWithDisposition({ ...input,title:'' }),{ emit });
+    expect(emit.mock.calls).toEqual([[{ name:'document.saved',attributes:{ source } }]]);
+  } finally { await s.database.close(); }
+});
+
+test('confirmed rollback and file failure emit one mapped failure per accepted execution, not metadata rejection',async()=>{
+  const s=await setup(),emit=jest.fn();
+  try {
+    jest.mocked(s.images.finalize).mockResolvedValueOnce(err({ code:'StorageFull' }));
+    observeSave(await s.save.executeWithDisposition(input),{ emit });
+    expect(emit).toHaveBeenLastCalledWith({ name:'document.save_failed',attributes:{ error_code:'storage_full' } });
+    await s.database.exec("CREATE TRIGGER injected_failure BEFORE INSERT ON documents BEGIN SELECT RAISE(ABORT,'private failure'); END;");
+    observeSave(await s.save.executeWithDisposition(input),{ emit });
+    expect(emit).toHaveBeenLastCalledWith({ name:'document.save_failed',attributes:{ error_code:'database_unavailable' } });
+    await s.database.exec('DROP TRIGGER injected_failure');
+    observeSave(await s.save.executeWithDisposition({ ...input,subjectId:'33333333-3333-4333-8333-333333333333' }),{ emit });
+    expect(emit).toHaveBeenCalledTimes(2);
+  } finally { await s.database.close(); }
+});
+
+test('ack loss reconciled inside Save produces neither a new-success nor a false-failure event',async()=>{
+  const s=await setup(),emit=jest.fn();
+  try {
+    const commit=s.repository.commit.bind(s.repository);
+    jest.spyOn(s.repository,'commit').mockImplementation(async(...args)=>{ await commit(...args); throw new Error('ack lost'); });
+    const execution=await s.save.executeWithDisposition(input);
+    expect(execution).toMatchObject({ disposition:'receipt_replayed',result:{ ok:true } });
+    observeSave(execution,{ emit }); expect(emit).not.toHaveBeenCalled();
+  } finally { await s.database.close(); }
+});
+
+test('unknown acknowledgement and later recovery replay do not invent telemetry',async()=>{
+  const s=await setup(),emit=jest.fn();
+  try {
+    const commit=s.repository.commit.bind(s.repository),receipt=s.repository.receipt.bind(s.repository); let unknown=false;
+    jest.spyOn(s.repository,'commit').mockImplementation(async(...args)=>{ await commit(...args); unknown=true; throw new Error('ack lost'); });
+    jest.spyOn(s.repository,'receipt').mockImplementation(async key=>{ if(unknown) throw new Error('unreadable'); return receipt(key); });
+    const execution=await s.save.executeWithDisposition(input); expect(execution.disposition).toBe('unresolved'); observeSave(execution,{ emit });
+    unknown=false; observeSave(await s.save.executeWithDisposition(input),{ emit }); expect(emit).not.toHaveBeenCalled();
+    expect(s.images.removeUnreferenced).not.toHaveBeenCalled();
+  } finally { await s.database.close(); }
+});
+
+test('throwing and absent telemetry preserve durable Save results and create no new executions',async()=>{
+  const s=await setup();
+  try {
+    const execution=await s.save.executeWithDisposition(input);
+    expect(observeSave(execution,{ emit:()=>{ throw new Error('SDK private cause'); } })).toBe(execution.result);
+    expect(observeSave(execution)).toBe(execution.result);
+    expect(await s.database.get('SELECT COUNT(*) AS count FROM documents')).toEqual({ count:1 });
+  } finally { await s.database.close(); }
+});
 
 test('one durable save creates metadata, pending OCR, FTS title and receipt; retry needs no draft', async () => {
   const s = await setup();

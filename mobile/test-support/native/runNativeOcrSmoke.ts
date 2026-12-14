@@ -2,7 +2,7 @@ import { Asset } from 'expo-asset';
 import type { StoredImageRef } from '../../src/core/contracts/images';
 import { PrivateImageFiles } from '../../src/core/infrastructure/files/PrivateImageFiles';
 import { randomIds } from '../../src/core/infrastructure/randomIds';
-import { createNativeOcrModule } from '../../src/features/ocr/module';
+import { createNativeOcrModule } from '../../src/features/ocr/native-module';
 import englishAsset from '../fixtures/ocr/english.png';
 import vietnameseAsset from '../fixtures/ocr/vietnamese.png';
 import blankAsset from '../fixtures/ocr/blank.png';

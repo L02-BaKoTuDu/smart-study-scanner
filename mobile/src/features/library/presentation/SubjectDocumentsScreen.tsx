@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AppState, FlatList, StyleSheet, Text, View } from 'react-native';
+import { AppState, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { DocumentCursor, LibraryQueries } from '../domain/documents';
 import type { Subject, SubjectCommands, SubjectQueries } from '../domain/subjects';
 import { useLibraryPage } from './useLibraryPage';
@@ -10,8 +10,9 @@ import { IconButton } from '../../../shared/ui/IconButton';
 import { PrivateImage } from '../../../shared/ui/PrivateImage';
 import type { ReadableImages } from '../../../shared/ui/ReadableImages';
 import { colors, type } from '../../../shared/theme/tokens';
+import { documentOcrLabel } from './documentOcrLabel';
 
-export function SubjectDocumentsScreen({ id,queries,subjectQueries,commands,images,subscribe,onBack }: { id:string; queries:LibraryQueries; subjectQueries:SubjectQueries; commands:SubjectCommands; images:ReadableImages; subscribe:(listener:()=>void)=>()=>void; onBack:()=>void }) {
+export function SubjectDocumentsScreen({ id,queries,subjectQueries,commands,images,subscribe,onBack,onAdd,onOpen }: { id:string; queries:LibraryQueries; subjectQueries:SubjectQueries; commands:SubjectCommands; images:ReadableImages; subscribe:(listener:()=>void)=>()=>void; onBack:()=>void; onAdd?:()=>void; onOpen?:(id:string)=>void }) {
   const [header,setHeader]=useState<{ id:string; subject:Subject|null; kind:'ready'|'error'|'missing' }|null>(null),[options,setOptions]=useState(false),[attempt,setAttempt]=useState(0);
   const virtual=id==='uncategorized';
   useEffect(() => {
@@ -28,10 +29,10 @@ export function SubjectDocumentsScreen({ id,queries,subjectQueries,commands,imag
   const load=useCallback((after:DocumentCursor|null) => queries.list({ scope:virtual ? { kind:'uncategorized' } : { kind:'subject',id },limit:30,after:after ?? undefined }),[id,virtual,queries]);
   const { state,retry,more }=useLibraryPage(load,subscribe),current=header?.id===id ? header : null;
   const subject=current?.subject;
-  return <Screen><View style={s.heading}><IconButton name="back" label="Back to Subjects" onPress={onBack} /><View style={{ flex:1 }}><Text accessibilityRole="header" style={s.title}>{subject?.displayName ?? 'Subject'}</Text>{subject && <Text style={s.caption}>{subject.count} {subject.count===1 ? 'document' : 'documents'}</Text>}</View>{subject && !virtual && <IconButton name="more" label={`Options for ${subject.displayName}`} onPress={() => setOptions(true)} />}</View>
+  return <Screen><View style={s.heading}><IconButton name="back" label="Back to Subjects" onPress={onBack} /><View style={{ flex:1 }}><Text accessibilityRole="header" style={s.title}>{subject?.displayName ?? 'Subject'}</Text>{subject && <Text style={s.caption}>{subject.count} {subject.count===1 ? 'document' : 'documents'}</Text>}</View>{subject && onAdd && <IconButton name="plus" label="Add document" onPress={onAdd} />}{subject && !virtual && <IconButton name="more" label={`Options for ${subject.displayName}`} onPress={() => setOptions(true)} />}</View>
     {!current ? <Feedback title="Loading subject" loading /> : current.kind==='missing' ? <Feedback title="Subject not found" message="It may have been deleted. Your documents are kept in Uncategorized." /> : current.kind==='error' ? <Feedback title="Couldn't load subject" retry={() => setAttempt(n => n+1)} />
       : state.kind==='loading' ? <Feedback title="Loading documents" loading /> : state.kind==='error' ? <Feedback title="Couldn't load documents" retry={retry} />
-        : <FlatList data={state.items} keyExtractor={item => item.id} contentContainerStyle={s.list} ListEmptyComponent={<Feedback title="No documents yet" message="Documents assigned here will appear in this subject." />} renderItem={({ item }) => <View style={s.row}><PrivateImage image={item.image} reader={images} style={s.thumbnail} /><View style={{ flex:1 }}><Text style={s.name}>{item.title}</Text><Text style={s.caption}>{item.subjectName ?? 'Uncategorized'}</Text><Text style={s.caption}>{item.ocrState==='pending' ? 'OCR pending' : item.ocrState==='processing' ? 'OCR processing' : item.ocrState==='completed' ? 'OCR completed' : item.ocrState==='no_text' ? 'No text found' : 'OCR failed'}</Text></View></View>}
+        : <FlatList data={state.items} keyExtractor={item => item.id} contentContainerStyle={s.list} ListEmptyComponent={<Feedback title="No documents yet" message="Documents assigned here will appear in this subject." />} renderItem={({ item }) => <Pressable accessibilityRole="button" accessibilityLabel={`Open ${item.title}`} disabled={!onOpen} onPress={()=>onOpen?.(item.id)} style={s.row}><PrivateImage image={item.image} reader={images} style={s.thumbnail} /><View style={{ flex:1 }}><Text style={s.name}>{item.title}</Text><Text style={s.caption}>{item.subjectName ?? 'Uncategorized'}</Text><Text style={s.caption}>{documentOcrLabel(item.ocrState)}</Text></View></Pressable>}
           ListFooterComponent={state.next ? <View style={{ padding:16 }}>{state.moreError && <Text accessibilityRole="alert" style={s.caption}>Couldn't load more documents.</Text>}<ActionButton label="Load more" disabled={state.moreBusy} onPress={more} /></View> : undefined} />}
     {options && subject && !virtual && <SubjectActions key={subject.id} target={subject} queries={subjectQueries} commands={commands} onClose={() => setOptions(false)} />}
   </Screen>;
