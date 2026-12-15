@@ -1,4 +1,5 @@
 import { GoogleMlKitOcrEngine, type NativeTextRecognizer } from '../../src/features/ocr/data/GoogleMlKitOcrEngine';
+import { createMlKitOcrModule } from '../../src/features/ocr/production-module';
 import { fixtureClaim } from '../../test-support/ocr/fixtures';
 import { deferred } from '../../test-support/testing/deferred';
 
@@ -86,4 +87,56 @@ test('malformed native success never becomes fabricated text', async () => {
   const { engine, release } = scenario({ recognize: async () => ({ private: 'sentinel' }) });
   expect(await engine.recognize(input, active)).toEqual({ ok: false, error: { code: 'RecognitionFailed' } });
   expect(release).toHaveBeenCalledTimes(1);
+});
+
+test('a cancelled request never leases the image or loads the native client', async () => {
+  const { engine, reader, load } = scenario();
+  expect(await engine.recognize(input, { isCancelled: () => true })).toEqual({ ok: false, error: { code: 'Unavailable' } });
+  expect(reader.lease).not.toHaveBeenCalled(); expect(load).not.toHaveBeenCalled();
+});
+
+test('a non-latin script is rejected before any file or native work', async () => {
+  const { engine, reader, load } = scenario();
+  expect(await engine.recognize({ ...input, script: 'han' as never }, active)).toEqual({ ok: false, error: { code: 'UnsupportedInput' } });
+  expect(reader.lease).not.toHaveBeenCalled(); expect(load).not.toHaveBeenCalled();
+});
+
+test('a failed native call releases the lease and a later call still succeeds', async () => {
+  const release = jest.fn();
+  const recognize = jest.fn().mockRejectedValueOnce(Object.assign(new Error('boom'), { code: 'RecognitionFailed' }))
+    .mockResolvedValueOnce('Second attempt text');
+  const engine = new GoogleMlKitOcrEngine({ lease: async () => ({ uri: 'file:///private/image.png', release }) }, () => ({ recognize }));
+  expect(await engine.recognize(input, active)).toEqual({ ok: false, error: { code: 'RecognitionFailed' } });
+  expect(release).toHaveBeenCalledTimes(1);
+  expect(await engine.recognize(input, active)).toEqual({ ok: true, value: { text: 'Second attempt text' } });
+  expect(release).toHaveBeenCalledTimes(2);
+});
+
+test('a reader lease failure is a safe UnsupportedInput without a native call', async () => {
+  const load = jest.fn();
+  const engine = new GoogleMlKitOcrEngine({ lease: async () => { throw Object.assign(new Error('private/path'), { code: 'FileUnavailable' }); } }, load);
+  const result = await engine.recognize(input, active);
+  expect(result).toEqual({ ok: false, error: { code: 'UnsupportedInput' } });
+  expect(JSON.stringify(result)).not.toContain('private/path');
+  expect(load).not.toHaveBeenCalled();
+});
+
+test('dispose is idempotent and repeat calls stay Unavailable', async () => {
+  const { engine, release } = scenario();
+  expect(await engine.recognize(input, active)).toEqual({ ok: true, value: { text: 'Fixture text' } });
+  await engine.dispose();
+  await engine.dispose();
+  expect(await engine.recognize(input, active)).toEqual({ ok: false, error: { code: 'Unavailable' } });
+  expect(release).toHaveBeenCalledTimes(1);
+});
+
+test('the production factory injects the caller reader and disposes the engine', async () => {
+  const release = jest.fn();
+  const reader = { lease: jest.fn(async () => ({ uri: 'file:///private/generated.png', release })) };
+  const module = createMlKitOcrModule(reader);
+  expect(module.engine.descriptor).toEqual({ id: 'google-mlkit-latin', version: '16.0.1' });
+  expect(reader.lease).not.toHaveBeenCalled();
+  await module.dispose();
+  await module.dispose();
+  expect(await module.engine.recognize(input, active)).toEqual({ ok: false, error: { code: 'Unavailable' } });
 });

@@ -1,4 +1,9 @@
-export type Engine = 'mlkit_latin' | 'fake';
+/**
+ * Bounded engine classification. `placeholder` is the normal pre-integration
+ * composition; it is never counted as real recognition, and `fake` never leaves
+ * FakeTelemetry. A real engine is added only through a reviewed contract change.
+ */
+export type Engine = 'mlkit_latin' | 'placeholder' | 'fake';
 export type SaveErrorCode = 'storage_full' | 'storage_unavailable' | 'database_unavailable' | 'image_unreadable' | 'write_conflict' | 'unexpected';
 export type OcrErrorCode = 'engine_unavailable' | 'unsupported_image' | 'image_unreadable' | 'recognition_failed' | 'unexpected';
 export type CatalogErrorCode = 'storage_full' | 'storage_unavailable' | 'database_unavailable' | 'write_conflict' | 'unexpected';

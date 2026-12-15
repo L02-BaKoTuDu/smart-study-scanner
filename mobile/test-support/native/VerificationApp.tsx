@@ -5,6 +5,9 @@ import { runStorageSmoke, verifyStorageRestart } from './runStorageSmoke';
 import { prepareNativeOcrFixtures, runNativeOcrSmoke } from './runNativeOcrSmoke';
 import { runSaveSmoke, runSaveRestartSmoke } from './runSaveSmoke';
 import { runSubjectSmoke,runSubjectRestartSmoke } from './runSubjectSmoke';
+import { runOcrSearchSmoke,verifyOcrSearchRestart } from './runOcrSearchSmoke';
+import { runSearchLatency, verifySearchLatencyRestart } from './runSearchLatency';
+import { runOcrBenchmark } from './runOcrBenchmark';
 const CaptureVerificationHost=lazy(()=>import('./CaptureVerificationHost'));
 
 export function VerificationApp() {
@@ -63,6 +66,25 @@ export function VerificationApp() {
     try { const outcome=await (restart ? runSubjectRestartSmoke() : runSubjectSmoke()); setResult(`PASS public Subjects ${restart ? 'restart ' : ''}${outcome.passed}/${outcome.total} (native)`); }
     catch { setResult('FAIL: public Subjects check'); } finally { setBusy(false); }
   }
+  async function ocrSearch(restart: boolean) {
+    setBusy(true); setResult('Running OCR lifecycle and Search checks...');
+    try { const outcome = await (restart ? verifyOcrSearchRestart() : runOcrSearchSmoke()); setResult(`PASS OCR+Search ${restart ? 'restart ' : ''}${outcome.passed}/${outcome.total} (native SQLite/FTS, Fake engine)`); }
+    catch (error) { const probe = error instanceof Error && /^(OcrSearch(Probe\d+(:[A-Za-z-]+)?|Save:[A-Za-z]+))$/.test(error.message) ? error.message : 'check'; setResult(`FAIL: OCR lifecycle/Search ${probe}`); } finally { setBusy(false); }
+  }
+  async function latency(restart: boolean) {
+    setBusy(true); setResult(restart ? 'Measuring cold query after restart...' : 'Seeding synthetic corpus and measuring query latency...');
+    try {
+      if (restart) { const outcome = await verifySearchLatencyRestart(); setResult(`PASS latency restart ${outcome.documents} docs, ${outcome.hits} hits, cold ${outcome.coldMs}ms (${outcome.engine})`); }
+      else { const outcome = await runSearchLatency(); setResult(`PASS latency ${outcome.documents} docs x${outcome.samples}: cold ${outcome.coldMs}ms, p50 ${outcome.p50Ms}ms, p95 ${outcome.p95Ms}ms, ${outcome.hits} hits`); }
+    } catch (error) { const probe = error instanceof Error && /^Latency(Probe\d(:[A-Za-z]+)?|Restart(:[A-Za-z]+)?)$/.test(error.message) ? error.message : 'check'; setResult(`FAIL: search latency ${probe}`); } finally { setBusy(false); }
+  }
+  async function benchmark() {
+    setBusy(true); setResult('Running the real ML Kit benchmark on the pushed corpus...');
+    try {
+      const outcome = await runOcrBenchmark();
+      setResult(`PASS bench ${outcome.samples}/${outcome.requested} (${outcome.failures} skip, no_text ${outcome.noText}, exact ${outcome.exact}): CER ${outcome.cer}, WER ${outcome.wer}, keyword recall ${outcome.keywordRecall}, median ${outcome.medianMs}ms, p95 ${outcome.p95Ms}ms; groups ${outcome.groups}; worst ${outcome.worst}`);
+    } catch (error) { const probe = error instanceof Error && /^BenchProbe:[a-z-]+$/.test(error.message) ? error.message : 'check'; setResult(`FAIL: OCR benchmark ${probe}`); } finally { setBusy(false); }
+  }
   if(capture) return <Suspense fallback={<Text>Opening Capture verification</Text>}><CaptureVerificationHost onClose={()=>setCapture(false)} /></Suspense>;
   return <ScrollView contentContainerStyle={styles.root}>
     <Text accessibilityRole="header" style={styles.title}>Verification • Fake OCR</Text>
@@ -76,6 +98,11 @@ export function VerificationApp() {
     <Button title="Verify Save after restart" disabled={busy} onPress={() => save(true)} />
     <Button title="Run public Subject checks" disabled={busy} onPress={() => subjects(false)} />
     <Button title="Verify Subjects after restart" disabled={busy} onPress={() => subjects(true)} />
+    <Button title="Run OCR lifecycle and Search checks" disabled={busy} onPress={() => ocrSearch(false)} />
+    <Button title="Verify OCR and Search after restart" disabled={busy} onPress={() => ocrSearch(true)} />
+    <Button title="Measure local search latency" disabled={busy} onPress={() => latency(false)} />
+    <Button title="Measure cold query after restart" disabled={busy} onPress={() => latency(true)} />
+    <Button title="Run OCR benchmark on pushed corpus" disabled={busy} onPress={benchmark} />
     <Button title="Open Capture failure verification" disabled={busy} onPress={()=>setCapture(true)} />
     <Text accessibilityRole="alert">{result}</Text>
   </ScrollView>;

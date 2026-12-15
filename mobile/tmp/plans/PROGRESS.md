@@ -1,6 +1,11 @@
 # Progress and handoff
 
-Current execution: M1 (original PR-09/10) completed and locally integrated on
+Current execution: M2 (PR-11/12) implemented locally, plus the E-OCR engine portion
+of PR-16; see the two checkpoints at the end of this file. Nothing was committed,
+merged or pushed in this checkpoint. Next ready scope is M3 (PR-13/14) after
+task-owner authorization; M7 still owns the main-app binding of the real engine.
+
+Historical M1 record: M1 (original PR-09/10) completed and locally integrated on
 2026-12-14. Active branch mobile/dev; feature mobile/m1-capture preserved.
 Source commit f11a5e59f75f29c7275c6d2e0cdc50fd66c3933f; local --no-ff merge
 34d1bb1d7dd5108305b3b8a5de725091797f0108. Mandatory local checks Passed.
@@ -10,7 +15,13 @@ needed for this documentation checkpoint. Main and existing branches are intact.
 M1 implementation used no remote operations. On2026-12-14 the owner authorized
 one push of mobile/dev to publish this handoff. No other remote operations are
 authorized; remote CI and human review remain Pending.
-Next ready scope: M2 (PR-11/12), awaiting task-owner authorization.
+
+## Current execution — 2026-12-15
+
+M2 (PR-11/12) is implemented locally and the E-OCR engine portion of PR-16 was
+delivered in the same session; see the two checkpoints at the end of this file.
+Nothing was committed, merged or pushed. The next ready scope is M3 (PR-13/14)
+after task-owner authorization, while M7 waits on the main-app engine binding.
 
 ## Local facts (read without network)
 
@@ -53,11 +64,11 @@ they are historical evidence, not fresh remote status or a current local merge g
 Existing evidence is immutable for this refactor, including older checkpoint
 wording. Live status belongs here rather than triggering CI-only source commits.
 
-The normal composition currently has no OCR runner/engine, Capture acquisition,
-Search implementation, document edit/delete, advanced Preview, Batch or Catalog.
-PlaceholderOcrEngine does not yet exist. Existing native factory is not activated
-by normal bootstrap. Do not redo OcrEngine/Fake/contracts or assume storage Save
-and read-only shell constitute the Gallery-to-Preview product flow.
+The normal composition now has the OCR runner with PlaceholderOcrEngine and the
+Search feature wired (M2). Capture acquisition, document edit/delete, advanced
+Preview, Batch and Catalog are still absent. Existing native factory is not
+activated by normal bootstrap. Do not redo OcrEngine/Fake/contracts or assume
+storage Save and read-only shell constitute the Gallery-to-Preview product flow.
 
 ## Remaining milestone status
 
@@ -65,12 +76,12 @@ and read-only shell constitute the Gallery-to-Preview product flow.
 | --- | --- | --- |
 | M0 / PR-01–08 | Implemented; historical local evidence inspected | Regression only when affected; no feature redo |
 | M1 / PR-09/10 | Completed; locally integrated34d1bb1 | AC-09.1–4 + AC-10.1–4; docs/capture-verification.md |
-| M2 / PR-11/12 | Not started | Durable lifecycle + placeholder unavailable; deterministic Fake retrieval/recovery; Search |
+| M2 / PR-11/12 | Implemented locally; not merged | Durable lifecycle + placeholder unavailable; deterministic Fake retrieval/recovery; Search (global + subject scope). Native Gate D and AC-12.3 latency recorded in the M2 checkpoint |
 | M3 / PR-13/14 | Not started | Metadata/delete/GC/races, Zoom/Copy/context |
 | M4 / PR-15 | Not started | Ordered batch/persistent manifest/per-item retry |
 | M5 / PR-17/18 | Not started | Actual Catalog import + monitored Save/Search/Catalog/failure/privacy/query gates; real-OCR portion deferred to M7 |
 | M6 / PR-19–21 preparation | Not started | Full pre-integration regression, API33 candidate, standalone placeholder APK explicitly labelled pre-integration |
-| E-OCR / PR-16 | External; pending | Compatible real engine/evaluation evidence per ocr-handoff |
+| E-OCR / PR-16 | Engine and evidence delivered locally; app binding pending | createMlKitOcrModule + contract tests; real API34 offline probe and 110-image benchmark recorded in the E-OCR checkpoint. Main-app binding and end-to-end acceptance wait for M7 |
 | M7 / PR-19–21 final | Blocked on external/final gates | Real engine, full production metrics/study, exact signed API34/API33 APK |
 
 ## Decisions / blockers
@@ -194,3 +205,98 @@ docs/specifications/features.txt (Features.txt), docs/specifications/mvp-scope.m
 machine cache paths are historical/local conveniences, not required handoff files.
 Previous source/merge/test/APK/evidence identities remain unchanged. This is a
 documentation-only packaging checkpoint; no app tests/builds were rerun.
+
+## M2 verified checkpoint — 2026-12-15
+
+- Scope: original PR-11 (OCR lifecycle) and PR-12 (offline Search), AC-11.x/AC-12.x.
+  Branch mobile/m2-ocr-search at 8c3b740; changes stay in the working tree, with no
+  commit, merge or push performed in this checkpoint.
+- PR-11: the OCR worker is connected to the existing Save flow. A saved document is
+  claimed, recognized and committed in one SQLite transaction that writes the
+  terminal OCR state and the FTS projection atomically. Attempt id and revision CAS
+  reject stale callbacks, so an old result can never overwrite a newer terminal one.
+  Queued/running work is recovered after app restart with bounded recoveries
+  (MAX_OCR_RECOVERIES=3), an interrupted claim returns to the queue, and Retry
+  requeues exactly one attempt per document. A saved image stays previewable while
+  its OCR is pending or failed; the title is searchable in every OCR state.
+  Normal composition uses PlaceholderOcrEngine; FakeOcrEngine stays test-only.
+- PR-12: Search placeholder replaced by offline search over title and OCR text,
+  global or subject-scoped, with subject and date filters. Query terms are literal
+  AND with prefix matching on the last term, folding is diacritic-insensitive while
+  snippets keep the original accents and map offsets back to the unfolded text.
+  Pending/failed/no_text documents are found by title. Preview navigation keeps the
+  query, scope, filters and scroll context on return.
+- H-SEARCH reconciliation: literal AND/prefix, folding and date semantics follow the
+  recorded decision. One point needs the task owner: whether a global search should
+  also offer a saved "recent searches" list. Nothing in the spec requires it, so it
+  was not implemented rather than guessed. Filter defaults (empty subject = all,
+  empty dates = unbounded) were taken from the spec and are not open questions.
+- Subject-scoped search (F3.2/FLOW-05): the subject detail screen opens
+  app/(tabs)/subjects/[id]/search.tsx, which reuses the shared SearchRoute with the
+  chosen subject scope. The global search tab is unchanged, and Back from Preview
+  keeps the query, filters and subject scope. Recent-searches history stays out of M2.
+- search.performed now emits once per user-initiated initial query that has
+  keywords, completes successfully and is still current (0-result queries included).
+  Automatic subscribe refresh, AppState resume, pagination, errored, cancelled and
+  superseded runs are excluded. Regression tests cover each of those paths.
+- Commands: typecheck exit0; lint exit0 (--max-warnings=0); test:ci exit0 with
+  architecture 97 production files and 278 tests in 31 suites; check:production
+  exit0 (normal identity/entry, no Verification or Fake import in production).
+- Gate D on API34 x86_64 emulator (emulator-5554), native SQLite/FTS, Fake engine:
+  OCR+Search 8/8 and OCR+Search restart 3/3. The probe covers Save, pending
+  previewability, title-only hit, one foreground drain, atomic FTS update, snippet
+  accent retention, empty-OCR no_text, failure, duplicate Retry guard, successful
+  retry with the same document identity, and reopen restart recovery.
+- EMU-015/016 evidence:
+  - On device (API34 x86_64, native SQLite/FTS, Fake engine): EMU-016 data path
+    passed as OCR+Search 8/8 and restart 3/3, covering Save, pending preview,
+    title-only hit, one foreground drain, atomic FTS commit, accented snippet,
+    no_text, failure, duplicate-Retry guard, successful Retry with the same
+    document identity, and reopen recovery with the correct photo.
+  - EMU-015 subject scope, filter Apply/Clear and Preview/Back retention were
+    verified by the presentation suite (11 tests in __tests__/presentation/
+    search.test.tsx) rather than by tapping the device UI, because the verification
+    host exposes the probes as buttons, not the full Search screen.
+  - Not yet run: real UI taps for EMU-015 on device, punctuation/quote queries,
+    stale-response races through the UI, and sort-order switching on device.
+- AC-12.3 query latency, same device, synthetic 300-document corpus, 15 samples:
+  cold 19.5 ms, p50 14.3 ms, p95 18.9 ms, 30 hits; after a real process restart the
+  cold query was 27.7 ms. This is a query-plus-snippet measurement on an emulator,
+  not a human retrieval result or a production percentile.
+- Remaining: remote CI and independent human review Pending; the real engine is
+  delivered locally (see the E-OCR checkpoint) but is not yet bound in the main app;
+  API33/final signed artifact still blocked. M3 (PR-13/14) is the
+  next ready scope after task-owner authorization.
+
+## E-OCR / PR-16 checkpoint — 2026-12-15
+
+- Delivered the injectable factory createMlKitOcrModule(images) in
+  src/features/ocr/production-module.ts, reusing the existing GoogleMlKitOcrEngine
+  and the bundled ML Kit Latin 16.0.1 module. It is not bound in the main app:
+  normal composition keeps PlaceholderOcrEngine and test targets keep FakeOcrEngine.
+  Binding the factory is an M7 decision.
+- Engine contract evidence (unit): StoredImageRef validation, lease held until the
+  native call settles and released on every path, text/no_text, safe error codes,
+  non-Latin rejection, oversized-pixel rejection, cancel, idempotent dispose,
+  repeated recognition and the injected factory. 18 tests in that suite.
+- Real ML Kit probe, verification APK, API34 x86_64, first recognition after install
+  in verified offline state (airplane=1, wifi=0, data=0): PASS 8/8, English and
+  Vietnamese fixture characters 59/59, median 319 ms. No network was used.
+- Benchmark, same device and APK, real engine, KAN-7 corpus (data/processed_data,
+  data/label.md ground truth pushed by the operator): 110/110 images recognised,
+  0 skipped, 2 no_text, 1 exact. Mean CER 0.444, mean WER 0.601, keyword recall
+  0.593 (distinct ground-truth tokens of 4+ characters found in the output), median
+  1490 ms, p95 3836 ms per image. Group mean CER: Projector 0.28, Other 0.80,
+  Blackboard 0.81. Worst samples 62, 75, 93, 38, 77. Scoring is normalised edit
+  distance after removing [UNCLEAR] markers and collapsing whitespace.
+- Reference only, different measurement: KAN-6 reported p50 1294 ms / p95 3111 ms
+  and token accuracy 47.9% overall, 57.5% Projector, 3.8% Blackboard. This run used
+  the KAN-7 corpus with a whole-page comparison, so the numbers are not a direct
+  comparison.
+- Limitations: emulator software rendering, no physical device or API33, printed
+  dense UI screenshots with heavy layout noise, ground truth from a third-party
+  labelling pass, and mean CER/WER/keyword recall are not the A§11.3 acceptance
+  metric. The ordinary-text >=80% target is therefore not claimed as met or
+  failed here. End-to-end acceptance with the real engine remains for M7.
+- Verification APK SHA256 FF09723C96B249A05557F60E8BCFA48668FC231D7868F942889D9DED61F0F594,
+  104167035 bytes, native fingerprint 7398aecd945aaf725aab1458f1c57f2cd5a91211553ac00a7e78352353feed5a.

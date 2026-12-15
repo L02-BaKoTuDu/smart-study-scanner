@@ -26,12 +26,25 @@ export interface DocumentCommands {
 export type DocumentScope = { readonly kind: 'all' | 'uncategorized' } | { readonly kind: 'subject'; readonly id: string };
 export type DocumentCursor = { readonly date: number; readonly id: string };
 export type DocumentPage = { readonly items: readonly DocumentDetail[]; readonly next: DocumentCursor | null };
+/** Physical search input. Query interpretation/snippets belong to the Search feature. */
+export type LibrarySearchInput = {
+  readonly scope: DocumentScope;
+  /** FTS5 expression built by the shared literal tokenizer, or null/absent for a filtered browse. */
+  readonly match?: string | null;
+  /** Inclusive lower and exclusive upper bounds on the effective date, in UTC milliseconds. */
+  readonly from?: number;
+  readonly to?: number;
+  readonly order?: 'newest' | 'oldest';
+  readonly limit?: number;
+  readonly after?: DocumentCursor;
+};
 export type SubjectSummary = { readonly id: string; readonly displayName: string; readonly count: number; readonly revision: number };
 export type SubjectSort = 'name-asc' | 'name-desc' | 'created-asc' | 'created-desc';
 export type SubjectCursor = { readonly name: string; readonly id: string } | { readonly sort:Exclude<SubjectSort,'name-asc'>; readonly value:string | number; readonly id:string };
 export interface LibraryQueries {
   get(id: string): Promise<Result<DocumentDetail, LibraryError>>;
   list(input: { readonly scope: DocumentScope; readonly limit?: number; readonly after?: DocumentCursor }): Promise<Result<DocumentPage, LibraryError>>;
+  search(input: LibrarySearchInput): Promise<Result<DocumentPage, LibraryError>>;
   subjects(input?: { readonly limit?: number; readonly after?: SubjectCursor; readonly sort?:SubjectSort }): Promise<Result<{ readonly items: readonly SubjectSummary[]; readonly next: SubjectCursor | null }, LibraryError>>;
   uncategorizedCount(): Promise<Result<number, LibraryError>>;
 }

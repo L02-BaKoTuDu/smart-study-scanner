@@ -1,8 +1,9 @@
 import { isUuid } from '../../../core/contracts/ids';
+import { foldText } from '../../../core/text/foldText';
 import { err, ok, type Result } from '../../../core/contracts/result';
 import type { SqlDatabase, SqlExecutor, SqlValue } from '../../../core/infrastructure/database/SqlDatabase';
 import type { WriteCoordinator } from '../../../core/infrastructure/database/WriteCoordinator';
-import type { Document, DocumentDetail, LibraryQueries, SaveReceipt, SaveRepository, SubjectSummary } from '../domain/documents';
+import type { Document, DocumentDetail, LibraryQueries, LibrarySearchInput, SaveReceipt, SaveRepository, SubjectSummary } from '../domain/documents';
 import type { LibraryError } from '../domain/ocrWork';
 
 type Row = { id: string; title: string; subject_id: string | null; image_key: string; image_width: number; image_height: number;
@@ -15,7 +16,7 @@ const dateSql = 'COALESCE(d.captured_at,d.created_at)';
 const queryFailure = () => err<LibraryError>({ code: 'Validation', field: 'query' });
 const sizeValid = (limit: number) => Number.isSafeInteger(limit) && limit >= 1 && limit <= 100;
 /** Version1 projection normalization; query interpretation belongs to Search. */
-export const foldTitle = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd');
+export const foldTitle = foldText;
 function map(row: Row): DocumentDetail {
   return Object.freeze({ id: row.id, title: row.title, subjectId: row.subject_id,
     image: Object.freeze({ kind: 'stored' as const, key: row.image_key, width: row.image_width, height: row.image_height, mimeType: row.image_mime }),
@@ -107,5 +108,36 @@ export class SqliteLibrary implements SaveRepository, LibraryQueries {
   async uncategorizedCount(): Promise<Result<number, LibraryError>> {
     try { const row = await this.database.get<{ count: number }>('SELECT COUNT(*) AS count FROM documents WHERE subject_id IS NULL'); return ok(row?.count ?? 0); }
     catch (error) { return err(safeDatabaseFailure(error)); }
+  }
+  /**
+   * One row per document: a single FTS join row cannot duplicate a UUID, and the
+   * title always participates so pending/failed/no-text OCR never hides a title hit.
+   * The match expression is built by the shared literal tokenizer and bound as a value.
+   */
+  async search(input: LibrarySearchInput): Promise<Result<import('../domain/documents').DocumentPage, LibraryError>> {
+    if (!input || typeof input !== 'object' || !input.scope || !['all','uncategorized','subject'].includes(input.scope.kind) ||
+      (input.scope.kind === 'subject' && !isUuid(input.scope.id))) return queryFailure();
+    const limit = input.limit ?? 30, after = input.after, order = input.order ?? 'newest', match = input.match;
+    if (!sizeValid(limit) || !['newest','oldest'].includes(order) ||
+      (after && (!isUuid(after.id) || !Number.isSafeInteger(after.date) || after.date < 0)) ||
+      (match !== undefined && match !== null && (typeof match !== 'string' || match.length === 0 || match.length > 512)) ||
+      (input.from !== undefined && (!Number.isSafeInteger(input.from) || input.from < 0)) ||
+      (input.to !== undefined && (!Number.isSafeInteger(input.to) || input.to < 0)) ||
+      (input.from !== undefined && input.to !== undefined && input.from > input.to)) return queryFailure();
+    const where: string[] = [], values: SqlValue[] = [];
+    if (input.scope.kind === 'subject') { where.push('d.subject_id=?'); values.push(input.scope.id); }
+    if (input.scope.kind === 'uncategorized') where.push('d.subject_id IS NULL');
+    if (input.from !== undefined) { where.push(`${dateSql}>=?`); values.push(input.from); }
+    if (input.to !== undefined) { where.push(`${dateSql}<?`); values.push(input.to); }
+    const op = order === 'newest' ? '<' : '>', direction = order === 'newest' ? 'DESC' : 'ASC';
+    if (after) { where.push(`(${dateSql}${op}? OR (${dateSql}=? AND d.id${op}?))`); values.push(after.date, after.date, after.id); }
+    const join = match ? ' JOIN document_search ON document_search.rowid=(SELECT rowid FROM search_projection WHERE document_id=d.id)' : '';
+    if (match) { where.push('document_search MATCH ?'); values.push(match); }
+    values.push(limit + 1);
+    try {
+      const rows = await this.database.all<Row>(`${detailSql}${join}${where.length ? ' WHERE ' + where.join(' AND ') : ''} ORDER BY ${dateSql} ${direction},d.id ${direction} LIMIT ?`, values);
+      const items = rows.slice(0, limit).map(map), last = items[items.length - 1];
+      return ok({ items, next: rows.length > limit ? { date: last.capturedAt ?? last.createdAt, id: last.id } : null });
+    } catch (error) { return err(safeDatabaseFailure(error)); }
   }
 }
