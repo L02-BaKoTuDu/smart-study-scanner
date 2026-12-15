@@ -101,38 +101,42 @@ function execute(command, args, cwd, env) {
   if (result.status !== 0) throw new Error(`Verification command failed with exit ${result.status ?? 'signal'}.`);
 }
 
-export function configureWindowsObjectPaths(android, stagingBase = process.env.SCANNER_NATIVE_BUILD_ROOT) {
-  // RN's 1024-byte default exceeds Windows Ninja's directory limit in worktrees.
-  // Change only the generated verification project; CMake hashes long object paths.
+export function configureWindowsObjectPaths(android, stagingBase = process.env.SCANNER_NATIVE_BUILD_ROOT || path.resolve(android, '..', '..', 'cxx')) {
+  // Leave room for CMake's hashed name and Ninja's dependency-file suffix.
+  if (!path.isAbsolute(stagingBase)) throw new Error('Native staging root must be absolute.');
+  const objectPathMax = 254;
   const file = path.join(android, 'app', 'build.gradle');
   const marker = '// verification: bounded Windows CMake object paths';
-  const source = fs.readFileSync(file, 'utf8');
-  if (!source.includes(marker)) fs.appendFileSync(file, `\n${marker}\nandroid.defaultConfig.externalNativeBuild.cmake.arguments.add("-DCMAKE_OBJECT_PATH_MAX=240")\n`);
   const projectFile = path.join(android, 'build.gradle');
-  const projectSource = fs.readFileSync(projectFile, 'utf8');
-  if (!projectSource.includes(marker)) fs.appendFileSync(projectFile, `\n${marker}\nsubprojects { child ->
-  child.plugins.withId("com.android.library") {
-    child.android.defaultConfig.externalNativeBuild.cmake.arguments.add("-DCMAKE_OBJECT_PATH_MAX=240")
+  function setObjectBudget(gradleFile, recipe) {
+    const source = fs.readFileSync(gradleFile, 'utf8');
+    const updated = source.includes(marker)
+      ? source.replace(/-DCMAKE_OBJECT_PATH_MAX=\d+/, `-DCMAKE_OBJECT_PATH_MAX=${objectPathMax}`)
+      : `${source}\n${marker}\n${recipe}\n`;
+    if (updated !== source) fs.writeFileSync(gradleFile, updated);
   }
-}\n`);
-  if (stagingBase) {
-    if (!path.isAbsolute(stagingBase)) throw new Error('Native staging root must be absolute.');
-    const directory = path.resolve(stagingBase);
-    fs.mkdirSync(directory, { recursive: true });
-    const literal = "'" + directory.replaceAll('\\', '/').replaceAll("'", "\\'") + "'";
-    const shortMarker = '// verification: short isolated CMake staging';
-    let project = fs.readFileSync(projectFile, 'utf8');
-    const previous = project.indexOf(shortMarker);
-    if (previous >= 0) {
-      const end = project.indexOf('\n}\n', previous);
-      if (end < 0 || !project.slice(previous, end).includes('buildStagingDirectory = new File')) throw new Error('Unexpected staging marker.');
-      let tail = end + 3;
-      if (project[tail] === '\n') tail++;
-      project = project.slice(0, previous) + project.slice(tail);
-    }
-    const rootPlugin = 'apply plugin: "expo-root-project"';
-    if (!project.includes(rootPlugin)) throw new Error('Unsupported generated Expo root build file.');
-    const staging = `${shortMarker}\nsubprojects { child ->
+  setObjectBudget(file, `android.defaultConfig.externalNativeBuild.cmake.arguments.add("-DCMAKE_OBJECT_PATH_MAX=${objectPathMax}")`);
+  setObjectBudget(projectFile, `subprojects { child ->
+  child.plugins.withId("com.android.library") {
+    child.android.defaultConfig.externalNativeBuild.cmake.arguments.add("-DCMAKE_OBJECT_PATH_MAX=${objectPathMax}")
+  }
+}`);
+  const directory = path.resolve(stagingBase);
+  fs.mkdirSync(directory, { recursive: true });
+  const literal = "'" + directory.replaceAll('\\', '/').replaceAll("'", "\\'") + "'";
+  const shortMarker = '// verification: short isolated CMake staging';
+  let project = fs.readFileSync(projectFile, 'utf8');
+  const previous = project.indexOf(shortMarker);
+  if (previous >= 0) {
+    const end = project.indexOf('\n}\n', previous);
+    if (end < 0 || !project.slice(previous, end).includes('buildStagingDirectory = new File')) throw new Error('Unexpected staging marker.');
+    let tail = end + 3;
+    if (project[tail] === '\n') tail++;
+    project = project.slice(0, previous) + project.slice(tail);
+  }
+  const rootPlugin = 'apply plugin: "expo-root-project"';
+  if (!project.includes(rootPlugin)) throw new Error('Unsupported generated Expo root build file.');
+  const staging = `${shortMarker}\nsubprojects { child ->
   ["com.android.application", "com.android.library"].each { pluginId ->
     child.plugins.withId(pluginId) {
       def seed = rootProject.projectDir.canonicalPath + ":" + child.path
@@ -141,10 +145,8 @@ export function configureWindowsObjectPaths(android, stagingBase = process.env.S
     }
   }
 }\n`;
-    // Expo's root plugin eagerly configures children. Register before it reads
-    // the staging property; AGP correctly rejects changing it afterwards.
-    fs.writeFileSync(projectFile, project.replace(rootPlugin, staging + '\n' + rootPlugin));
-  }
+  // Register before Expo's root plugin configures the Android subprojects.
+  fs.writeFileSync(projectFile, project.replace(rootPlugin, staging + '\n' + rootPlugin));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

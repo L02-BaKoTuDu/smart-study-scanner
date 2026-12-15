@@ -22,6 +22,7 @@ export class PrivateImageFiles {
   private readonly readers = new Map<string, number>();
   private readonly active = new Set<string>();
   private readonly parts = new Set<string>();
+  private readonly storedReleaseListeners = new Set<() => void>();
   constructor(private readonly ids: IdGenerator, root = 'scanner', private readonly decode = (uri: string) => Image.getSize(uri)) {
     if (root !== 'scanner' && !/^verification-[a-z0-9-]{1,60}$/.test(root)) throw new ImageFileFailure('InvalidImage');
     try {
@@ -44,7 +45,13 @@ export class PrivateImageFiles {
       if (released) return;
       released = true;
       const count = (this.readers.get(token) ?? 1) - 1;
-      if (count) this.readers.set(token, count); else this.readers.delete(token);
+      if (count) this.readers.set(token, count);
+      else {
+        this.readers.delete(token);
+        if (ref.kind === 'stored') for (const listener of this.storedReleaseListeners) {
+          try { listener(); } catch { /* Release must complete even if an observer fails. */ }
+        }
+      }
     };
   }
   private busy(ref: ImageRef) { const key = this.token(ref); return this.active.has(key) || this.readers.has(key); }
@@ -112,6 +119,24 @@ export class PrivateImageFiles {
     const file = this.file(ref);
     if (this.busy(ref) || await referenced() || this.busy(ref)) return false;
     try { if (file.exists) file.delete(); return true; } catch (error) { throw safeFileFailure(error); }
+  }
+  onStoredRelease(listener: () => void): () => void {
+    this.storedReleaseListeners.add(listener);
+    return () => { this.storedReleaseListeners.delete(listener); };
+  }
+  /** Collected keys come from a durable intent, after the row and its MIME are gone. */
+  async collectStored(key: string, referenced: () => Promise<boolean>): Promise<boolean> {
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/.test(key)) throw new ImageFileFailure('InvalidImage');
+    const token = `stored:${key}`;
+    const busy = () => this.active.has(token) || this.readers.has(token);
+    if (busy() || await referenced() || busy()) return false;
+    try {
+      for (const extension of ['jpg', 'png']) {
+        const file = new File(this.images, `${key}.${extension}`);
+        if (file.exists) file.delete();
+      }
+      return true;
+    } catch (error) { throw safeFileFailure(error); }
   }
   cleanupParts(before: number, limit = 20): number {
     if (!Number.isSafeInteger(before) || before < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) throw new ImageFileFailure('InvalidImage');

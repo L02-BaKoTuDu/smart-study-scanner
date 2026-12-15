@@ -10,19 +10,31 @@ export function useLibraryPage<T extends { readonly id:string },C>(load:(after:C
   const [snapshot,setSnapshot]=useState<{ load:typeof load; state:State<T,C> }>({ load,state:{ kind:'loading' } });
   const actions=useRef<{ refresh:() => void; more:() => void } | null>(null);
   useEffect(() => {
-    let alive=true, generation=0, busy=false, items:readonly T[]=[], next:C | null=null;
+    let alive=true, generation=0, busy=false, items:readonly T[]=[], next:C | null=null, depth=0;
     const update=(state:State<T,C>) => { if (alive) setSnapshot({ load,state }); };
     async function request(append:boolean) {
       if (!alive || (append && (busy || next===null))) return;
       const token=++generation, cursor=append ? next : null; busy=true;
-      update(append ? { kind:'ready',items,next,moreBusy:true,moreError:false } : { kind:'loading' });
+      if (append) update({ kind:'ready',items,next,moreBusy:true,moreError:false });
+      else if (!depth) update({ kind:'loading' });
       try {
-        const result=await load(cursor);
-        if (!alive || generation!==token) return;
-        if (!result.ok) { update(append ? { kind:'ready',items,next,moreBusy:false,moreError:true } : { kind:'error' }); return; }
-        const existingIds=new Set(items.map((item) => item.id));
-        items=append ? [...items,...result.value.items.filter((item) => !existingIds.has(item.id))] : result.value.items;
-        next=result.value.next; update({ kind:'ready',items,next,moreBusy:false,moreError:false });
+        const loaded = append ? [...items] : [];
+        const ids = new Set(loaded.map(item => item.id));
+        const count = append ? 1 : Math.max(depth, 1);
+        let after = cursor;
+        let fetched = 0;
+        do {
+          const result = await load(after);
+          if (!alive || generation !== token) return;
+          if (!result.ok) throw new Error('Library page unavailable');
+          for (const item of result.value.items) if (!ids.has(item.id)) { ids.add(item.id); loaded.push(item); }
+          after = result.value.next;
+          fetched += 1;
+        } while (after !== null && fetched < count);
+        depth = append ? depth + fetched : fetched;
+        items = loaded;
+        next = after;
+        update({ kind:'ready',items,next,moreBusy:false,moreError:false });
       } catch { if (alive && generation===token) update(append ? { kind:'ready',items,next,moreBusy:false,moreError:true } : { kind:'error' }); }
       finally { if (generation===token) busy=false; }
     }

@@ -50,11 +50,15 @@ cancellation/delay, retries, stale/deleted claims, storage failures, invalid
 claims and real RNTL host interactions. Native SDKs/Sentry are absent or mocked.
 
 The first Windows native build failed in Ninja because RN's CMake object-path
-limit was1024 in the deeply nested worktree. The debug helper now sets240 only in
-its generated verification Gradle project, allowing CMake to hash long paths.
-The retry passed app CMake but hit the same limit in Sentry's separate target.
+limit was 1024 in the deeply nested worktree. An initial retry lowered that limit
+to 240 and passed app CMake, then hit the same limit in Sentry's separate target.
 The verification manifest now omits the unused Sentry dependency entirely;
 native autolinking output confirms its absence. Production keeps the SDK.
+On Windows the verification helper stages CMake output in `.verification/cxx`
+by default. It sets the object-path budget to 254 so CMake has room to hash long
+names while leaving a margin for Ninja's dependency files. Set
+`SCANNER_NATIVE_BUILD_ROOT` to a shorter absolute directory if the checkout path
+is especially deep.
 See [CMake's documented setting](https://cmake.org/cmake/help/latest/variable/CMAKE_OBJECT_PATH_MAX.html).
 The initial junction-based Prebuild also failed and was replaced with snapshots.
 These failures are retained here rather than reported as passing device evidence.

@@ -1,6 +1,7 @@
 import type { MonotonicClock } from '../../../core/contracts/clock';
 import type { Telemetry } from '../../../core/contracts/telemetry';
 import type { Result } from '../../../core/contracts/result';
+import { queryTerms } from '../../../core/text/searchQuery';
 import type { LibraryError } from '../../library';
 import type { SearchCriteria } from '../domain/SearchCriteria';
 import type { SearchResult } from '../domain/SearchDocuments';
@@ -24,7 +25,7 @@ export function observeSearch(input: { telemetry?: Telemetry; monotonic: Monoton
      */
     begin(counted: boolean): SearchToken { generation += 1; return { id: generation, counted }; },
     accept(token: SearchToken, criteria: SearchCriteria, run: () => Promise<Result<SearchResult, LibraryError>>): Promise<Result<SearchResult, LibraryError>> {
-      const eligible = token.counted && token.id === generation && criteria.query.trim().length > 0;
+      const eligible = token.counted && token.id === generation && queryTerms(criteria.query).length > 0;
       const startedAt = eligible ? input.monotonic.nowMs() : 0;
       return run().then((result) => {
         if (!eligible || token.id !== generation || !result.ok) return result;

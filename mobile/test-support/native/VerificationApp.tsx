@@ -9,12 +9,14 @@ import { runOcrSearchSmoke,verifyOcrSearchRestart } from './runOcrSearchSmoke';
 import { runSearchLatency, verifySearchLatencyRestart } from './runSearchLatency';
 import { runOcrBenchmark } from './runOcrBenchmark';
 const CaptureVerificationHost=lazy(()=>import('./CaptureVerificationHost'));
+const DocumentVerificationHost=lazy(()=>import('./DocumentVerificationHost'));
 
 export function VerificationApp() {
   const [result, setResult] = useState('Ready');
   const [busy, setBusy] = useState(false);
   const [ocrPrepared, setOcrPrepared] = useState(false);
   const [capture,setCapture]=useState(false);
+  const [documents,setDocuments]=useState(false);
   async function run() {
     setBusy(true);
     try {
@@ -82,10 +84,11 @@ export function VerificationApp() {
     setBusy(true); setResult('Running the real ML Kit benchmark on the pushed corpus...');
     try {
       const outcome = await runOcrBenchmark();
-      setResult(`PASS bench ${outcome.samples}/${outcome.requested} (${outcome.failures} skip, no_text ${outcome.noText}, exact ${outcome.exact}): CER ${outcome.cer}, WER ${outcome.wer}, keyword recall ${outcome.keywordRecall}, median ${outcome.medianMs}ms, p95 ${outcome.p95Ms}ms; groups ${outcome.groups}; worst ${outcome.worst}`);
+      setResult(`PASS bench ${outcome.samples}/${outcome.requested} (${outcome.failures} skipped, no_text ${outcome.noText}, exact ${outcome.exact}): scored ${outcome.scored}, unscorable ${outcome.unscorable} (${outcome.unscorableWithText} with text); CER ${outcome.cer ?? 'n/a'}, WER ${outcome.wer ?? 'n/a'}, keyword recall ${outcome.keywordRecall ?? 'n/a'}, median ${outcome.medianMs}ms, p95 ${outcome.p95Ms}ms; groups ${outcome.groups}; worst ${outcome.worst}`);
     } catch (error) { const probe = error instanceof Error && /^BenchProbe:[a-z-]+$/.test(error.message) ? error.message : 'check'; setResult(`FAIL: OCR benchmark ${probe}`); } finally { setBusy(false); }
   }
   if(capture) return <Suspense fallback={<Text>Opening Capture verification</Text>}><CaptureVerificationHost onClose={()=>setCapture(false)} /></Suspense>;
+  if(documents) return <Suspense fallback={<Text>Opening document verification</Text>}><DocumentVerificationHost onClose={() => setDocuments(false)} /></Suspense>;
   return <ScrollView contentContainerStyle={styles.root}>
     <Text accessibilityRole="header" style={styles.title}>Verification • Fake OCR</Text>
     <Text>Debug test app • App telemetry off • Native OCR only by explicit probe</Text>
@@ -104,6 +107,7 @@ export function VerificationApp() {
     <Button title="Measure cold query after restart" disabled={busy} onPress={() => latency(true)} />
     <Button title="Run OCR benchmark on pushed corpus" disabled={busy} onPress={benchmark} />
     <Button title="Open Capture failure verification" disabled={busy} onPress={()=>setCapture(true)} />
+    <Button title="Open document UI verification" disabled={busy} onPress={()=>setDocuments(true)} />
     <Text accessibilityRole="alert">{result}</Text>
   </ScrollView>;
 }

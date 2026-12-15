@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { DocumentScope, SubjectSummary } from '../../library';
 import type { ReadableImages } from '../../../shared/ui/ReadableImages';
@@ -24,11 +24,6 @@ export function SearchScreen({ model, images, subjects, subjectsError, onOpenRes
   const { draft, applied, state } = model;
   const scopeLabel = applied.scope.kind === 'subject' ? (model.subjectName ?? (model.subjectError ? 'Subject unavailable' : 'Subject')) : applied.scope.kind === 'uncategorized' ? 'Uncategorized' : 'All subjects';
   const dateLabel = applied.from || applied.to ? `${applied.from ? formatDay(applied.from) : 'Any'} – ${applied.to ? formatDay(applied.to) : 'Any'}` : 'Any date';
-
-  // A committed scope change is the only thing that closes the sheet; Cancel keeps the draft.
-  useEffect(() => { setSubjectSheet(false); }, [applied.scope]);
-  useEffect(() => { setDateSheet(false); }, [applied.from, applied.to]);
-
   const empty = applied.query.trim()
     ? (applied.from || applied.to || applied.scope.kind !== 'all' ? 'No documents match this keyword and filter.' : 'No documents match this keyword.')
     : (applied.from || applied.to || applied.scope.kind !== 'all' ? 'No documents match this filter.' : 'No documents yet. Saved study material appears here.');
@@ -45,12 +40,14 @@ export function SearchScreen({ model, images, subjects, subjectsError, onOpenRes
       <View style={s.chips}>
         <FilterChip label={scopeLabel} active={applied.scope.kind !== 'all'} onPress={() => setSubjectSheet(true)} onClear={model.clearFilters} />
         <FilterChip label={dateLabel} active={Boolean(applied.from || applied.to)} onPress={() => setDateSheet(true)} onClear={model.clearDates} />
+        <FilterChip label={applied.order === 'newest' ? 'Newest first' : 'Oldest first'} active={false}
+          onPress={() => model.setOrder(applied.order === 'newest' ? 'oldest' : 'newest')} />
       </View>
     </View>
 
     {state.kind === 'loading' ? <Feedback title="Searching documents" loading />
       : state.kind === 'error' ? <Feedback title="Couldn't search documents" message="Your saved documents are kept. Try again." retry={model.retry} />
-        : <FlatList data={state.items} keyExtractor={(item) => item.id} contentContainerStyle={s.list}
+        : <FlatList data={state.items} keyExtractor={(item) => item.id} contentContainerStyle={s.list} maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
           ListHeaderComponent={state.refreshError ? <Text accessibilityRole="alert" style={s.caption}>Couldn't refresh results. Showing the last results.</Text> : undefined}
           ListEmptyComponent={<Feedback title="No results" message={empty} />}
           renderItem={({ item }) => <ResultRow item={item} images={images} onOpen={onOpenResult} />}
@@ -59,12 +56,12 @@ export function SearchScreen({ model, images, subjects, subjectsError, onOpenRes
             <ActionButton label={state.moreError ? 'Try loading more' : 'Load more'} disabled={state.moreBusy} onPress={model.more} />
           </View> : undefined} />}
 
-    <SubjectFilterSheet visible={subjectSheet} scope={draft.scope} subjects={subjects}
+    {subjectSheet && <SubjectFilterSheet visible scope={applied.scope} subjects={subjects}
       onCancel={() => { model.cancelFilters(); setSubjectSheet(false); }}
-      onApply={(scope: DocumentScope) => { model.applyScope(scope); }} />
-    <DateRangeSheet visible={dateSheet} criteria={draft} today={{ year: new Date().getFullYear(), month: new Date().getMonth(), day: new Date().getDate() }}
+      onApply={(scope: DocumentScope) => { model.applyScope(scope); setSubjectSheet(false); }} />}
+    {dateSheet && <DateRangeSheet visible criteria={applied} today={{ year: new Date().getFullYear(), month: new Date().getMonth(), day: new Date().getDate() }}
       onCancel={() => { model.cancelFilters(); setDateSheet(false); }}
-      onApply={(from, to) => { model.applyDates(from, to); }} />
+      onApply={(from, to) => { model.applyDates(from, to); setDateSheet(false); }} />}
     {subjectsError && <Text accessibilityRole="alert" style={s.caption}>Couldn't load subjects for filtering.</Text>}
   </Screen>;
 }

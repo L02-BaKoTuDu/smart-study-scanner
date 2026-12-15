@@ -21,7 +21,7 @@ function hit(id: string, overrides: Partial<SearchHit> = {}): SearchHit {
     capturedAt: null, createdAt: 1000, updatedAt: 1000, revision: 1, ocrState: 'completed', ocrText: 'Điện tử công suất', snippet: null, ...overrides };
 }
 
-function harness(options: { hits?: readonly SearchHit[]; execute?: jest.Mock; subjects?: readonly SubjectSummary[] } = {}) {
+function harness(options: { hits?: readonly SearchHit[]; execute?: jest.Mock; subjects?: readonly SubjectSummary[]; subscribe?: (listener: () => void) => () => void } = {}) {
   const execute = options.execute ?? jest.fn(async () => ok({ items: options.hits ?? [], next: null }));
   const search = { execute } as unknown as SearchDocuments;
   const subjects = { kind: 'ready' as const, items: options.subjects ?? [{ id: subject, displayName: 'Vật lý', count: 2, revision: 1 }] };
@@ -29,7 +29,7 @@ function harness(options: { hits?: readonly SearchHit[]; execute?: jest.Mock; su
   let monotonic = 0;
   // Stable identities: the model re-runs when its injected dependencies change identity.
   const clock = { nowMs: () => (monotonic += 5) };
-  const subscribe = () => () => undefined;
+  const subscribe = options.subscribe ?? (() => () => undefined);
   const open = jest.fn();
   function Screen({ initialScope }: { initialScope?: DocumentScope }) {
     const model = useSearchModel({ search, subjectQueries, subscribe, telemetry, monotonic: clock,
@@ -152,6 +152,35 @@ test('pagination, change-feed refresh and foreground resume never emit search te
     expect(execute.mock.calls.length).toBeGreaterThan(calls);
     expect(telemetry.events).toHaveLength(1);
   } finally { (AppState as { addEventListener: unknown }).addEventListener = original; }
+});
+
+test('a failed second refresh page preserves the last results and pagination', async () => {
+  const firstCursor = { date: 1000, id: 'first' };
+  const secondCursor = { date: 1000, id: 'second' };
+  const execute = jest.fn()
+    .mockResolvedValueOnce(ok({ items: [hit('first')], next: firstCursor }))
+    .mockResolvedValueOnce(ok({ items: [hit('second')], next: secondCursor }))
+    .mockResolvedValueOnce(ok({ items: [hit('refreshed')], next: firstCursor }))
+    .mockResolvedValueOnce(err({ code: 'DatabaseUnavailable' }))
+    .mockResolvedValueOnce(ok({ items: [hit('third')], next: null }));
+  let notify: () => void = () => undefined;
+  const s = harness({ execute, subscribe: (listener) => {
+    notify = listener;
+    return () => undefined;
+  } });
+  await s.view();
+  await fireEvent.press(await screen.findByRole('button', { name: 'Load more' }));
+  await screen.findByText('Document second');
+
+  await act(async () => { notify(); });
+  expect(await screen.findByText("Couldn't refresh results. Showing the last results.")).toBeVisible();
+  expect(screen.getByText('Document first')).toBeVisible();
+  expect(screen.getByText('Document second')).toBeVisible();
+  expect(screen.queryByText('Document refreshed')).toBeNull();
+
+  await fireEvent.press(screen.getByRole('button', { name: 'Load more' }));
+  expect(await screen.findByText('Document third')).toBeVisible();
+  expect(execute.mock.lastCall?.[1].after).toEqual(secondCursor);
 });
 
 test('an errored, superseded or cancelled query emits nothing', async () => {

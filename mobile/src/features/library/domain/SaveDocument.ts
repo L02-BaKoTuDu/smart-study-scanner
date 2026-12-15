@@ -3,15 +3,15 @@ import { isImageRef } from '../../../core/contracts/images';
 import { err, ok, type Result } from '../../../core/contracts/result';
 import type { ImageStore } from './ImageStore';
 import type { Document, SaveInput, SaveRepository, SaveResult } from './documents';
+import { normalizeDocumentTitle } from './documents';
 import type { LibraryError } from './ocrWork';
 
 export function validateSave(input: SaveInput): Result<SaveInput, LibraryError> {
   if (!input || !isUuid(input.id)) return err({ code: 'Validation', field: 'id' });
   if (!isImageRef(input.image, 'draft')) return err({ code: 'Validation', field: 'image' });
   if (input.subjectId !== null && !isUuid(input.subjectId)) return err({ code: 'Validation', field: 'subject' });
-  if (typeof input.title !== 'string') return err({ code: 'Validation', field: 'title' });
-  const title = input.title.normalize('NFC').trim();
-  if (!title || [...title].length > 200 || title.includes('\0')) return err({ code: 'Validation', field: 'title' });
+  const title = normalizeDocumentTitle(input.title);
+  if (!title) return err({ code: 'Validation', field: 'title' });
   if (input.source !== 'gallery' && input.source !== 'camera') return err({ code: 'Validation', field: 'source' });
   if (input.capturedAt !== undefined && (!Number.isSafeInteger(input.capturedAt) || input.capturedAt < 0)) return err({ code: 'Validation', field: 'capturedAt' });
   const image = Object.freeze({ kind: 'draft' as const, key: input.image.key, width: input.image.width, height: input.image.height, mimeType: input.image.mimeType });

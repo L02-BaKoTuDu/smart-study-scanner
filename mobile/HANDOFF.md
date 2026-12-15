@@ -1,8 +1,9 @@
 # Start here — mobile handoff
 
-M1 is complete and M2 (PR-11/12) is implemented locally together with the E-OCR
-engine portion of PR-16; none of it is committed yet. Continue from the current
-branch; do not restart PR-01–10.
+M1 is complete. The M2/E-OCR baseline `83ee44d` merged to `main` in PR #17.
+The `mobile/m3-management-preview` branch starts at that baseline and contains
+the M2 follow-up, OCR scoring correction and M3 work. The latest verification
+status is at the end of PROGRESS.md.
 This file is a short entry point. Live status remains in tmp/plans/PROGRESS.md.
 
 ## Read only what is needed
@@ -16,7 +17,7 @@ This file is a short entry point. Live status remains in tmp/plans/PROGRESS.md.
 
 ## Verified checkpoint
 
-- Branch mobile/m2-ocr-search at 8c3b740, dirty working tree, nothing committed.
+- Baseline `83ee44d` contains the previously verified M2/E-OCR snapshot.
 - M2: OCR lifecycle worker, atomic OCR+FTS commit, restart recovery, retry, offline
   Search (global and subject-scoped) and single-emission search.performed.
 - 278 tests/31 suites, TypeScript, lint, architecture 97 files and production guard
@@ -31,12 +32,12 @@ This file is a short entry point. Live status remains in tmp/plans/PROGRESS.md.
 
 ## Next work / boundaries
 
-Next is M3: original PR-13/14 (metadata editor, delete/GC, Preview zoom/copy).
-M2 is implemented but uncommitted, so commit or review it first. The real engine
-factory is delivered but deliberately not bound in the main app; that binding and
-its end-to-end acceptance belong to M7. Reconcile H-SEARCH against the approved
-specifications before Search acceptance. Remaining phases/dependencies are indexed
-in tmp/plans/README.md.
+Review M3 (original PR-13/14: metadata editor, delete/GC and Preview zoom/copy)
+against the latest checkpoint. The rebuilt API 34 verification APK passed
+native Copy, two-pointer zoom and 200% font checks. M4 follows local M3
+integration. The real engine factory is delivered. Main-app binding and
+real-OCR end-to-end acceptance belong to M7. See tmp/plans/README.md for the
+remaining dependencies.
 
 Normal OCR is PlaceholderOcrEngine and explicitly returns Unavailable. Keep Fake
 in isolated deterministic tests. The real engine, models/native OCR adapters and

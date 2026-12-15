@@ -8,8 +8,8 @@ import { deferred } from '../../test-support/testing/deferred';
 jest.mock('../../src/bootstrap/createApplication',() => ({ createApplication:jest.fn() }));
 jest.mock('../../src/bootstrap/monitoring',() => ({ appMonitoring:{ telemetry:{ emit:jest.fn() } } }));
 function graph():ApplicationGraph {
-  return { library:{ commands:{ save:jest.fn(),getSaveOutcome:jest.fn() },queries:{ get:jest.fn(),list:jest.fn(),subjects:jest.fn(),search:jest.fn(),uncategorizedCount:jest.fn() },subjects:{ create:jest.fn(),rename:jest.fn(),delete:jest.fn() },subjectQueries:{ get:jest.fn() },subscribe:jest.fn(() => jest.fn()) },
-    telemetry:{ emit:jest.fn() },monotonic:{ nowMs:() => 0 },images:{ lease:jest.fn() },search:{ documents:{ execute:jest.fn() } as unknown as ApplicationGraph['search']['documents'], subjectQueries:{ get:jest.fn() } },retryOcr:jest.fn(),ocr:{ engine:{ descriptor:{ id:'placeholder-unavailable' },recognize:jest.fn() } },capture:{ create:jest.fn(),cleanup:jest.fn(),dispose:jest.fn() },dispose:jest.fn(async () => undefined) };
+  return { library:{ commands:{ save:jest.fn(),getSaveOutcome:jest.fn() },management:{ edit:jest.fn(),delete:jest.fn() },queries:{ get:jest.fn(),list:jest.fn(),subjects:jest.fn(),search:jest.fn(),uncategorizedCount:jest.fn() },subjects:{ create:jest.fn(),rename:jest.fn(),delete:jest.fn() },subjectQueries:{ get:jest.fn() },subscribe:jest.fn(() => jest.fn()) },
+    telemetry:{ emit:jest.fn() },monotonic:{ nowMs:() => 0 },images:{ lease:jest.fn() },copyText:jest.fn(),search:{ documents:{ execute:jest.fn() } as unknown as ApplicationGraph['search']['documents'], subjectQueries:{ get:jest.fn() } },retryOcr:jest.fn(),ocr:{ engine:{ descriptor:{ id:'placeholder-unavailable' },recognize:jest.fn() } },capture:{ create:jest.fn(),cleanup:jest.fn(),dispose:jest.fn() },dispose:jest.fn(async () => undefined) };
 }
 test('root shows honest loading, then supplies the initialized graph without a network dependency',async () => {
   const pending=deferred<ApplicationGraph>(), ready=graph(); jest.mocked(createApplication).mockReturnValueOnce(pending.promise);
