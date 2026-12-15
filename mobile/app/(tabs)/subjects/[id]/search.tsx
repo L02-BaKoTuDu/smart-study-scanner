@@ -9,7 +9,7 @@ export default function SubjectSearchRoute() {
   const router = useRouter();
   const subjectId = typeof id === 'string' ? id : '';
   const back = () => { if (router.canGoBack()) router.back(); else router.replace({ pathname: '/subjects/[id]', params: { id: subjectId } }); };
-  return <SearchRoute search={search.documents} subjectQueries={library.subjectQueries} subscribe={library.subscribe}
+  return <SearchRoute key={subjectId} search={search.documents} subjectQueries={library.subjectQueries} subscribe={library.subscribe}
     telemetry={telemetry} monotonic={monotonic} images={images} queries={library.queries}
     initialScope={subjectId ? { kind: 'subject', id: subjectId } : { kind: 'all' }} heading="Search in subject"
     onBack={back} onOpenResult={(documentId) => router.push({ pathname: '/preview', params: { id: documentId } })} />;

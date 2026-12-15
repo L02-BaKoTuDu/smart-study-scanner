@@ -1,3 +1,4 @@
+import 'react-native-gesture-handler/jestSetup';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { DocumentPreviewScreen } from '../../src/features/library/ui';
@@ -12,7 +13,11 @@ function setup() {
 test('Preview reads the saved ID and leases its actual image with honest OCR wording',async()=>{
   const s=setup(); const view=await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} /></SafeAreaProvider>);
   expect(await screen.findByText('Actual saved notes · Uncategorized')).toBeVisible(); expect(s.queries.get).toHaveBeenCalledWith('saved-id'); expect(s.images.lease).toHaveBeenCalledWith(image);
-  expect(screen.getByText('OCR unavailable')).toBeVisible(); expect(screen.queryByRole('button',{ name:/Zoom|Copy|Edit details/ })).toBeNull();
+  expect(screen.getByText('OCR unavailable')).toBeVisible();
+  expect(screen.queryByRole('button',{ name:/Copy|Edit details/ })).toBeNull();
+  await fireEvent.press(screen.getByRole('button',{ name:'Zoom photo' }));
+  expect(screen.getByRole('header',{ name:'Zoom photo' })).toBeVisible();
+  await fireEvent.press(screen.getByRole('button',{ name:'Back to Preview' }));
   await fireEvent.press(screen.getByRole('button',{ name:'Back to documents' })); expect(s.onBack).toHaveBeenCalledTimes(1); await view.unmount();
 });
 test('Preview handles unreadable and deleted rows using safe retry/missing states',async()=>{
@@ -28,6 +33,39 @@ test('an existing persisted text outcome stays visible without invoking the unav
   await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} /></SafeAreaProvider>);
   expect(await screen.findByText('Previously stored synthetic text')).toBeVisible();
   expect(screen.getByText('OCR completed')).toBeVisible(); expect(screen.queryByText('OCR unavailable')).toBeNull();
+});
+
+test('Preview expands full OCR text and reports clipboard success or failure from the injected port', async () => {
+  const s = setup(), prior = await s.queries.get(s.id);
+  if (!prior.ok) throw new Error('Missing fixture');
+  const text = 'Điện tử\nOne\nTwo\nThree\nLast line';
+  jest.mocked(s.queries.get).mockResolvedValue(ok({ ...prior.value, ocrState: 'completed', ocrText: text }));
+  const copyText = jest.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+  await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} copyText={copyText} /></SafeAreaProvider>);
+  await fireEvent.press(await screen.findByRole('button', { name: 'Show full text' }));
+  expect(screen.getByRole('button', { name: 'Collapse text' })).toBeVisible();
+  await fireEvent.press(screen.getByRole('button', { name: 'Copy text' }));
+  expect(await screen.findByText('Could not copy text. Try again.')).toBeVisible();
+  await fireEvent.press(screen.getByRole('button', { name: 'Copy text' }));
+  expect(await screen.findByText('Copied text.')).toBeVisible();
+  expect(copyText).toHaveBeenNthCalledWith(2, text);
+});
+
+test('metadata Cancel and delete Cancel preserve the document, and a failed edit retains the draft', async () => {
+  const s = setup();
+  const management = { edit: jest.fn(async () => err({ code: 'Conflict' as const })), delete: jest.fn(async () => ok(undefined)) };
+  await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} management={management} /></SafeAreaProvider>);
+  await fireEvent.press(await screen.findByRole('button', { name: 'Edit details' }));
+  await fireEvent.changeText(screen.getByLabelText('Document title'), 'New draft');
+  await fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
+  expect(await screen.findByText(/This document changed/)).toBeVisible();
+  expect(screen.getByDisplayValue('New draft')).toBeVisible();
+  await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Document options' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Delete document' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
+  expect(management.delete).not.toHaveBeenCalled();
+  expect(screen.getByText('Actual saved notes · Uncategorized')).toBeVisible();
 });
 
 test('a failed OCR offers Retry, reports only the accepted requeue, and keeps the saved image openable',async()=>{

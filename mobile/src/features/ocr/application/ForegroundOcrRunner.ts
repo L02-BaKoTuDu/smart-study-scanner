@@ -18,6 +18,7 @@ export class ForegroundOcrRunner {
   private stopped = false;
   private cancelled = false;
   private draining = false;
+  private wakePending = false;
   private running: Promise<void> | null = null;
   private unsubscribe: (() => void) | null = null;
   private readonly control: OcrControl = { isCancelled: () => this.cancelled };
@@ -28,21 +29,27 @@ export class ForegroundOcrRunner {
   /** Recovers this process's view of abandoned claims, then begins draining if active. */
   async start(options: { initiallyActive: boolean }): Promise<void> {
     if (this.stopped) return;
-    this.unsubscribe ??= this.changes.subscribe(() => this.wake());
+    this.unsubscribe ??= this.changes.subscribe(change => { if (change.reason !== 'terminal') this.wake(); });
     try { await this.work.recoverInterrupted(this.owner); } catch { /* Bounded recovery retries on the next launch. */ }
     this.active = options.initiallyActive;
     if (this.active) this.wake();
   }
   wake() {
-    if (this.stopped || !this.active || this.draining) return;
+    if (this.stopped || !this.active) return;
+    if (this.draining) { this.wakePending = true; return; }
+    this.wakePending = false;
     this.cancelled = false;
     this.draining = true;
-    this.running = this.drain().finally(() => { this.draining = false; this.running = null; });
+    this.running = this.drain().finally(() => {
+      this.draining = false;
+      this.running = null;
+      if (this.wakePending) this.wake();
+    });
   }
   pause() { this.active = false; }
   resume() { if (this.stopped) return; this.active = true; this.wake(); }
   /** Awaits the current drain without cancelling it; resolves immediately when idle. */
-  settled(): Promise<void> { return this.running ?? Promise.resolve(); }
+  async settled(): Promise<void> { while (this.running) await this.running; }
   /**
    * Continue after per-document outcomes, but stop when the engine itself is
    * unavailable so an always-failing engine cannot spin through the queue.

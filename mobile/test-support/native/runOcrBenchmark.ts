@@ -2,7 +2,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { Image } from 'react-native';
 import { PrivateImageFiles } from '../../src/core/infrastructure/files/PrivateImageFiles';
 import { randomIds } from '../../src/core/infrastructure/randomIds';
-import { createNativeOcrModule } from '../../src/features/ocr/native-module';
+import { createMlKitOcrModule } from '../../src/features/ocr/production-module';
 
 /**
  * Real ML Kit benchmark on the KAN-7 labelled corpus.
@@ -13,7 +13,7 @@ import { createNativeOcrModule } from '../../src/features/ocr/native-module';
  * human acceptance decision.
  */
 type Sample = { id: string; file: string; truth: string; imageType?: string; condition?: string; language?: string };
-type Score = { id: string; cer: number; wer: number; ms: number; refChars: number; hypChars: number };
+type Score = { id: string; cer: number; wer: number };
 
 const root = 'verification-ocr-bench';
 const active = { isCancelled: () => false };
@@ -42,12 +42,13 @@ export function normalise(text: string): string {
 
 export function score(reference: string, hypothesis: string) {
   const ref = [...normalise(reference)];
+  if (!ref.length) return null;
   const hyp = [...normalise(hypothesis)];
   const refWords = normalise(reference).split(' ').filter(Boolean);
   const hypWords = normalise(hypothesis).split(' ').filter(Boolean);
   return {
-    cer: ref.length ? distance(ref, hyp) / ref.length : 0,
-    wer: refWords.length ? distance(refWords, hypWords) / refWords.length : 0,
+    cer: distance(ref, hyp) / ref.length,
+    wer: distance(refWords, hypWords) / refWords.length,
   };
 }
 
@@ -66,11 +67,14 @@ export async function runOcrBenchmark() {
   check(Array.isArray(samples) && samples.length > 0);
 
   const files = new PrivateImageFiles(randomIds, root);
-  const module = createNativeOcrModule(files);
+  const module = createMlKitOcrModule(files);
   const scores: Score[] = [];
   const failures: string[] = [];
+  const times: number[] = [];
   const groups = new Map<string, number[]>();
   let noText = 0;
+  let unscorable = 0;
+  let unscorableWithText = 0;
   let keywordHits = 0;
   let keywordTotal = 0;
   try {
@@ -91,28 +95,37 @@ export async function runOcrBenchmark() {
       const ms = performance.now() - started;
       await files.removeStored(image, async () => false);
       if (!result.ok) { failures.push(`${sample.id}:${result.error.code}`); continue; }
+      times.push(ms);
       const scored = score(sample.truth, result.value.text);
       const hypothesis = normalise(result.value.text);
-      if (!hypothesis) noText += 1;
+      const hasText = result.value.text.trim().length > 0;
+      if (!hasText) noText += 1;
+      if (!scored) {
+        unscorable += 1;
+        if (hasText) unscorableWithText += 1;
+        continue;
+      }
       // Keyword recall: distinct 4+ character ground-truth tokens found in the output.
       const keywords = [...new Set(normalise(sample.truth).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 4))];
       keywordTotal += keywords.length;
       keywordHits += keywords.filter((word) => hypothesis.toLowerCase().includes(word)).length;
       const group = sample.imageType || 'Unlabelled';
       groups.set(group, [...(groups.get(group) ?? []), scored.cer]);
-      scores.push({ id: sample.id, cer: scored.cer, wer: scored.wer, ms, refChars: normalise(sample.truth).length, hypChars: hypothesis.length });
+      scores.push({ id: sample.id, ...scored });
     }
   } finally { await module.dispose(); }
 
-  if (!scores.length) throw new Error(`BenchProbe:none-${failures[0]?.split(':')[1] ?? 'unknown'}`);
-  const times = scores.map((sample) => sample.ms).sort((a, b) => a - b);
+  if (!times.length) throw new Error(`BenchProbe:none-${failures[0]?.split(':')[1] ?? 'unknown'}`);
+  times.sort((a, b) => a - b);
   const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
   const at = (fraction: number) => times[Math.min(times.length - 1, Math.floor(fraction * times.length))];
   const round = (value: number, digits = 3) => Math.round(value * 10 ** digits) / 10 ** digits;
   return {
-    samples: scores.length, requested: samples.length, failures: failures.length, noText,
-    cer: round(mean(scores.map((sample) => sample.cer))), wer: round(mean(scores.map((sample) => sample.wer))),
-    keywordRecall: keywordTotal ? round(keywordHits / keywordTotal) : 0,
+    samples: times.length, scored: scores.length, unscorable, unscorableWithText,
+    requested: samples.length, failures: failures.length, noText,
+    cer: scores.length ? round(mean(scores.map((sample) => sample.cer))) : null,
+    wer: scores.length ? round(mean(scores.map((sample) => sample.wer))) : null,
+    keywordRecall: keywordTotal ? round(keywordHits / keywordTotal) : null,
     exact: scores.filter((sample) => sample.cer === 0).length,
     medianMs: Math.round(at(0.5)), p95Ms: Math.round(at(0.95)), meanMs: Math.round(mean(times)),
     engine: `${module.engine.descriptor.id} ${module.engine.descriptor.version}`,

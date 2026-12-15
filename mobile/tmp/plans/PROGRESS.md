@@ -1,9 +1,9 @@
 # Progress and handoff
 
-Current execution: M2 (PR-11/12) implemented locally, plus the E-OCR engine portion
-of PR-16; see the two checkpoints at the end of this file. Nothing was committed,
-merged or pushed in this checkpoint. Next ready scope is M3 (PR-13/14) after
-task-owner authorization; M7 still owns the main-app binding of the real engine.
+Current baseline: `83ee44d` contains M2 (PR-11/12) and the E-OCR engine portion
+of PR-16. It merged to `main` in PR #17. The latest local checkpoint below covers
+the M2 UI follow-up, evaluation scoring and M3 (PR-13/14) work. The main-app
+binding of the real engine is scheduled at M7.
 
 Historical M1 record: M1 (original PR-09/10) completed and locally integrated on
 2026-12-14. Active branch mobile/dev; feature mobile/m1-capture preserved.
@@ -18,10 +18,9 @@ authorized; remote CI and human review remain Pending.
 
 ## Current execution — 2026-12-15
 
-M2 (PR-11/12) is implemented locally and the E-OCR engine portion of PR-16 was
-delivered in the same session; see the two checkpoints at the end of this file.
-Nothing was committed, merged or pushed. The next ready scope is M3 (PR-13/14)
-after task-owner authorization, while M7 waits on the main-app engine binding.
+The current work is on `mobile/m3-management-preview`, created at `83ee44d`.
+This follow-up has not been committed. See the latest checkpoint for device,
+benchmark and M3 evidence. Validation of this tranche precedes M4.
 
 ## Local facts (read without network)
 
@@ -300,3 +299,103 @@ documentation-only packaging checkpoint; no app tests/builds were rerun.
   failed here. End-to-end acceptance with the real engine remains for M7.
 - Verification APK SHA256 FF09723C96B249A05557F60E8BCFA48668FC231D7868F942889D9DED61F0F594,
   104167035 bytes, native fingerprint 7398aecd945aaf725aab1458f1c57f2cd5a91211553ac00a7e78352353feed5a.
+
+## M2 UI follow-up, OCR scoring and M3 — 2026-12-15
+
+- The M2/E-OCR baseline `83ee44d` merged to `main` in PR #17.
+  The follow-up uses the `mobile/m3-management-preview` branch.
+- M2: a committed Save now emits a wake-up for a foreground OCR runner that
+  was already idle. The runner retains a work hint that arrives during a drain
+  and ignores terminal notifications as wake-up sources. Search has an explicit
+  sort control, dated filters compare calendar days and the filter sheets reset
+  their drafts on reopen. Background refresh retains loaded pages in Search and
+  Library. Punctuation-only browse is excluded from search telemetry.
+- API34 x86_64: the installed `.test` debug APK ran the current JavaScript via
+  ADB reverse with Wi-Fi/data off. A verification host supplied real product
+  screens, native SQLite/FTS and private files with synthetic documents and
+  Fake OCR. The host controlled navigation between screens.
+- EMU-015/016 follow-up: tapped scoped Search, sort, date Apply/Clear, subject
+  Cancel and no-op Apply, and searched a quoted OCR query. Saved a synthetic
+  photo from an idle worker, force-stopped and relaunched, found it by its OCR
+  text, opened the correct Preview and checked that Back retained query and
+  subject scope. The stale-response race is checked with a controlled host test.
+- M3 (PR-13/14): metadata revision guards, one SQLite transaction for the new
+  title and FTS, subject counts derived from current assignments, delete receipt
+  and durable GC intent, serialized collection with private image lease checks.
+  Preview includes same-image zoom and pan, OCR expansion and native clipboard
+  with feedback. Library, Subject and Search retain their origin on Back.
+- On the API34 fixture UI, exercised Zoom controls and pan input, returned to
+  the same Preview, saved a title and subject change while keeping OCR, verified
+  the new scope, cancelled deletion and then confirmed removal of the intended
+  item. The control item remained searchable. The SQLite suite additionally
+  exercises late OCR completion, original receipt replay, rollback and deferred
+  file removal with an outstanding reader. Three fixture image files remained
+  after one of four documents was deleted. The old debug APK without the
+  clipboard module showed safe Copy failure feedback after adding the guard.
+- Benchmark: the real-engine probe now goes through `createMlKitOcrModule`.
+  Blank normalized references are excluded from CER, WER and exact counts and
+  counted separately, including whether OCR produced text. Capture rate and
+  timing still count all successful runs. The earlier aggregate above is
+  historical and uses the previous scoring method.
+- Corrected offline API34 benchmark: 110/110 processed, zero skipped, two no-text,
+  109 scored, one blank reference excluded (with no OCR text), zero exact.
+  Mean CER 0.448, mean WER 0.607, keyword recall 0.593. Median 6,386 ms and
+  p95 25,083 ms under concurrent host workload; this timing is not directly
+  comparable to the prior run. The ordinary-text 80% target remains unassessed.
+- TypeScript, scoped lint and production guard passed. Lint excludes the local
+  generated bundle and label helper. Full Jest previously passed 286/286;
+  the later run concurrent with native verification timed out in an existing
+  verification-host test (285/286, 32/33 suites). After Gradle stopped, the
+  isolated retry passed 11/11 across verification host, document management
+  and benchmark suites, including the timed-out test. Expo Doctor could not
+  reach the Expo config schema endpoint over TLS; local config parsed as SDK 58.
+- Initial B1 attempt stopped at `:app:buildCMakeDebug[x86_64]` because the
+  CMake output for RNGestureHandlerDetectorShadowNode exceeded Windows' path
+  limit. See the next checkpoint for the rebuild.
+
+## M3 Windows rebuild and Preview verification — 2026-12-16
+
+- The Windows verification helper uses short, isolated CMake staging under
+  `.verification/cxx` with a 254-character object-path budget. The formerly
+  failing object's dependency path went from 355 to 249 characters. The
+  generated app Ninja file had 61 object rules, with a longest dependency
+  path of 254 characters. The local SDK's Ninja 1.10.2 built the app with
+  Windows long paths disabled.
+- Gradle `:app:assembleDebug --offline -PreactNativeArchitectures=x86_64`
+  passed. Debug-only package `com.smartstudyscanner.mobile.test`, ABI `x86_64`,
+  104,184,005 bytes, verified v2 debug signature. APK SHA-256
+  `73F996F886C80C5F30D93515DC9F9298BCB2C839004E4A3520938CFE8B251A8B`,
+  native fingerprint
+  `d6c946030a258983be821dff6d9a681aa0662e6a100b2d49572a910d9047f404`.
+  `adb install -r` succeeded on `emulator-5554` (API 34) and the installed
+  APK matched the same SHA-256.
+- Preview zoom uses native Gesture Handler pinch and pan with the existing Zoom
+  buttons. The verification host uses a synthetic Vietnamese photo so changes
+  in scale are visible in addition to changes in the button state.
+- Two-pointer touchscreen events on the rebuilt APK enlarged the stored photo
+  and reduced it to the initial scale. Back reopened the same document in
+  Preview. The initial and reduced screenshots matched byte for byte.
+  The Android host loaded current JavaScript via local Metro.
+- Copy reported `Copied text.` on the rebuilt APK. Pasting from the native
+  Android clipboard into the editor returned both lines of the stored
+  Vietnamese test text with their diacritics. The edit was cancelled.
+- At Android `font_scale=2.0`, the Preview remained scrollable, both OCR
+  lines could be read after expansion, Zoom in and Reset worked, and Back
+  returned to Preview. The editor exposed the title field, Save changes and
+  Cancel. Cancel closed the editor. The emulator font scale was restored to
+  `1.0`.
+- Typecheck, targeted zero-warning lint, the production guard and the
+  architecture check passed. Full Jest regression passed 286/286 tests
+  across 33 suites.
+- Copy, two-pointer zoom and 200% text passed on the verification target.
+  Its OCR text came from Fake OCR and its clipboard was Android's native
+  clipboard. Local screenshots and the APK are in the ignored
+  `.verification` directory.
+
+### Final diff review — 2026-12-16
+
+- Search keeps its previously loaded results and cursor when a later page
+  fails during a background refresh. A presentation regression verifies both
+  the nonblocking error and continued pagination.
+- The full regression passed 287 tests across 33 suites. The Search
+  presentation suite passed 12 tests after the final test-fixture cleanup.

@@ -27,7 +27,7 @@ export interface OcrWorkPort {
 export const MAX_OCR_RECOVERIES = 3;
 
 /** OcrStateChanged reasons a consumer may act on; no title, text or path is carried. */
-export type OcrChangeReason = 'explicit_retry' | 'terminal' | 'recovered';
+export type OcrChangeReason = 'saved' | 'explicit_retry' | 'terminal' | 'recovered';
 export type OcrChange = { readonly documentId: string; readonly reason: OcrChangeReason };
 /** Post-commit OCR facts for invalidation, worker wake-up and accepted-retry telemetry. */
 export interface OcrChangeFeed {

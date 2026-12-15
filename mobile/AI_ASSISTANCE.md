@@ -298,3 +298,15 @@ Actual host, native public-probe/restart and release UI evidence is recorded in
 [subject-management-verification.md](docs/subject-management-verification.md).
 The native fixture uses an explicitly controlled completed OCR record, not an
 OCR worker or recognition claim. Human/student review remains pending.
+
+## M2 follow-up, OCR benchmark and M3 (original PR-13/14)
+
+Tool: OpenAI Codex; contribution **L3 — Predominantly AI-Generated Work** for
+this code tranche. Codex traced the missed Save-to-OCR wake-up, updated
+search filters and paging, excluded blank references from OCR quality scores,
+and implemented document edit/delete, recovery of file deletion intents, and
+Preview zoom and clipboard actions. It added scoped verification fixtures and
+SQLite/component regression tests. Công specified the scope and previously
+merged the M2/E-OCR baseline. Student review of this tranche and final
+production OCR/device acceptance remain pending. See PROGRESS for what was
+actually verified.

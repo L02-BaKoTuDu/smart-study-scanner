@@ -23,6 +23,7 @@ export type SearchModel = {
   /** Filter sheets commit their choice together with the current draft query, in one update. */
   applyScope(scope: DocumentScope): void;
   applyDates(from: SearchCriteria['from'], to: SearchCriteria['to']): void;
+  setOrder(order: SearchCriteria['order']): void;
   apply(): void;
   cancelFilters(): void;
   clearQuery(): void;
@@ -62,10 +63,10 @@ export function useSearchModel(input: {
   const observer = useMemo(() => observeSearch({ telemetry: input.telemetry, monotonic: input.monotonic }), [input.telemetry, input.monotonic]);
   const latest = useRef(0);
   const busy = useRef(false);
-  const page = useRef<{ items: readonly SearchHit[]; next: DocumentCursor | null }>({ items: [], next: null });
+  const page = useRef<{ items: readonly SearchHit[]; next: DocumentCursor | null; depth: number }>({ items: [], next: null, depth: 1 });
   const current = useRef<SearchToken | null>(null);
 
-  const run = useCallback(async (criteria: SearchCriteria, counted: boolean, append = false) => {
+  const run = useCallback(async (criteria: SearchCriteria, counted: boolean, append = false, refresh = false) => {
     if (!validCriteria(criteria)) return;
     if (append && (busy.current || page.current.next === null)) return;
     const token = observer.begin(counted);
@@ -73,24 +74,40 @@ export function useSearchModel(input: {
     latest.current += 1;
     const execution = latest.current;
     const cursor = append ? page.current.next : null;
-    if (!append) page.current = { items: [], next: null };
+    const previous = page.current;
+    if (!append && !refresh) page.current = { items: [], next: null, depth: 1 };
     busy.current = true;
     setState((current) => append && current.kind === 'ready' ? { ...current, moreBusy: true, moreError: false }
       : current.kind === 'ready' ? { ...current, refreshError: false } : current);
     try {
       const result = await observer.accept(token, criteria, () => input.search.execute(criteria, { limit: 30, after: cursor ?? undefined }));
       if (execution !== latest.current) return;
-      if (!result.ok) {
-        setState((current) => append ? { ...(current as Extract<SearchState, { kind: 'ready' }>), moreBusy: false, moreError: true }
-          : current.kind === 'ready' ? { ...current, refreshError: true } : { kind: 'error' });
-        return;
-      }
+      if (!result.ok) throw new Error('Search unavailable');
       const existing = append ? page.current.items : [];
-      const items = [...existing, ...result.value.items.filter((item) => !existing.some((kept) => kept.id === item.id))];
-      page.current = { items, next: result.value.next };
-      setState({ kind: 'ready', items, next: result.value.next, moreBusy: false, moreError: false, refreshError: false });
+      const ids = new Set(existing.map(item => item.id));
+      const items = [...existing];
+      const add = (incoming: readonly SearchHit[]) => { for (const item of incoming) if (!ids.has(item.id)) { ids.add(item.id); items.push(item); } };
+      add(result.value.items);
+      let next = result.value.next;
+      let depth = append ? previous.depth + 1 : 1;
+      while (refresh && next && depth < previous.depth) {
+        const refreshed = await input.search.execute(criteria, { limit: 30, after: next });
+        if (execution !== latest.current) return;
+        if (!refreshed.ok) throw new Error('Search refresh unavailable');
+        add(refreshed.value.items);
+        next = refreshed.value.next;
+        depth += 1;
+      }
+      page.current = { items, next, depth };
+      setState({ kind: 'ready', items, next, moreBusy: false, moreError: false, refreshError: false });
     } catch {
-      if (execution === latest.current) setState((current) => append ? { ...(current as Extract<SearchState, { kind: 'ready' }>), moreBusy: false, moreError: true } : { kind: 'error' });
+      if (execution === latest.current) {
+        setState((current) => {
+          if (current.kind !== 'ready') return { kind: 'error' };
+          return append ? { ...current, moreBusy: false, moreError: true }
+            : { ...current, moreBusy: false, refreshError: true };
+        });
+      }
     } finally { if (execution === latest.current) busy.current = false; }
   }, [input.search, observer]);
 
@@ -103,9 +120,9 @@ export function useSearchModel(input: {
     void run(criteria, true);
   }, [run]);
   // Committed data changes refresh the same criteria without a new user intent.
-  useEffect(() => input.subscribe(() => { void run(applied, false); }), [input.subscribe, applied, run]);
+  useEffect(() => input.subscribe(() => { void run(applied, false, false, true); }), [input.subscribe, applied, run]);
   useEffect(() => {
-    const lifecycle = AppState.addEventListener('change', (next) => { if (next === 'active') void run(applied, false); });
+    const lifecycle = AppState.addEventListener('change', (next) => { if (next === 'active') void run(applied, false, false, true); });
     return () => lifecycle.remove();
   }, [applied, run]);
   useEffect(() => {
@@ -124,6 +141,12 @@ export function useSearchModel(input: {
     setQuery: (query) => setDraft((current) => ({ ...current, query })),
     applyScope: (scope) => commit({ ...draft, scope }),
     applyDates: (from, to) => commit({ ...draft, from, to }),
+    setOrder: (order) => {
+      setDraft(current => ({ ...current, order }));
+      const criteria = { ...applied, order };
+      setApplied(criteria);
+      void run(criteria, false);
+    },
     apply: () => commit(draft),
     cancelFilters: () => setDraft(applied),
     // Each Clear touches one dimension only; the scope changes only by an explicit action.

@@ -35,9 +35,10 @@ export class SqliteOcrWork implements OcrWorkPort, OcrChangeFeed {
     this.listeners.add(listener);
     return () => { this.listeners.delete(listener); };
   }
-  private publish(change: OcrChange) {
+  saved(documentId: string) { this.publish({ documentId, reason: 'saved' }, false); }
+  private publish(change: OcrChange, invalidate = true) {
     for (const listener of [...this.listeners]) { try { listener(change); } catch { /* Hints are isolated. */ } }
-    try { this.notify(); } catch { /* Hints never change a durable result. */ }
+    if (invalidate) try { this.notify(); } catch { /* Hints never change a durable result. */ }
   }
 
   async claimNext(owner: string): Promise<Result<OcrClaim | null, LibraryError>> {

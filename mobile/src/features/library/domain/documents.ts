@@ -23,6 +23,18 @@ export interface DocumentCommands {
   save(input: SaveInput): Promise<Result<SaveResult, LibraryError>>;
   getSaveOutcome(id: string): Promise<Result<'absent' | 'saved' | 'deleted', LibraryError>>;
 }
+export type DocumentVersion = { readonly id: string; readonly revision: number };
+export type DocumentEdit = DocumentVersion & { readonly title: string; readonly subjectId: string | null };
+export interface DocumentManagement {
+  edit(input: DocumentEdit): Promise<Result<void, LibraryError>>;
+  delete(input: DocumentVersion): Promise<Result<void, LibraryError>>;
+}
+
+export function normalizeDocumentTitle(raw: unknown) {
+  if (typeof raw !== 'string') return null;
+  const title = raw.normalize('NFC').trim();
+  return title && [...title].length <= 200 && !title.includes('\0') ? title : null;
+}
 export type DocumentScope = { readonly kind: 'all' | 'uncategorized' } | { readonly kind: 'subject'; readonly id: string };
 export type DocumentCursor = { readonly date: number; readonly id: string };
 export type DocumentPage = { readonly items: readonly DocumentDetail[]; readonly next: DocumentCursor | null };

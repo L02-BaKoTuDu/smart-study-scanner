@@ -3,4 +3,5 @@ export { MAX_OCR_RECOVERIES } from './domain/ocrWork';
 export type { ImageStore, ImagePromotion } from './domain/ImageStore';
 export type { Subject, SubjectCommands, SubjectQueries } from './domain/subjects';
 export type { SubjectSort, LibrarySearchInput } from './domain/documents';
+export type { DocumentManagement } from './domain/documents';
 export type { SaveInput, SaveResult, Document, DocumentDetail, DocumentCommands, DocumentScope, DocumentCursor, DocumentPage, SubjectSummary, SubjectCursor, LibraryQueries } from './domain/documents';

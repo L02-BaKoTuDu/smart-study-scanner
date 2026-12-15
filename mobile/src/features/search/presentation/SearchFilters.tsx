@@ -71,8 +71,7 @@ export function DateRangeSheet({ visible, criteria, today, onApply, onCancel }: 
   const pick = (day: number) => {
     const value = Object.freeze({ year: month.year, month: month.month, day });
     // Choosing a start after the current end (or the first tap) restarts the range.
-    if (!from || (to && value > to) || (!to && value < from)) { setFrom(value); setTo(null); return; }
-    if (from && !to && value >= from) { setTo(value); return; }
+    if (from && !to && dayStart(value) >= dayStart(from)) { setTo(value); return; }
     setFrom(value); setTo(null);
   };
   const selected = (day: number) => {
