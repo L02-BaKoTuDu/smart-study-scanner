@@ -5,6 +5,7 @@ import type { WriteCoordinator } from '../../core/infrastructure/database/WriteC
 import type { PrivateImageFiles } from '../../core/infrastructure/files/PrivateImageFiles';
 import { createPrivateImageStore } from './data/PrivateImageStore';
 import { SqliteLibrary } from './data/SqliteLibrary';
+import { SqliteOcrWork } from './data/SqliteOcrWork';
 import { SqliteSubjects } from './data/SqliteSubjects';
 import { SaveDocument } from './domain/SaveDocument';
 import type { LibraryError } from './domain/ocrWork';
@@ -17,9 +18,12 @@ export function createLibraryModule(input: { database: SqlDatabase; writes: Writ
   const images = createPrivateImageStore(input.files);
   const save = new SaveDocument(repository,images,input.now);
   const subjects=new SqliteSubjects(input.database,input.writes,input.ids,input.now,repository.publish.bind(repository));
+  const ocrWork=new SqliteOcrWork(input.database,input.writes,input.ids,input.now,repository.publish.bind(repository));
   return {
     subjects: { create:subjects.create.bind(subjects),rename:subjects.rename.bind(subjects),delete:subjects.delete.bind(subjects) },
     subjectQueries: { get:subjects.get.bind(subjects) },
+    ocrWork,
+    ocrChanges: { subscribe:ocrWork.subscribe.bind(ocrWork) },
     commands: {
       save: async (...args: Parameters<typeof save.execute>) => observeSave(await save.executeWithDisposition(...args), input.telemetry),
       async getSaveOutcome(id: string): Promise<Result<'absent' | 'saved' | 'deleted', LibraryError>> {
@@ -29,7 +33,7 @@ export function createLibraryModule(input: { database: SqlDatabase; writes: Writ
       },
     },
     queries: {
-      get: repository.get.bind(repository), list: repository.list.bind(repository),
+      get: repository.get.bind(repository), list: repository.list.bind(repository), search: repository.search.bind(repository),
       subjects: repository.subjects.bind(repository), uncategorizedCount: repository.uncategorizedCount.bind(repository),
     },
     subscribe: repository.subscribe.bind(repository),

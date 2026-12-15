@@ -6,7 +6,7 @@ import { ok, err } from '../../src/core/contracts/result';
 const metrics={ frame:{ x:0,y:0,width:400,height:800 },insets:{ top:24,bottom:24,left:0,right:0 } };
 const image={ kind:'stored' as const,key:'saved-private-master',width:320,height:240,mimeType:'image/png' as const };
 function setup() {
-  const queries:LibraryQueries={ get:jest.fn(async()=>ok({ id:'saved-id',title:'Actual saved notes',subjectId:null,subjectName:null,image,imageBytes:128,imageRevision:1,source:'gallery' as const,capturedAt:null,createdAt:1000,updatedAt:1000,revision:1,ocrState:'pending' as const,ocrText:null })),list:jest.fn(),subjects:jest.fn(),uncategorizedCount:jest.fn() };
+  const queries:LibraryQueries={ get:jest.fn(async()=>ok({ id:'saved-id',title:'Actual saved notes',subjectId:null,subjectName:null,image,imageBytes:128,imageRevision:1,source:'gallery' as const,capturedAt:null,createdAt:1000,updatedAt:1000,revision:1,ocrState:'pending' as const,ocrText:null })),list:jest.fn(),subjects:jest.fn(),search:jest.fn(),uncategorizedCount:jest.fn() };
   return { id:'saved-id',queries,images:{ lease:jest.fn(async()=>ok({ uri:'file:///private/saved.png',release:jest.fn() })) },subscribe:jest.fn(()=>jest.fn()),onBack:jest.fn() };
 }
 test('Preview reads the saved ID and leases its actual image with honest OCR wording',async()=>{
@@ -28,4 +28,32 @@ test('an existing persisted text outcome stays visible without invoking the unav
   await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} /></SafeAreaProvider>);
   expect(await screen.findByText('Previously stored synthetic text')).toBeVisible();
   expect(screen.getByText('OCR completed')).toBeVisible(); expect(screen.queryByText('OCR unavailable')).toBeNull();
+});
+
+test('a failed OCR offers Retry, reports only the accepted requeue, and keeps the saved image openable',async()=>{
+  const s=setup(),result=await s.queries.get(s.id); if(!result.ok) throw new Error('Expected fixture');
+  jest.mocked(s.queries.get).mockResolvedValue(ok({ ...result.value,ocrState:'failed',ocrText:null }));
+  const retry=jest.fn(async()=>ok(undefined));
+  await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} onRetryOcr={retry} /></SafeAreaProvider>);
+  // The saved original is still leased while OCR is in a failed state.
+  expect(await screen.findByText('OCR failed')).toBeVisible(); expect(s.images.lease).toHaveBeenCalledWith(image);
+  await fireEvent.press(screen.getByRole('button',{ name:'Retry OCR' }));
+  expect(retry).toHaveBeenCalledWith('saved-id');
+  expect(await screen.findByText(/Retry queued/)).toBeVisible();
+});
+
+test('a rejected retry is reported without claiming text will appear',async()=>{
+  const s=setup(),result=await s.queries.get(s.id); if(!result.ok) throw new Error('Expected fixture');
+  jest.mocked(s.queries.get).mockResolvedValue(ok({ ...result.value,ocrState:'no_text',ocrText:'' }));
+  const retry=jest.fn(async()=>err({ code:'Conflict' as const }));
+  await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} onRetryOcr={retry} /></SafeAreaProvider>);
+  await fireEvent.press(await screen.findByRole('button',{ name:'Try OCR again' }));
+  expect(await screen.findByText(/Retry was not accepted/)).toBeVisible();
+});
+
+test('a pending document shows no retry action',async()=>{
+  const s=setup();
+  await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} onRetryOcr={jest.fn()} /></SafeAreaProvider>);
+  await screen.findByText('OCR unavailable');
+  expect(screen.queryByRole('button',{ name:/Retry OCR|Try OCR again/ })).toBeNull();
 });

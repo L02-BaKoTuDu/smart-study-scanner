@@ -33,7 +33,7 @@ test('delete confirmation targets the selected subject and Cancel never deletes'
   await fireEvent.press(screen.getByRole('button',{ name:'Delete subject' })); expect(c.delete).toHaveBeenCalledWith(subject.id,subject.revision);
 });
 test('subject sort survives editor cancel; virtual Uncategorized has no destructive menu',async()=> {
-  const c=commands(),queries={ get:jest.fn(),list:jest.fn(),subjects:jest.fn(async()=>ok({ items:[subject],next:null })),uncategorizedCount:jest.fn(async()=>ok(2)) };
+  const c=commands(),queries={ get:jest.fn(),list:jest.fn(),subjects:jest.fn(async()=>ok({ items:[subject],next:null })),search:jest.fn(),uncategorizedCount:jest.fn(async()=>ok(2)) };
   await render(<SafeAreaProvider initialMetrics={{ frame:{ x:0,y:0,width:400,height:800 },insets:{ top:24,bottom:24,left:0,right:0 } }}><SubjectsScreen queries={queries} commands={c} subjectQueries={{ get:jest.fn() }} subscribe={()=>()=>undefined} onOpen={jest.fn()} /></SafeAreaProvider>);
   await screen.findByText('Toán'); await fireEvent.press(screen.getByRole('button',{ name:'Sort by Created' }));
   await screen.findByText('Created ↑'); await fireEvent.press(screen.getByRole('button',{ name:'Add subject' })); await fireEvent.press(screen.getByRole('button',{ name:'Cancel' }));

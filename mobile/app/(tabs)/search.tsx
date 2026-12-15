@@ -1,5 +1,11 @@
-import { Text, View } from 'react-native';
-import { Screen } from '../../src/shared/ui/Screen';
-import { Feedback } from '../../src/shared/ui/Feedback';
-import { colors, type } from '../../src/shared/theme/tokens';
-export default function SearchRoute() { return <Screen><View style={{ padding:16 }}><Text accessibilityRole="header" style={{ ...type.title,color:colors.text }}>Search</Text></View><Feedback title="Search isn't available yet" message="You can browse your saved documents in Library." /></Screen>; }
+import { useRouter } from 'expo-router';
+import { SearchRoute } from '../../src/features/search/ui';
+import { useAppBindings } from '../../src/bootstrap/AppBindings';
+
+export default function SearchTabRoute() {
+  const { search, library, images, telemetry, monotonic } = useAppBindings();
+  const router = useRouter();
+  return <SearchRoute search={search.documents} subjectQueries={library.subjectQueries} subscribe={library.subscribe}
+    telemetry={telemetry} monotonic={monotonic} images={images} queries={library.queries}
+    onOpenResult={(id) => router.push({ pathname: '/preview', params: { id } })} />;
+}

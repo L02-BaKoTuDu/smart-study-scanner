@@ -14,7 +14,7 @@ function setup() {
   const commands:DocumentCommands={ save:jest.fn(async(input:SaveInput)=>ok({ disposition:'created' as const,document:{ ...input,image:{ ...input.image,kind:'stored' as const },capturedAt:input.capturedAt??null,imageBytes:128,imageRevision:1,createdAt:1,updatedAt:1,revision:1 } })),getSaveOutcome:jest.fn(async()=>ok('absent' as const)) };
   const session=new CaptureSession('11111111-1111-4111-8111-111111111111',null,media,commands,()=>1000);
   const resource:CaptureResource={ session,camera:{ permission:jest.fn(async()=>({ granted:false,canAskAgain:true })),request:jest.fn(async()=>({ granted:false,canAskAgain:true })),hasFlash:jest.fn(async()=>false) },importCamera:jest.fn(),dispose:()=>session.dispose() };
-  const queries:LibraryQueries={ get:jest.fn(),list:jest.fn(),subjects:jest.fn(async()=>ok({ items:[subject],next:null })),uncategorizedCount:jest.fn() };
+  const queries:LibraryQueries={ get:jest.fn(),list:jest.fn(),subjects:jest.fn(async()=>ok({ items:[subject],next:null })),search:jest.fn(),uncategorizedCount:jest.fn() };
   const subjectQueries:SubjectQueries={ get:jest.fn(async()=>ok(subject)) },subjects:SubjectCommands={ create:jest.fn(async()=>ok(subject)),rename:jest.fn(),delete:jest.fn() };
   const images={ lease:jest.fn(async()=>ok({ uri:'file:///private-fixture.png',release:jest.fn() })) },onCancel=jest.fn(),onSaved=jest.fn();
   return { resource,queries,subjectQueries,subjects,images,onCancel,onSaved,media,commands };

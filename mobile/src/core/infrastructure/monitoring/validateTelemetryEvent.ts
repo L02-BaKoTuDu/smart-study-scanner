@@ -9,7 +9,7 @@ const duration = number(0,86_400_000), count = number(0,2_147_483_647,true);
 const saveError = oneOf('storage_full','storage_unavailable','database_unavailable','image_unreadable','write_conflict','unexpected');
 const ocrError = oneOf('engine_unavailable','unsupported_image','image_unreadable','recognition_failed','unexpected');
 const catalogError = oneOf('storage_full','storage_unavailable','database_unavailable','write_conflict','unexpected');
-const engine = oneOf('mlkit_latin','fake');
+const engine = oneOf('mlkit_latin','placeholder','fake');
 const rules: Record<TelemetryEvent['name'],Record<string,Rule>> = {
   'document.saved': { source:oneOf('camera','gallery') },
   'document.save_failed': { error_code:saveError },

@@ -6,7 +6,7 @@ import type { LibraryQueries } from '../../src/features/library';
 import { err, ok } from '../../src/core/contracts/result';
 
 const metrics={ frame:{ x:0,y:0,width:400,height:800 },insets:{ top:24,bottom:24,left:0,right:0 } };
-function queries():LibraryQueries { return { get:jest.fn(),list:jest.fn(async () => ok({ items:[],next:null })),subjects:jest.fn(async () => ok({ items:[],next:null })),uncategorizedCount:jest.fn(async () => ok(0)) }; }
+function queries():LibraryQueries { return { get:jest.fn(),list:jest.fn(async () => ok({ items:[],next:null })),subjects:jest.fn(async () => ok({ items:[],next:null })),search:jest.fn(async () => ok({ items:[],next:null })),uncategorizedCount:jest.fn(async () => ok(0)) }; }
 test('Library renders real empty data without enabled import/search placeholders and unsubscribes',async () => {
   const q=queries(), unsubscribe=jest.fn(), subscribe=jest.fn(() => unsubscribe);
   const view=await render(<SafeAreaProvider initialMetrics={metrics}><LibraryScreen queries={q} subscribe={subscribe} /></SafeAreaProvider>);
