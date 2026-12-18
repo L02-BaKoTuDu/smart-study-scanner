@@ -2,10 +2,14 @@ import { err, ok, type Result } from '../../contracts/result';
 import type { SqlDatabase, SqlExecutor } from './SqlDatabase';
 import type { WriteCoordinator } from './WriteCoordinator';
 import { librarySchema } from './migrations/001-library';
+import { batchSchema } from './migrations/002-batch';
 
 export type Migration = { readonly version: number; readonly apply: (transaction: SqlExecutor) => Promise<void> };
 export type DatabaseOpenError = { readonly code: 'InvalidMigrationRegistry' | 'SchemaTooNew' | 'MigrationFailed' | 'DatabaseUnavailable' };
-export const migrations: readonly Migration[] = [{ version: 1, apply: (tx) => tx.exec(librarySchema) }];
+export const migrations: readonly Migration[] = [
+  { version: 1, apply: (tx) => tx.exec(librarySchema) },
+  { version: 2, apply: (tx) => tx.exec(batchSchema) },
+];
 
 export function migrateDatabase(database: SqlDatabase, writes: WriteCoordinator, registry = migrations): Promise<Result<number, DatabaseOpenError>> {
   return writes.run(async () => {

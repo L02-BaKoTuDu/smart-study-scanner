@@ -38,10 +38,13 @@ export async function createApplication(telemetry: Telemetry): Promise<Applicati
   if (!opened.ok) throw new Error('Library startup unavailable');
   let stopWorker: (() => Promise<void>) | undefined;
   let stopLifecycle: (() => void) | undefined;
+  let stopCapture: (() => Promise<void>) | undefined;
   try {
     const files=new PrivateImageFiles(randomIds);
     const library=createLibraryModule({ database:opened.value,writes,files,now:Date.now,ids:randomIds,telemetry });
-    const ocr=createOcrModule(),capture=createCaptureModule({ files,commands:library.commands,ids:randomIds,now:Date.now });
+    const ocr=createOcrModule(),capture=createCaptureModule({ files,commands:library.commands,ids:randomIds,now:Date.now,database:opened.value,writes });
+    stopCapture = () => capture.dispose();
+    await capture.batch.open(null);
     const search=createSearchModule({ queries:library.queries, subjectQueries:library.subjectQueries });
     // One owner per graph; a new process gets a new owner so older claims are recoverable.
     const worker=createOcrWorker({ engine:ocr.engine, work:library.ocrWork, changes:library.ocrChanges, owner:randomIds.next(), telemetry });
@@ -70,6 +73,7 @@ export async function createApplication(telemetry: Telemetry): Promise<Applicati
     // The original error is deliberately not attached: its message may contain a private path.
     stopLifecycle?.();
     try { await stopWorker?.(); } catch { /* Keep the original failure. */ }
+    try { await stopCapture?.(); } catch { /* Keep the original failure. */ }
     try { await writes.idle(); } catch { /* Keep the original failure. */ }
     try { await opened.value.close(); } catch { /* Keep the original failure. */ }
     throw new Error('Library startup unavailable');

@@ -22,7 +22,7 @@ const insert = (id = 'doc', title = 'Lecture') => db.run(`INSERT INTO documents
   VALUES (?,?,?,1,1,'image/png',68,1,'gallery',1,1,1)`, [id, title, `image_${id}`]);
 
 test('fresh migration, FTS and FK/uniqueness checks run against actual host SQL', async () => {
-  expect(await migrateDatabase(db, new WriteCoordinator())).toEqual({ ok: true, value: 1 });
+  expect(await migrateDatabase(db, new WriteCoordinator())).toEqual({ ok: true, value: migrations.length });
   expect(await db.get('PRAGMA foreign_keys')).toEqual({ foreign_keys: 1 });
   await insert();
   await db.run('INSERT INTO search_projection(document_id,title_folded) VALUES (?,?)', ['doc', 'ky thuat dien tu']);
@@ -54,14 +54,14 @@ test('transaction failure rolls back source and FTS projection together', async 
 test('upgrade snapshots WAL-aware data and failed migration retains rows/version', async () => {
   await migrateDatabase(db, new WriteCoordinator());
   await insert();
-  const failing = [...migrations, { version: 2, apply: async (tx: SqlExecutor) => {
+  const failing = [...migrations, { version: migrations.length + 1, apply: async (tx: SqlExecutor) => {
     await tx.exec('CREATE TABLE upgrade_probe(value INTEGER);');
     await tx.run('DELETE FROM documents');
     throw new Error('controlled upgrade failure');
   } }];
   expect(await migrateDatabase(db, new WriteCoordinator(), failing)).toEqual({ ok: false, error: { code: 'MigrationFailed' } });
   expect(db.backups).toBe(1);
-  expect(await db.get('PRAGMA user_version')).toEqual({ user_version: 1 });
+  expect(await db.get('PRAGMA user_version')).toEqual({ user_version: migrations.length });
   expect(await db.get('SELECT title FROM documents')).toEqual({ title: 'Lecture' });
   expect(await db.get("SELECT name FROM sqlite_master WHERE name='upgrade_probe'")).toBeNull();
   const snapshot = new NodeSqlDatabase(path.join(directory, 'backup.db'));
@@ -73,9 +73,9 @@ test('controlled successful upgrade retains existing rows and FTS while advancin
   await migrateDatabase(db, new WriteCoordinator());
   await insert();
   await db.run('INSERT INTO search_projection(document_id,title_folded) VALUES (?,?)', ['doc', 'retained']);
-  const upgraded = [...migrations, { version: 2, apply: (tx: SqlExecutor) => tx.exec('ALTER TABLE documents ADD COLUMN verification_note TEXT;') }];
-  expect(await migrateDatabase(db, new WriteCoordinator(), upgraded)).toEqual({ ok: true, value: 2 });
-  expect(await db.get('PRAGMA user_version')).toEqual({ user_version: 2 });
+  const upgraded = [...migrations, { version: migrations.length + 1, apply: (tx: SqlExecutor) => tx.exec('ALTER TABLE documents ADD COLUMN verification_note TEXT;') }];
+  expect(await migrateDatabase(db, new WriteCoordinator(), upgraded)).toEqual({ ok: true, value: migrations.length + 1 });
+  expect(await db.get('PRAGMA user_version')).toEqual({ user_version: migrations.length + 1 });
   expect(await db.get('SELECT title,verification_note FROM documents')).toEqual({ title: 'Lecture', verification_note: null });
   expect(await db.all("SELECT rowid FROM document_search WHERE document_search MATCH 'retained'")).toHaveLength(1);
   expect(db.backups).toBe(1);

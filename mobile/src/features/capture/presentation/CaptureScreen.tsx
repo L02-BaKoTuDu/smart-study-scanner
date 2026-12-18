@@ -19,10 +19,10 @@ import { CropEditor } from './CropEditor';
 
 type Step='source'|'camera'|'review'|'crop'|'save'|'subjects';
 export type CaptureResource={ readonly session:CaptureSession; readonly camera:CameraAccess; importCamera(uri:string):Promise<Result<DraftImageRef,CaptureError>>; dispose():Promise<void> };
-function Secondary({ label,onPress,disabled=false }: { label:string; onPress:()=>void; disabled?:boolean }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={[s.secondary,{ opacity:disabled ? 0.4 : 1 }]}><Text style={s.secondaryText}>{label}</Text></Pressable>;
+export function Secondary({ label,onPress,disabled=false,displayLabel=label }: { label:string; onPress:()=>void; disabled?:boolean; displayLabel?:string }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={[s.secondary,{ opacity:disabled ? 0.4 : 1 }]}><Text style={s.secondaryText}>{displayLabel}</Text></Pressable>;
 }
-export function CaptureScreen({ resource,images,queries,subjectQueries,subjects,onCancel,onSaved }: { resource:CaptureResource; images:ReadableImages; queries:LibraryQueries; subjectQueries:SubjectQueries; subjects:SubjectCommands; onCancel:()=>void; onSaved:(id:string)=>void }) {
+export function CaptureScreen({ resource,images,queries,subjectQueries,subjects,onCancel,onSaved,onBatch }: { resource:CaptureResource; images:ReadableImages; queries:LibraryQueries; subjectQueries:SubjectQueries; subjects:SubjectCommands; onCancel:()=>void; onSaved:(id:string)=>void; onBatch?:()=>void }) {
   const { session }=resource,state=useSyncExternalStore(session.subscribe,session.getSnapshot),[step,setStep]=useState<Step>('source'),[creating,setCreating]=useState(false),[subjectName,setSubjectName]=useState('Uncategorized');
   const mounted=useRef(true),navigated=useRef(false);
   useEffect(()=>{ mounted.current=true; return ()=>{ mounted.current=false; }; },[]);
@@ -55,7 +55,7 @@ export function CaptureScreen({ resource,images,queries,subjectQueries,subjects,
   const dark=step==='review',title=step==='source' ? 'Add document' : step==='camera' ? 'Camera Capture' : step==='review' ? 'Review Image' : step==='crop' ? 'Crop' : step==='subjects' ? 'Choose Subject' : 'Save Document';
   return <SafeAreaView edges={['top','left','right','bottom']} style={[s.screen,{ backgroundColor:dark ? colors.viewer : colors.surface }]}><StatusBar style={dark ? 'light' : 'dark'} />
     <View style={s.header}><Pressable accessibilityRole="button" accessibilityLabel="Back" accessibilityState={{ disabled:state.busy }} disabled={state.busy} onPress={back} style={s.back}><Icon name="back" color={dark ? colors.surface : colors.text} /></Pressable><View style={{ flex:1 }}><Text accessibilityRole="header" style={[s.title,{ color:dark ? colors.surface : colors.text }]}>{title}</Text>{step==='save' && <Text style={s.caption}>Name it and choose where it belongs</Text>}{step==='camera' && <Text style={s.caption}>Keep the page inside the guide</Text>}</View></View>
-    {step==='source' ? <View style={s.source}><View style={s.sheet}><Text style={s.section}>Add document</Text><ActionButton label="Take a photo" disabled={state.busy} onPress={()=>setStep('camera')} /><Secondary label={state.busy ? 'Preparing photo…' : 'Choose photo'} disabled={state.busy} onPress={()=>{ void gallery(); }} /><Secondary label="Cancel" disabled={state.busy} onPress={close} />{state.error && <Text accessibilityRole="alert" style={s.error}>{state.error}</Text>}</View></View>
+    {step==='source' ? <View style={s.source}><View style={s.sheet}><Text style={s.section}>Add document</Text><ActionButton label="Take a photo" disabled={state.busy} onPress={()=>setStep('camera')} /><Secondary label={state.busy ? 'Preparing photo…' : 'Choose photo'} disabled={state.busy} onPress={()=>{ void gallery(); }} />{onBatch && <Secondary label="Batch import / Resume batch" disabled={state.busy} onPress={onBatch} />}<Secondary label="Cancel" disabled={state.busy} onPress={close} />{state.error && <Text accessibilityRole="alert" style={s.error}>{state.error}</Text>}</View></View>
       : step==='camera' ? <><CameraPanel access={resource.camera} busy={state.busy} onGallery={()=>{ void gallery(); }} onCapture={async take=>{
         await session.acceptCamera(async()=>{ const uri=await take(); return uri ? resource.importCamera(uri) : { ok:false,error:{ code:'FileUnavailable' } }; });
         if(mounted.current && session.getSnapshot().image && !session.getSnapshot().error) setStep('review');
@@ -68,7 +68,7 @@ export function CaptureScreen({ resource,images,queries,subjectQueries,subjects,
   </SafeAreaView>;
 }
 
-function SubjectPicker({ queries,selected,onSelect,onCreate }: { queries:LibraryQueries; selected:string|null; onSelect:(subject:SubjectSummary|null)=>void; onCreate:()=>void }) {
+export function SubjectPicker({ queries,selected,onSelect,onCreate }: { queries:LibraryQueries; selected:string|null; onSelect:(subject:SubjectSummary|null)=>void; onCreate:()=>void }) {
   const [items,setItems]=useState<readonly SubjectSummary[]>([]),[next,setNext]=useState<SubjectCursor|null>(null),[busy,setBusy]=useState(true),[error,setError]=useState(false),[attempt,setAttempt]=useState(0);
   const alive=useRef(true),pending=useRef(false);
   useEffect(()=>{ alive.current=true; return ()=>{ alive.current=false; }; },[]);
