@@ -20,7 +20,7 @@ async function openHost() {
   const files=new PrivateImageFiles(randomIds,'verification-capture'),events:TelemetryEvent[]=[];
   const library=createLibraryModule({ database,writes,files,ids:randomIds,now:Date.now,telemetry:{ emit:event=>events.push(event) } });
   let first=true;
-  const capture=createCaptureModule({ files,ids:randomIds,now:Date.now,commands:{ ...library.commands,async save(input) {
+  const capture=createCaptureModule({ files,ids:randomIds,now:Date.now,database,writes,commands:{ ...library.commands,async save(input) {
     if(!first) return library.commands.save(input);
     first=false;
     // Exclusive Expo transactions use another connection: TEMP triggers are connection-local.

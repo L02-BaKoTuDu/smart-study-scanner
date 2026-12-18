@@ -310,3 +310,14 @@ SQLite/component regression tests. Công specified the scope and previously
 merged the M2/E-OCR baseline. Student review of this tranche and final
 production OCR/device acceptance remain pending. See PROGRESS for what was
 actually verified.
+
+## M4 — Ordered Batch Import (original PR-15)
+
+Tool: OpenAI Codex. Contribution **L3 — Predominantly AI-Generated Work** for
+this implementation tranche. Codex implemented the persistent Batch manifest,
+SQLite migration, image ownership/cleanup, picker and review/progress screens,
+Save receipt reconciliation, partial retry/cancel/restart, Preview routing,
+verification fixtures and regression tests. Công specified the M4 scope and
+owned the prior baseline merge. Student review, actual substantial student
+contributions and final acceptance should be recorded based on work performed.
+Local tests and API34 device evidence are recorded in PROGRESS.

@@ -46,3 +46,16 @@ test('leased retired drafts are retried rather than deleted during render',async
   const s=setup(); s.discardDraft.mockReturnValueOnce(false);
   await s.media.discard(draft); expect(s.discardDraft).toHaveBeenCalledTimes(1); s.media.cleanup(); expect(s.discardDraft).toHaveBeenCalledTimes(2); s.media.cleanup(); expect(s.discardDraft).toHaveBeenCalledTimes(2);
 });
+
+test('batch picker limits selection, stages sequentially and reports storage-full partial progress',async()=>{
+  const s=setup();
+  const assets=[1,2,3].map(n=>({uri:`file:///gallery/${n}.png`,width:100,height:80}));
+  jest.mocked(launchImageLibraryAsync).mockResolvedValue({canceled:false,assets});
+  s.stage.mockResolvedValueOnce(draft).mockRejectedValueOnce(new Error('ENOSPC'));
+  const result=await s.media.pickBatch(3);
+  expect(launchImageLibraryAsync).toHaveBeenCalledWith(expect.objectContaining({allowsMultipleSelection:true,selectionLimit:3}));
+  expect(result).toEqual({images:[draft],selected:3,error:'StorageFull'});
+  expect(s.stage).toHaveBeenCalledTimes(2);
+  expect(s.stage).toHaveBeenNthCalledWith(1,s.saved.uri,{width:100,height:80,mimeType:'image/png'},'batch');
+  expect(s.rendered.release).toHaveBeenCalledTimes(2);
+});

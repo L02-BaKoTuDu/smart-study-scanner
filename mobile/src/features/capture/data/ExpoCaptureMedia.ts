@@ -4,17 +4,19 @@ import { File, Paths } from 'expo-file-system';
 import { err, ok } from '../../../core/contracts/result';
 import type { DraftImageRef } from '../../../core/contracts/images';
 import { PrivateImageFiles, safeFileFailure } from '../../../core/infrastructure/files/PrivateImageFiles';
-import type { CaptureMedia, ImageTransform } from '../domain/CaptureMedia';
+import type { CaptureError, CaptureMedia, ImageTransform } from '../domain/CaptureMedia';
+import type { BatchMedia } from '../domain/BatchManifest';
 import { validCrop } from '../domain/CaptureMedia';
 
 /** System picker needs neither Camera nor broad media-library permission. */
-export class ExpoCaptureMedia implements CaptureMedia {
+export class ExpoCaptureMedia implements CaptureMedia, BatchMedia {
   private readonly retired = new Map<string,DraftImageRef>();
   constructor(private readonly files: PrivateImageFiles) {}
-  private failure(error: unknown) {
+  private failureCode(error: unknown): CaptureError['code'] {
     const code = safeFileFailure(error).code;
-    return err({ code: code === 'StorageFull' ? 'StorageFull' as const : code === 'InvalidImage' ? 'InvalidImage' as const : 'FileUnavailable' as const });
+    return code === 'StorageFull' || code === 'InvalidImage' ? code : 'FileUnavailable';
   }
+  private failure(error: unknown) { return err({ code: this.failureCode(error) }); }
   async pickGallery() {
     try {
       const selection = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsMultipleSelection: false, allowsEditing: false, quality: 1, exif: false, base64: false });
@@ -22,6 +24,30 @@ export class ExpoCaptureMedia implements CaptureMedia {
       return await this.normalize(selection.assets[0].uri);
     } catch (error) { return this.failure(error); }
   }
+  async pickBatch(limit: number): ReturnType<BatchMedia['pickBatch']> {
+    const images: DraftImageRef[] = [];
+    let selected = 0;
+    try {
+      const selection = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'], allowsMultipleSelection: true, selectionLimit: limit,
+        orderedSelection: true, allowsEditing: false, quality: 1, exif: false, base64: false,
+      });
+      if (selection.canceled) return { images, selected, error: null };
+      selected = selection.assets.length;
+      let error: 'StorageFull' | 'InvalidImage' | 'FileUnavailable' | null = null;
+      // Decode and stage sequentially. The review screen explicitly confirms order.
+      for (const asset of selection.assets.slice(0, limit)) {
+        const result = await this.normalize(asset.uri, undefined, 'batch');
+        if (result.ok) images.push(result.value);
+        else {
+          error = result.error.code;
+          if (error === 'StorageFull') break;
+        }
+      }
+      return { images, selected, error };
+    } catch (error) { return { images, selected, error: this.failureCode(error) }; }
+  }
+  collectBatchDrafts(retain: ReadonlySet<string>) { this.files.collectBatchDrafts(retain); }
   async importCamera(uri: string) {
     try { return await this.normalize(uri); }
     finally {
@@ -30,7 +56,7 @@ export class ExpoCaptureMedia implements CaptureMedia {
       }
     }
   }
-  private async normalize(uri: string, action?: ImageTransform) {
+  private async normalize(uri: string, action?: ImageTransform, purpose: 'single' | 'batch' = 'single') {
     let output: string | undefined, rendered: ImageRef | undefined;
     if (!/^(file:\/\/\/|content:\/\/)/.test(uri)) return err({ code: 'InvalidImage' as const });
     let context: ReturnType<typeof ImageManipulator.manipulate> | undefined;
@@ -42,7 +68,8 @@ export class ExpoCaptureMedia implements CaptureMedia {
       // Lossless upright master; no resizing, EXIF or encoded image in state/logs.
       const result = await rendered.saveAsync({ format: SaveFormat.PNG, base64: false });
       output = result.uri;
-      const image = await this.files.stage(output, { width: result.width, height: result.height, mimeType: 'image/png' });
+      const info = { width: result.width, height: result.height, mimeType: 'image/png' as const };
+      const image = purpose === 'batch' ? await this.files.stage(output, info, 'batch') : await this.files.stage(output, info);
       return ok(image);
     } catch (error) { return this.failure(error); }
     finally {

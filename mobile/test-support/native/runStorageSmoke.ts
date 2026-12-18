@@ -29,11 +29,11 @@ async function verifyFreshDatabase() {
     check((await fresh.all("SELECT name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'")).length === 0);
     ownedEmptyFixture = true;
     const migrated = await migrateDatabase(fresh, new WriteCoordinator());
-    check(migrated.ok && migrated.value === 1);
+    check(migrated.ok && migrated.value === migrations.length);
     check((await fresh.all('SELECT * FROM documents')).length === 0);
     await fresh.close(); fresh = null;
     fresh = await openSqlDatabase(name);
-    check((await fresh.get<{ user_version: number }>('PRAGMA user_version'))?.user_version === 1);
+    check((await fresh.get<{ user_version: number }>('PRAGMA user_version'))?.user_version === migrations.length);
     check(await fresh.get("SELECT name FROM sqlite_master WHERE name='document_search'"));
   } finally {
     await fresh?.close();
@@ -107,13 +107,13 @@ export async function runStorageSmoke() {
     check((await db.all('SELECT rowid FROM document_search WHERE document_search MATCH ?', ['sentinel'])).length === 0);
     passed += 1;
 
-    const upgrade = [...migrations, { version: 2, apply: async (tx: SqlExecutor) => {
+    const upgrade = [...migrations, { version: migrations.length + 1, apply: async (tx: SqlExecutor) => {
       await tx.exec('CREATE TABLE verification_partial(value INTEGER); DELETE FROM verification_rows;');
       throw new Error('ControlledMigrationFailure');
     } }];
     const failed = await migrateDatabase(db, writes, upgrade);
     check(!failed.ok && failed.error.code === 'MigrationFailed');
-    check((await db.get<{ user_version: number }>('PRAGMA user_version'))?.user_version === 1);
+    check((await db.get<{ user_version: number }>('PRAGMA user_version'))?.user_version === migrations.length);
     check((await db.get<{ value: string }>('SELECT value FROM verification_rows WHERE key=?', ['image']))?.value === saved.value);
     check(!(await db.get("SELECT name FROM sqlite_master WHERE name='verification_partial'")));
     const snapshot = await SQLite.openDatabaseAsync(`${databaseName}.preupgrade`, { useNewConnection: true });
@@ -137,7 +137,7 @@ export async function runStorageSmoke() {
 export async function verifyStorageRestart() {
   const db = await openSqlDatabase(databaseName);
   try {
-    check((await db.get<{ user_version: number }>('PRAGMA user_version'))?.user_version === 1);
+    check((await db.get<{ user_version: number }>('PRAGMA user_version'))?.user_version === migrations.length);
     const row = await db.get<{ value: string }>('SELECT value FROM verification_rows WHERE key=?', ['image']);
     check(row);
     const files = new PrivateImageFiles(randomIds, root);

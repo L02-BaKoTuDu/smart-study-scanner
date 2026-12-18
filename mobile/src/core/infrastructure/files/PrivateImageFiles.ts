@@ -23,6 +23,7 @@ export class PrivateImageFiles {
   private readonly active = new Set<string>();
   private readonly parts = new Set<string>();
   private readonly storedReleaseListeners = new Set<() => void>();
+  private readonly batchReleaseListeners = new Set<() => void>();
   constructor(private readonly ids: IdGenerator, root = 'scanner', private readonly decode = (uri: string) => Image.getSize(uri)) {
     if (root !== 'scanner' && !/^verification-[a-z0-9-]{1,60}$/.test(root)) throw new ImageFileFailure('InvalidImage');
     try {
@@ -48,7 +49,8 @@ export class PrivateImageFiles {
       if (count) this.readers.set(token, count);
       else {
         this.readers.delete(token);
-        if (ref.kind === 'stored') for (const listener of this.storedReleaseListeners) {
+        const listeners = ref.kind === 'stored' ? this.storedReleaseListeners : ref.key.startsWith('batch_') ? this.batchReleaseListeners : null;
+        if (listeners) for (const listener of listeners) {
           try { listener(); } catch { /* Release must complete even if an observer fails. */ }
         }
       }
@@ -68,7 +70,8 @@ export class PrivateImageFiles {
     if (size.width !== info.width || size.height !== info.height) throw new ImageFileFailure('InvalidImage');
   }
   private async copyFinal(source: File, destination: File, info: ImageInfo) {
-    const part = new File(destination.parentDirectory, `${this.uuid()}.part`);
+    const prefix = destination.name.startsWith('batch_') ? 'batch_' : '';
+    const part = new File(destination.parentDirectory, `${prefix}${this.uuid()}.part`);
     const partUri = part.uri;
     this.parts.add(partUri);
     try {
@@ -82,9 +85,10 @@ export class PrivateImageFiles {
       throw safeFileFailure(error);
     } finally { this.parts.delete(partUri); }
   }
-  async stage(uri: string, info: ImageInfo): Promise<DraftImageRef> {
+  async stage(uri: string, info: ImageInfo, purpose: 'single' | 'batch' = 'single'): Promise<DraftImageRef> {
     if (!/^(file:\/\/\/|content:\/\/)/.test(uri)) throw new ImageFileFailure('InvalidImage');
-    const ref: DraftImageRef = { ...info, kind: 'draft', key: this.uuid() };
+    const key = this.uuid();
+    const ref: DraftImageRef = { ...info, kind: 'draft', key: purpose === 'batch' ? `batch_${key}` : key };
     const target = this.file(ref);
     try { await this.copyFinal(new File(uri), target, info); return Object.freeze(ref); }
     catch (error) { throw safeFileFailure(error); }
@@ -114,6 +118,21 @@ export class PrivateImageFiles {
     if (this.busy(ref)) return false;
     try { if (file.exists) file.delete(); return true; } catch (error) { throw safeFileFailure(error); }
   }
+  /** Only batch-owned drafts and staging parts can be removed by this sweep. */
+  collectBatchDrafts(retain: ReadonlySet<string>) {
+    let removed = 0;
+    for (const entry of this.drafts.list()) {
+      if (removed >= 40) break;
+      if (!(entry instanceof File)) continue;
+      const match = /^batch_([0-9a-f-]+)\.(png|jpg|part)$/i.exec(entry.name);
+      if (!match || !isUuid(match[1])) continue;
+      const key = `batch_${match[1]}`;
+      const token = `draft:${key}`;
+      if (retain.has(key) || this.active.has(token) || this.readers.has(token) || this.parts.has(entry.uri)) continue;
+      entry.delete();
+      removed += 1;
+    }
+  }
   async removeStored(ref: StoredImageRef, referenced: () => Promise<boolean>): Promise<boolean> {
     if (!isImageRef(ref, 'stored')) throw new ImageFileFailure('InvalidImage');
     const file = this.file(ref);
@@ -123,6 +142,10 @@ export class PrivateImageFiles {
   onStoredRelease(listener: () => void): () => void {
     this.storedReleaseListeners.add(listener);
     return () => { this.storedReleaseListeners.delete(listener); };
+  }
+  onBatchDraftRelease(listener: () => void): () => void {
+    this.batchReleaseListeners.add(listener);
+    return () => { this.batchReleaseListeners.delete(listener); };
   }
   /** Collected keys come from a durable intent, after the row and its MIME are gone. */
   async collectStored(key: string, referenced: () => Promise<boolean>): Promise<boolean> {

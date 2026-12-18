@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { StoredImageRef } from '../../../core/contracts/images';
+import type { DraftImageRef, StoredImageRef } from '../../../core/contracts/images';
 import type { ReadableImages } from '../../../shared/ui/ReadableImages';
 import { ActionButton } from '../../../shared/ui/Feedback';
 import { IconButton } from '../../../shared/ui/IconButton';
@@ -14,7 +14,7 @@ const reset = { scale: 1, x: 0, y: 0 };
 type Transform = typeof reset;
 type Size = { width: number; height: number };
 
-export function DocumentZoom({ image, images, onClose }: { image: StoredImageRef; images: ReadableImages; onClose(): void }) {
+export function DocumentZoom({ image, images, onClose }: { image: DraftImageRef | StoredImageRef; images: ReadableImages; onClose(): void }) {
   const { bottom } = useSafeAreaInsets();
   const [box, setBox] = useState<Size>({ width: 0, height: 0 });
   const [transform, renderTransform] = useState(reset);

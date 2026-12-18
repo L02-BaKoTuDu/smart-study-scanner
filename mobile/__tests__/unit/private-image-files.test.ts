@@ -106,3 +106,22 @@ test('cleanup removes only bounded old generated parts inside owned roots', asyn
   expect(files.has('file:///private/verification-files/images/keep.png')).toBe(true);
   expect(() => images.cleanupParts(2, 0)).toThrow('InvalidImage');
 });
+
+test('batch draft sweep preserves retained images, active leases and unrelated single drafts', async () => {
+  const single = await images.stage(source, info);
+  const retained = await images.stage(source, info, 'batch');
+  const abandoned = await images.stage(source, info, 'batch');
+  const leased = await images.stage(source, info, 'batch');
+  const held = await images.lease(leased);
+  images.collectBatchDrafts(new Set([retained.key]));
+  await expect(images.lease(abandoned)).rejects.toMatchObject({code:'FileUnavailable'});
+  expect(files.has(held.uri)).toBe(true);
+  held.release();
+  images.collectBatchDrafts(new Set([retained.key]));
+  await expect(images.lease(leased)).rejects.toMatchObject({code:'FileUnavailable'});
+  const keep = await images.lease(retained), ordinary = await images.lease(single);
+  expect(files.has(keep.uri)).toBe(true);
+  expect(files.has(ordinary.uri)).toBe(true);
+  expect(files.has(source)).toBe(true);
+  keep.release(); ordinary.release();
+});

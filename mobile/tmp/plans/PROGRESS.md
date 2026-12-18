@@ -1,9 +1,11 @@
 # Progress and handoff
 
-Current baseline: `83ee44d` contains M2 (PR-11/12) and the E-OCR engine portion
-of PR-16. It merged to `main` in PR #17. The latest local checkpoint below covers
-the M2 UI follow-up, evaluation scoring and M3 (PR-13/14) work. The main-app
-binding of the real engine is scheduled at M7.
+Current baseline — 2026-12-18. GitHub main is `0db11d6` (PR #18), containing
+`730cc85` with the M2 follow-up, corrected OCR scoring and M3 (PR-13/14).
+The M2/E-OCR baseline `83ee44d` merged in PR #17. Main's current tree matches
+the reviewed M3 commit. M4 is implemented and locally verified on its feature
+branch. Main-app binding of the
+real engine remains scheduled for M7.
 
 Historical M1 record: M1 (original PR-09/10) completed and locally integrated on
 2026-12-14. Active branch mobile/dev; feature mobile/m1-capture preserved.
@@ -16,13 +18,14 @@ M1 implementation used no remote operations. On2026-12-14 the owner authorized
 one push of mobile/dev to publish this handoff. No other remote operations are
 authorized; remote CI and human review remain Pending.
 
-## Current execution — 2026-12-15
+## Current execution — 2026-12-18
 
-The current work is on `mobile/m3-management-preview`, created at `83ee44d`.
-This follow-up has not been committed. See the latest checkpoint for device,
-benchmark and M3 evidence. Validation of this tranche precedes M4.
+The current branch is `mobile/m4-batch-import`, created from remote main
+`0db11d6`. M4 is in the working tree and locally verified. The owner will
+review the diff before authorizing commit/push and will merge the PR.
+See HANDOFF for the current entry point.
 
-## Local facts (read without network)
+## Historical local facts recorded before the December 14–18 merges
 
 | Item | Observed local state |
 | --- | --- |
@@ -63,24 +66,23 @@ they are historical evidence, not fresh remote status or a current local merge g
 Existing evidence is immutable for this refactor, including older checkpoint
 wording. Live status belongs here rather than triggering CI-only source commits.
 
-The normal composition now has the OCR runner with PlaceholderOcrEngine and the
-Search feature wired (M2). Capture acquisition, document edit/delete, advanced
-Preview, Batch and Catalog are still absent. Existing native factory is not
-activated by normal bootstrap. Do not redo OcrEngine/Fake/contracts or assume
-storage Save and read-only shell constitute the Gallery-to-Preview product flow.
+The normal composition has Capture and Save, the OCR runner with
+PlaceholderOcrEngine, Search, document management and the advanced Preview.
+The delivered ML Kit factory remains scheduled for M7 binding. The M4
+working tree implements Batch, leaving Catalog and real Sentry delivery for M5.
 
 ## Remaining milestone status
 
 | ID | Status | Next acceptance/evidence |
 | --- | --- | --- |
 | M0 / PR-01–08 | Implemented; historical local evidence inspected | Regression only when affected; no feature redo |
-| M1 / PR-09/10 | Completed; locally integrated34d1bb1 | AC-09.1–4 + AC-10.1–4; docs/capture-verification.md |
-| M2 / PR-11/12 | Implemented locally; not merged | Durable lifecycle + placeholder unavailable; deterministic Fake retrieval/recovery; Search (global + subject scope). Native Gate D and AC-12.3 latency recorded in the M2 checkpoint |
-| M3 / PR-13/14 | Not started | Metadata/delete/GC/races, Zoom/Copy/context |
-| M4 / PR-15 | Not started | Ordered batch/persistent manifest/per-item retry |
-| M5 / PR-17/18 | Not started | Actual Catalog import + monitored Save/Search/Catalog/failure/privacy/query gates; real-OCR portion deferred to M7 |
+| M1 / PR-09/10 | Merged through PR #16 | AC-09.1–4 + AC-10.1–4; docs/capture-verification.md; physical checks at release |
+| M2 / PR-11/12 | Merged in PR #17; follow-up in #18 | Durable lifecycle with Placeholder, deterministic Fake retrieval/recovery, global/scoped Search and native Gate D evidence recorded |
+| M3 / PR-13/14 | Merged in PR #18 | Metadata/delete/GC/races, native Zoom/Copy and context evidence recorded |
+| M4 / PR-15 | Implemented and verified locally | Ordered batch/persistent manifest/per-item retry; awaiting owner commit/push and merge |
+| M5 / PR-17/18 | Integration pending | Existing public Subjects GET returned HTTP 200; Catalog import and real Sentry delivery/privacy/query remain pending |
 | M6 / PR-19–21 preparation | Not started | Full pre-integration regression, API33 candidate, standalone placeholder APK explicitly labelled pre-integration |
-| E-OCR / PR-16 | Engine and evidence delivered locally; app binding pending | createMlKitOcrModule + contract tests; real API34 offline probe and 110-image benchmark recorded in the E-OCR checkpoint. Main-app binding and end-to-end acceptance wait for M7 |
+| E-OCR / PR-16 | Engine merged in #17; benchmark correction in #18 | createMlKitOcrModule + contract tests; real API34 offline probe and corrected 110-image benchmark. Main-app binding and end-to-end acceptance wait for M7 |
 | M7 / PR-19–21 final | Blocked on external/final gates | Real engine, full production metrics/study, exact signed API34/API33 APK |
 
 ## Decisions / blockers
@@ -93,9 +95,9 @@ storage Save and read-only shell constitute the Gallery-to-Preview product flow.
   no app-team ML Kit installation/native adapter/model choice/accuracy benchmark.
   Existing PR-04 code/evidence is preserved; external engine is not activated.
 - Batch remains in scope; do not reopen inclusion as a routine approval question.
-  H-SEARCH exact literal AND/prefix/folding/date semantics and H-CATALOG live
-  deployment/UX suitability still need their recorded decisions reconciled with
-  relevant specs at M2/M5; resolve only real ambiguity, not settled architecture.
+  H-SEARCH literal AND/prefix/folding/date semantics are reconciled and implemented.
+  H-CATALOG has a verified public GET contract. Catalog UX/import implementation
+  and actual in-app integration evidence remain for M5.
 - Actual Sentry account/final-wire/IP/SDK metadata/query/privacy/retention gates
   remain unverified; remote collection stays fail-closed/Noop until proven.
   Placeholder/Fake/pre-integration data cannot establish production OCR metrics.
@@ -122,7 +124,7 @@ storage Save and read-only shell constitute the Gallery-to-Preview product flow.
 - Archive exact input:312327 bytes, SHA256 f13cd5691a510fb51c150c66855ad8d043f2774527809b1b9b0892ad6713d4bd.
   [archive/original-plan.md](archive/original-plan.md) is audit-only, unchanged.
 
-## Next session
+## Historical documentation checkpoint
 
 ### Historical documentation-refactor validation
 
@@ -399,3 +401,103 @@ documentation-only packaging checkpoint; no app tests/builds were rerun.
   the nonblocking error and continued pagination.
 - The full regression passed 287 tests across 33 suites. The Search
   presentation suite passed 12 tests after the final test-fixture cleanup.
+
+## Remote main and remaining-work review — 2026-12-18
+
+- GitHub main resolves to `0db11d6036e0204aa7e81e5ae0356e9db71a78e1`,
+  merge PR #18. M3 `730cc850bb3aefe62100c54a2822d027ff688ed5` is its ancestor;
+  the complete Git tree comparison returned an empty diff. The earlier M2
+  merge is PR #17, `039a0e7`. The local feature branch already has the merged
+  code. The local main and mobile/dev refs still point to older checkpoints.
+- Reuse the December 16 verification of the unchanged source tree, including
+  287 passing tests across 33 suites and the API34 debug APK/device results.
+  This review inspected code and documentation and did not rerun app tests
+  or builds.
+- M4 is ready. `ExpoCaptureMedia.pickGallery` uses single selection. The
+  remaining work is ordered multi-select, durable per-item manifests and
+  retry/recovery through shared Save, followed by EMU-020.
+- M5. The public deployed `GET /api/subjects` returned HTTP 200 with
+  `success:true` and 4 subjects. The response contains the subject ID/name/code,
+  color, description, slide/keyword counts and creation date. Mobile has the
+  `catalog_origins` schema but no Catalog integration. Implement import and
+  verify real API plus offline persistence. Sentry SDK and observers exist.
+  Normal entry still hardcodes account/privacy readiness and wire verification
+  false. Actual safe Sentry delivery and analysis remain pending.
+- M6/M7 remain pending. Required evidence includes the real engine binding,
+  functional first-offline OCR-to-Search, ordinary-text quality/resource
+  disposition, physical capture/flash, actual Android13/API33, final signed
+  standalone APK and measured production usage/evaluation. Remote CI and
+  independent human review were not checked.
+- The official Assignment 3 PDF (December 8 snapshot) specifies December 25
+  at 23:59 local time, documentation (20%), implementation (40%), and release,
+  evaluation and improvement (40%). Remaining group deliverables include
+  at least five actual non-team app testers, interaction/reliability metrics
+  and findings, improvement/retest where feasible, issue tracking, updated
+  BTL2 landing page with APK and feedback, A0 poster, final report and accurate
+  AI/student contribution evidence. Group artifacts outside the repository
+  were not assessed for completion in this code review.
+- M4 is the next implementation scope once authorized. Run independent
+  preparation for device testing, Sentry access, recruitment and submission
+  materials in parallel. Current handoff is in mobile/HANDOFF.md.
+
+## M4 Ordered Batch Import — 2026-12-18
+
+- Base `0db11d6036e0204aa7e81e5ae0356e9db71a78e1`, verified remote main.
+  Branch `mobile/m4-batch-import`. Implementation remains uncommitted and
+  unpushed at the owner's request.
+- AC-15.1–4. Added `BatchImport`, a version-2 SQLite migration and
+  singleton durable manifest in `capture_batch`. It stages up to 20 images
+  sequentially with distinct owned draft keys. Setup supports explicit
+  order confirmation/reordering, removal, base title, subject selection and
+  creation, and draft Zoom. Confirm freezes numbered titles, stable document
+  IDs, metadata and individual images before the common Save calls.
+- Confirmed items reconcile durable Save receipts on open and retry.
+  StorageFull and unresolved database acknowledgements pause remaining saves;
+  deleted receipts cannot resurrect. Missing unsaved photos can be reselected
+  after a confirmed absent receipt. Cancellation stops after the active save,
+  verifies remaining receipts, discards only unsettled owned drafts and retains
+  completed documents. Batch-tagged orphan files and parts are swept using the
+  persisted manifest and private-image lease guards. Startup loads recovery
+  state without treating batch availability as a prerequisite for the Library.
+- The Batch route is accessible from Capture. Progress displays saved/failed/
+  pending items and their independent OCR states. Saved rows open the existing
+  Preview/Zoom and Done opens the selected Subject, including Uncategorized.
+  Save telemetry continues through the existing per-document observer.
+- `typecheck` exit 0, lint exit 0 with local generated bundle.js and labels.mjs
+  excluded, `test:ci -- --testTimeout=30000` exit 0 (296 tests, 35 suites;
+  architecture 107 production files), `check:production` exit 0. The tests
+  include actual host SQLite v1→v2 migration, ordered import, partial StorageFull,
+  real database reopen, preserved receipts, deleted-item recovery, cancel
+  during save, unknown acknowledgement, missing draft replacement, batch-only
+  lease-safe file cleanup, independent Fake OCR and telemetry counts. File
+  doubles are used for the host integration tests.
+- B2 / EMU-020 on emulator-5554 API34 x86_64 with airplane mode 1, Wi-Fi/data 0.
+  Reused installed verification APK `com.smartstudyscanner.mobile.test`,
+  SHA-256 `73F996F886C80C5F30D93515DC9F9298BCB2C839004E4A3520938CFE8B251A8B`,
+  native fingerprint `d6c946030a258983be821dff6d9a681aa0662e6a100b2d49572a910d9047f404`.
+  Current JS was synced into the isolated `.verification/m3-ui` Metro snapshot.
+  Actual Android Photo Picker selected four synthetic images; reordered and
+  removed one, then confirmed three in Synthetic Batch Lab. A test-only native
+  StorageFull fault at the second promotion left 1 saved / 1 failed / 1 pending.
+  After a real force-stop and launch, the same manifest resumed. Retry saved
+  only two items. Native fixture DB copies showed the same hash of ordered
+  ID/image/title identity before/after restart, one then three saved receipts,
+  three distinct document rows in the selected subject and one completed,
+  one no_text and one failed OCR record using Fake.
+- Opened the first saved document, used Zoom in, returned to the same Preview
+  and batch, then Done showed the selected subject with 3 documents. A second
+  actual picker batch was cancelled in setup. Two leased draft files were
+  still present immediately on host closure; open/reconciliation swept them
+  after release. The final native fixture DB had no active manifest, three
+  documents, three receipts, and all three assigned to the same subject.
+- Local evidence in ignored `.verification/m3-input/m4-*` snapshots and test
+  fixture DB copies, including picker, partial, restart, retry-success,
+  preview-zoom, subject-complete and cancelled-clean screenshots.
+- Limits: four-image device scenario, not maximum-20 physical-device stress
+  testing. The exact Figma nodes could not be retrieved via the web tool; UI
+  follows the approved F1.4/FLOW-03 specification and existing native app
+  components. The debug host exercised real product screens, picker, SQLite
+  and files under Fake OCR; the signed standalone, API33, production OCR
+  binding and real Sentry/participant evaluation remain M6/M7/M5 obligations.
+  Remote CI and independent student review are pending. Next milestone M5
+  follows the owner's M4 review and integration.
