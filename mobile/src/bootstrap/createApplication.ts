@@ -11,6 +11,7 @@ import { err, ok } from '../core/contracts/result';
 import { createOcrModule, createOcrWorker } from '../features/ocr/module';
 import { createCaptureModule } from '../features/capture/module';
 import { createSearchModule } from '../features/search/module';
+import { createCatalogModule } from '../features/remote-catalog/module';
 import { AppState } from 'react-native';
 
 type LibraryModule = ReturnType<typeof createLibraryModule>;
@@ -21,6 +22,7 @@ export type ApplicationGraph = {
     readonly subjects: SubjectCommands; readonly subjectQueries: SubjectQueries;
     readonly subscribe: (listener: () => void) => () => void;
   };
+  readonly catalog: ReturnType<typeof createCatalogModule>;
   readonly search: ReturnType<typeof createSearchModule>;
   readonly telemetry: Telemetry;
   readonly monotonic: typeof monotonicClock;
@@ -45,6 +47,7 @@ export async function createApplication(telemetry: Telemetry): Promise<Applicati
     const ocr=createOcrModule(),capture=createCaptureModule({ files,commands:library.commands,ids:randomIds,now:Date.now,database:opened.value,writes });
     stopCapture = () => capture.dispose();
     await capture.batch.open(null);
+    const catalog=createCatalogModule({baseUrl:process.env.EXPO_PUBLIC_API_BASE_URL || 'https://smart-study-scanner.onrender.com',importer:library.importer,telemetry});
     const search=createSearchModule({ queries:library.queries, subjectQueries:library.subjectQueries });
     // One owner per graph; a new process gets a new owner so older claims are recoverable.
     const worker=createOcrWorker({ engine:ocr.engine, work:library.ocrWork, changes:library.ocrChanges, owner:randomIds.next(), telemetry });
@@ -62,7 +65,7 @@ export async function createApplication(telemetry: Telemetry): Promise<Applicati
     const images: ReadableImages={ async lease(image) { try { const lease=await files.lease(image); return ok({ uri:lease.uri,release:() => { lease.release(); capture.cleanup(); } }); } catch { return err({ code:'FileUnavailable' }); } } };
     return Object.freeze({ library:{ commands:library.commands, queries:library.queries, management:library.management, subjects:library.subjects,
       subjectQueries:library.subjectQueries, subscribe:library.subscribe },
-    search, telemetry, monotonic:monotonicClock, images, copyText:copyOcrText, ocr, retryOcr:library.ocrWork.requeue.bind(library.ocrWork), capture,
+    catalog, search, telemetry, monotonic:monotonicClock, images, copyText:copyOcrText, ocr, retryOcr:library.ocrWork.requeue.bind(library.ocrWork), capture,
     async dispose() {
       if (disposed) return; disposed=true;
       stopLifecycle?.();

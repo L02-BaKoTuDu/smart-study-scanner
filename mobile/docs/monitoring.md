@@ -1,6 +1,17 @@
 # Application Monitoring and Product Evaluation
 
-**Status:** approved narrow monitoring scope; proposed implementation, not implemented.
+**Implementation checkpoint, 2026-12-19:** the historical planning observations
+below describe the original review, not the current checkout. Locked RN SDK
+8.28.1 / core 10.75.2 and controlled API34 Save/Search/Catalog receipt, final-wire
+privacy and full JSONL reconciliation are verified in
+[M5 verification](m5-catalog-monitoring-verification.md). Normal app readiness
+flags remain closed pending its actual release-path audit; real OCR and participant
+data are not covered. Relay requires trace_id: final reconstruction replaces the
+SDK trace with the fixed protocol sentinel 00000000000000000000000000000001,
+which identifies no user/document/session and must never be used for correlation.
+No new business event or event attribute is approved by this compatibility field.
+
+**Original planning status (historical):** approved narrow monitoring scope; proposed implementation, not yet implemented at that review.
 Assignment 3 §4.3 requirements were supplied by the team on 2026-12-12. This resolves
 H-MONITOR's product/architecture decision. SDK resolution, account capabilities,
 delivery, queries, privacy and participant evaluation remain **Not Run / unverified**.

@@ -1,11 +1,9 @@
 # Progress and handoff
 
-Current baseline — 2026-12-18. GitHub main is `0db11d6` (PR #18), containing
-`730cc85` with the M2 follow-up, corrected OCR scoring and M3 (PR-13/14).
-The M2/E-OCR baseline `83ee44d` merged in PR #17. Main's current tree matches
-the reviewed M3 commit. M4 is implemented and locally verified on its feature
-branch. Main-app binding of the
-real engine remains scheduled for M7.
+Current baseline — 2026-12-19. GitHub main is
+`de2b7a2d09335e52e8a70850af58d1a475f36ce8` (M4 merge PR #19). It contains
+M4 `85ce64d088f9208d6bec063bd7b74e6400e894c9`, M3/M2 follow-up from #18 and
+M2/E-OCR from #17. Main-app ML Kit binding remains scheduled for M7.
 
 Historical M1 record: M1 (original PR-09/10) completed and locally integrated on
 2026-12-14. Active branch mobile/dev; feature mobile/m1-capture preserved.
@@ -18,12 +16,19 @@ M1 implementation used no remote operations. On2026-12-14 the owner authorized
 one push of mobile/dev to publish this handoff. No other remote operations are
 authorized; remote CI and human review remain Pending.
 
-## Current execution — 2026-12-18
+## Current execution — 2026-12-19
 
-The current branch is `mobile/m4-batch-import`, created from remote main
-`0db11d6`. M4 is in the working tree and locally verified. The owner will
-review the diff before authorizing commit/push and will merge the PR.
-See HANDOFF for the current entry point.
+Active branch: `mobile/m5-catalog-monitoring`, created from verified latest main
+`de2b7a2`. The current owner authorized checking main and implementing M5,
+code first / test afterward; **no commit, push, merge or next milestone**.
+Remote main SHA and M4 ancestry were verified by read-only Git operations for
+this explicit request. Older local-only authorization notes below are historical.
+
+M5 Catalog and privacy transport are in the working tree. Full regression:
+340 tests / 39 suites, architecture 118 files. Real Sentry receipt/account/
+privacy/query gates are Blocked; monitoring stays Noop. Native evidence and
+remaining acceptance are in the latest M5 checkpoint and
+[verification](../../docs/m5-catalog-monitoring-verification.md).
 
 ## Historical local facts recorded before the December 14–18 merges
 
@@ -68,8 +73,7 @@ wording. Live status belongs here rather than triggering CI-only source commits.
 
 The normal composition has Capture and Save, the OCR runner with
 PlaceholderOcrEngine, Search, document management and the advanced Preview.
-The delivered ML Kit factory remains scheduled for M7 binding. The M4
-working tree implements Batch, leaving Catalog and real Sentry delivery for M5.
+The delivered ML Kit factory remains scheduled for M7 binding. M4 Batch is merged. M5 Catalog is implemented locally; real Sentry delivery remains blocked.
 
 ## Remaining milestone status
 
@@ -79,8 +83,8 @@ working tree implements Batch, leaving Catalog and real Sentry delivery for M5.
 | M1 / PR-09/10 | Merged through PR #16 | AC-09.1–4 + AC-10.1–4; docs/capture-verification.md; physical checks at release |
 | M2 / PR-11/12 | Merged in PR #17; follow-up in #18 | Durable lifecycle with Placeholder, deterministic Fake retrieval/recovery, global/scoped Search and native Gate D evidence recorded |
 | M3 / PR-13/14 | Merged in PR #18 | Metadata/delete/GC/races, native Zoom/Copy and context evidence recorded |
-| M4 / PR-15 | Implemented and verified locally | Ordered batch/persistent manifest/per-item retry; awaiting owner commit/push and merge |
-| M5 / PR-17/18 | Integration pending | Existing public Subjects GET returned HTTP 200; Catalog import and real Sentry delivery/privacy/query remain pending |
+| M4 / PR-15 | Merged in PR #19 | Verified M4 source 85ce64d is an ancestor of main de2b7a2 |
+| M5 / PR-17/18 | Implemented locally; mandatory Sentry gate Blocked | Catalog import + final-envelope guard + 340 tests; actual account/privacy/receipt/query evidence unavailable; do not merge M5 as fully accepted |
 | M6 / PR-19–21 preparation | Not started | Full pre-integration regression, API33 candidate, standalone placeholder APK explicitly labelled pre-integration |
 | E-OCR / PR-16 | Engine merged in #17; benchmark correction in #18 | createMlKitOcrModule + contract tests; real API34 offline probe and corrected 110-image benchmark. Main-app binding and end-to-end acceptance wait for M7 |
 | M7 / PR-19–21 final | Blocked on external/final gates | Real engine, full production metrics/study, exact signed API34/API33 APK |
@@ -96,8 +100,7 @@ working tree implements Batch, leaving Catalog and real Sentry delivery for M5.
   Existing PR-04 code/evidence is preserved; external engine is not activated.
 - Batch remains in scope; do not reopen inclusion as a routine approval question.
   H-SEARCH literal AND/prefix/folding/date semantics are reconciled and implemented.
-  H-CATALOG has a verified public GET contract. Catalog UX/import implementation
-  and actual in-app integration evidence remain for M5.
+  H-CATALOG is implemented; scoped live API34 integration evidence is recorded in the M5 checkpoint. Normal standalone-package checks remain M6/M7.
 - Actual Sentry account/final-wire/IP/SDK metadata/query/privacy/retention gates
   remain unverified; remote collection stays fail-closed/Noop until proven.
   Placeholder/Fake/pre-integration data cannot establish production OCR metrics.
@@ -501,3 +504,131 @@ documentation-only packaging checkpoint; no app tests/builds were rerun.
   binding and real Sentry/participant evaluation remain M6/M7/M5 obligations.
   Remote CI and independent student review are pending. Next milestone M5
   follows the owner's M4 review and integration.
+
+## M5 initial checkpoint — 2026-12-19 (historical before Sentry access; superseded below)
+
+- Latest-main verification: remote main de2b7a2d09335e52e8a70850af58d1a475f36ce8
+  contains M4 85ce64d088f9208d6bec063bd7b74e6400e894c9, merged PR #19.
+  Created mobile/m5-catalog-monitoring from that main, preserving local dirty
+  .gitignore/private data/scratch. No main reset, commit, push or merge.
+- PR-17 implemented: public real HTTPS GET /api/subjects, bounded DTO/deadline/
+  cancellation/stale state, explicit selected import through Library, UUIDs,
+  provenance, normalized-name linking, immutable dispatched selection, local
+  edit/count retention, atomic rollback and commit-ack readback. No credentials,
+  upload, remote Save/Search/Auth/Sync. Catalog success counts new local subjects;
+  duplicates/GET/links/uncertain outcomes cannot invent import-success/failure.
+- PR-18 local implementation: final serialized-log envelope reconstruction and
+  content-free allowlist, memory-only SDK transport, 10s send timeout, explicit
+  JS-only/no-native/no-client-report path, unchanged consent/account/privacy/wire
+  fail-closed gates. New transport intentionally rejects event/attachment/session
+  channels; it does not verify or provide a separate native crash channel.
+- Final gate: typecheck exit0; lint exit0 --max-warnings=0 with command-only
+  exclusions for existing bundle.js/labels.mjs; test:ci exit0 **340 tests / 39
+  suites**, architecture **118 production files**; check:production exit0.
+  Earlier sandbox preflight EPERM and resource timeout attempt was interrupted;
+  the final full run outside sandbox passed. Tests did not init a real Sentry
+  client. Actual SDK serialization + request doubles are local evidence only.
+- API34 emulator-5554 scoped EMU-022/023: live API 4 candidates, imported 2 local
+  subjects / 2 origins, repeated mixed/duplicate import no extra subjects/events,
+  preserved Local Algorithms rename. Real offline stale error, actual process
+  restart preserved both subjects. Public local workflow 5/5 (Save, honest
+  Placeholder failure, title Search, image lease, derived count) and actual
+  Preview/Subjects UI passed. Three labelled CatalogSource error stubs passed.
+  200% live list/scroll/checkbox/footer passed; footer safe-area correction tested.
+- B2 compatible installed APK SHA256:
+  73F996F886C80C5F30D93515DC9F9298BCB2C839004E4A3520938CFE8B251A8B;
+  native fingerprint d6c946030a258983be821dff6d9a681aa0662e6a100b2d49572a910d9047f404.
+  Current source and m3-ui JS snapshot match across137 source files:
+  1724e208eed437fc403fedfde3a966184bca80d37a4b3b92b2cd37bf5d8ed00d.
+  No native rebuild/dependency change. Test-host proof is not standalone/normal
+  Router package/API33/physical/real-OCR/evaluation/final acceptance.
+- Emulator restored font1.0, airplane1/wifi0/data0; M5 Metro and verification app
+  stopped. Fixtures retained. Use .verification/m3-ui for this B2 snapshot;
+  .verification/app copied dependency cache marked incomplete for next prepare.
+- **Mandatory M5 blocker:** no configured Sentry DSN/token/account/connector.
+  Actual SDK Android enrichment/native-path/server-IP audit, actual receipt of
+  approved events and query/export reconciliation are **Blocked** (AC-18.1–3,
+  EMU-024), not Passed by tests. Monitoring stays Noop. Crash-free sessions N/A.
+  Real OCR telemetry/quality remains M7; human review and remote CI Pending.
+- Next: obtain permitted Sentry project/account access and complete controlled
+  monitoring-verification receipt/privacy/query evidence per
+  [M5 verification](../../docs/m5-catalog-monitoring-verification.md).
+  Never switch gate flags merely to fill a dashboard or count Placeholder as
+  production OCR. Do not start M6/M7 or Git delivery without current owner scope.
+- AI L3 contribution recorded in AI_ASSISTANCE.md. Detailed owner-facing report:
+  Information/BAO_CAO_M5_CATALOG_MONITORING.md (private, ignored).
+
+## M5 real Sentry checkpoint — 2026-12-19 (current, no commit/push)
+
+- Owner supplied dedicated Expo Sentry project/account and local env. Chrome inspected
+  Logs, Settings and quota; enabled Prevent Storing IP Addresses. Existing data
+  scrubbers on; existing Business trial ends Jan2,2027. No billing/access change.
+- Dedicated development-only com.smartscannermonitoringaudit 1.0.0(1), actual RN
+  JS SDK8.28.1/core10.75.2, no Fake/real OCR or native Sentry. Native onReady=false;
+  PackageList/three manifests no native Sentry. Compatible native seed isolated
+  namespace build succeeded; no dependency changes. Normal app/.test gates unchanged.
+- Final-wire guard initially stripped required trace_id; first HTTP200 batch was
+  Invalid2.2kB/Accepted0. Fixed to a constant non-correlating protocol sentinel
+  00000000000000000000000000000001, never SDK trace/user/document identity.
+  Added exact-wire rejection of any different trace. Did not invent receipt.
+- Local/Remote/Reject/Offline each passed17 actual business checks and10 approved
+  logger signals. Remote one200 batch; reject/offline0 sends. Actual radios off,
+  cached reviewed public candidates offline, SQLite/file/Search/import real.
+  Only remote10 appeared after reconnection; no persisted/resend queue observed.
+- Chrome verified receipt10; full JSONL export10/10 unique server rows reconciled
+  against every sent numeric/enum/timestamp. UTC [15:42:55.466,15:42:58.203) on
+  Dec19,2026; env monitoring-verification, release
+  com.smartscannermonitoringaudit@1.0.0+1. Save1/failure1, Catalog1/failure1
+  (imported_count2), Search6 (3hits/3empty). Explicit typed numeric query returned3.
+  Mean10.786583/P50 nearest-rank10.495100/P9517.964400ms (n6 small fixture),
+  Q0/Q50%, S/(S+Fs)50% under controlled faults; not participant/product accuracy.
+- Account/query/export non-OCR M5 gates verified only for this controlled profile.
+  Complete-report method used, not untested UI percentile aggregation. Logs
+  retention30d per provider; query window plan-dependent, current trial not
+  permanent. No IP/user/device/content in final payload or received keys.
+  Normal main remains Noop/privacyReady=false/accountReady=false/wireVerified=false;
+  requires its own artifact release identity and final-path audit before activation.
+- APK209d37bd7620ac04eae0c46485b83baef27bd0164676a814a23d99c2606b807d; native
+  fingerprint d6c946030a258983be821dff6d9a681aa0662e6a100b2d49572a910d9047f404.
+  141 source/profile files matched running Metro snapshot; manifest
+  a8d254a8524d15bf33bed19f47775b167ac924f1d7e7e6d463f3f473d0aa6592.
+- Final checks exit0: typecheck, lint --max-warnings=0 (existing scratch command
+  exclusions), test:ci356tests/40suites/architecture118, check:production. No
+  real SDK initialized in automated tests. Detailed evidence in M5 verification;
+  private reports/JSONL/reconciliation/source manifest in ignored Information.
+- Audit app/own Metro stopped. Restored font1.0/airplane1/wifi0/data0. Existing
+  private data/scratch/.gitignore preserved, no env edits or Git stage/commit/push.
+- Next: owner reviews M5 diff; Git delivery only by separate instruction. M6/M7
+  not started. Main standalone/API33/physical/release/realOCR/participant study
+  and independent student review still pending; crash-free sessions N/A.
+
+## M5 review/handoff and M6 preparation — 2026-12-19
+
+- Owner requests local diff review, M5 handoff and M6 preparation, explicitly
+  no stage/commit/push. Future delivery commands are proposed for approval;
+  owner creates/merges PR. This overrides historical automatic local merging.
+- Read modified/untracked Catalog/Library transaction/HTTP/UI/DI/telemetry,
+  final-envelope transport, dedicated audit/helper/fixtures/tests/docs; no
+  blocking code defect found. This is Codex self-review, not independent review.
+- No production code changes in this checkpoint; retained previous passed
+  typecheck/lint/test:ci356tests/40suites/architecture118/production evidence.
+  No new SDK upload, emulator scenario, dependency install or native rebuild.
+- Added docs/m6-preparation.md: candidate scope, normal Router regression,
+  artifact/negative guards, local standalone helper work, API33/API34/physical,
+  hard-case/30min, signing/version/upgrade and final M7 distinction. No M6
+  case marked Passed. ADB inventory shows only emulator-5554; ocr-bench AVD
+  targets API34. API33/physical device not allocated in current evidence.
+- Reviewed generated native template: release uses signingConfigs.debug.
+  No standalone local helper yet; build:apk remains EAS/cloud. Need explicit
+  candidate/final signing and bundled-JS/artifact checks, not an assumed release.
+- Explicit tracked/new-file allowlist, proposed exact commit body, guarded
+  commit/push commands and draft PR text are in private
+  Information/BAO_CAO_REVIEW_BAN_GIAO_M5_CHUAN_BI_M6.md. Exclude .gitignore,
+  data, Information, env/credentials/APKs/generated native and existing scratch.
+- HANDOFF and AI disclosure updated. No Git stage/commit/push/merge, no branch
+  switch or remote Git operation. M6 starts after owner-approved M5 delivery
+  and owner PR merge, then verified latest-main branch preparation.
+- Handoff validation passed: diff --check exit0,40 exact allowlisted files,
+  five pre-existing scratch excluded,no unaccounted mobile changes,index empty,
+  all141 previously verified source hashes unchanged,and29 local Markdown
+  links resolved. Proposed commit message has no Co-authored-by trailer.

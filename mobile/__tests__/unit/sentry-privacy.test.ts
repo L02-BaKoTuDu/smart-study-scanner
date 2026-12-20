@@ -59,3 +59,12 @@ test('unverified wire, SDK initialization failure and root-wrapper failure canno
   s.wrap.mockImplementationOnce(() => { throw new Error('wrap failure'); });
   expect(createEntryMonitoring(s.policy,true,s.sdk).wrapRoot(root)).toBe(root);
 });
+
+test('approved entry transport uses an explicitly injected request port without a global fetch override',async()=>{
+  const s=ready(),request=jest.fn<ReturnType<typeof fetch>,Parameters<typeof fetch>>(async()=>({status:200,headers:{get:()=>null}} as unknown as Response));
+  createEntryMonitoring(s.policy,true,{...s.sdk,transportRequest:request});
+  const options=s.init.mock.calls[0][0],transport=options.transport!({url:'https://example.invalid/api/1/envelope/',recordDroppedEvent:jest.fn()});
+  await transport.send([{},[[{type:'log'},{items:[{timestamp:1,level:'info',body:'document.saved',attributes:{source:{type:'string',value:'gallery'}}}]}]]] as unknown as import('@sentry/core').Envelope);
+  expect(request).toHaveBeenCalledTimes(1);expect(request.mock.calls[0][1]?.body).toContain('document.saved');
+  expect(options).toMatchObject({enableNative:false,enableNativeNagger:false,sendClientReports:false});
+});
