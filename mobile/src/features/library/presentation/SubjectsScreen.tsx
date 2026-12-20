@@ -12,7 +12,7 @@ import { Icon } from '../../../shared/ui/Icon';
 import { SubjectEditor } from './SubjectEditor';
 import { SubjectActions } from './SubjectActions';
 
-export function SubjectsScreen({ queries,commands,subjectQueries,subscribe,onBack,onOpen }: { queries:LibraryQueries; commands?:SubjectCommands; subjectQueries?:SubjectQueries; subscribe:(listener:() => void) => () => void; onBack?:() => void; onOpen?:(id:string) => void }) {
+export function SubjectsScreen({ queries,commands,subjectQueries,subscribe,onBack,onOpen,onCatalog }: { queries:LibraryQueries; commands?:SubjectCommands; subjectQueries?:SubjectQueries; subscribe:(listener:() => void) => () => void; onBack?:() => void; onOpen?:(id:string) => void; onCatalog?:()=>void }) {
   const [sort,setSort]=useState<SubjectSort>('name-asc'),[creating,setCreating]=useState(false),[target,setTarget]=useState<SubjectSummary|null>(null);
   const load=useCallback(async (after:SubjectCursor | null) => {
     const result=await queries.subjects({ limit:30,after:after ?? undefined,sort });
@@ -23,6 +23,7 @@ export function SubjectsScreen({ queries,commands,subjectQueries,subscribe,onBac
   },[queries,sort]);
   const { state,retry,more }=useLibraryPage(load,subscribe);
   return <Screen><View style={styles.heading}>{onBack && <IconButton name="back" label="Back to Library" onPress={onBack} />}<View style={styles.headingText}><Text accessibilityRole="header" style={styles.title}>Subjects</Text><Text style={styles.subtitle}>Keep your study material organized</Text></View></View>
+    {onCatalog && <ActionButton label="Import sample subjects" onPress={onCatalog} />}
     <View style={styles.sorts}>{(['name','created'] as const).map(key => <Pressable key={key} accessibilityRole="button" accessibilityLabel={`Sort by ${key==='name' ? 'Name' : 'Created'}`} accessibilityState={{ selected:sort.startsWith(key) }} style={[styles.sort,sort.startsWith(key) && styles.selected]} onPress={() => setSort(sort===`${key}-asc` ? `${key}-desc` : `${key}-asc`)}><Text style={styles.subtitle}>{key==='name' ? 'Name' : 'Created'} {sort.startsWith(key) ? sort.endsWith('asc') ? '↑' : '↓' : ''}</Text></Pressable>)}</View>
     {state.kind==='loading' ? <Feedback title="Loading subjects" loading /> : state.kind==='error' ? <Feedback title="Couldn't load subjects" retry={retry} />
       : <FlatList data={state.items} keyExtractor={(item) => item.id} contentContainerStyle={styles.list}

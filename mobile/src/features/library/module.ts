@@ -7,6 +7,7 @@ import { createPrivateImageStore } from './data/PrivateImageStore';
 import { SqliteLibrary } from './data/SqliteLibrary';
 import { SqliteDocumentManagement } from './data/SqliteDocumentManagement';
 import { SqliteOcrWork } from './data/SqliteOcrWork';
+import { SqliteSubjectImporter } from './data/SqliteSubjectImporter';
 import { SqliteSubjects } from './data/SqliteSubjects';
 import { SaveDocument } from './domain/SaveDocument';
 import type { LibraryError } from './domain/ocrWork';
@@ -24,6 +25,7 @@ export function createLibraryModule(input: { database: SqlDatabase; writes: Writ
   const management = new SqliteDocumentManagement(repository, input.now, (key, referenced) => input.files.collectStored(key, referenced));
   return {
     management,
+    importer: new SqliteSubjectImporter(input.database,input.writes,input.ids,input.now,repository.publish.bind(repository)),
     subjects: { create:subjects.create.bind(subjects),rename:subjects.rename.bind(subjects),delete:subjects.delete.bind(subjects) },
     subjectQueries: { get:subjects.get.bind(subjects) },
     ocrWork,

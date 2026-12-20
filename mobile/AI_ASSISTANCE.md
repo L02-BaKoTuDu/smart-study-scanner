@@ -321,3 +321,31 @@ verification fixtures and regression tests. Công specified the M4 scope and
 owned the prior baseline merge. Student review, actual substantial student
 contributions and final acceptance should be recorded based on work performed.
 Local tests and API34 device evidence are recorded in PROGRESS.
+
+## M5 — Backend Catalog and guarded monitoring (original PR-17/18)
+
+Tool: OpenAI Codex. Contribution **L3 — Predominantly AI-Generated Work**.
+Codex verified the owner-reported M4 merge, implemented public Catalog DTO/HTTP
+handling, the Library-owned transactional subject importer with provenance and
+lost-acknowledgement reconciliation, UI/DI/navigation, Catalog observer, and a
+final-envelope manual-log transport with memory-only buffering. It wrote
+HTTP/SQLite/presentation/privacy tests and an isolated API34 verification host.
+Công specified the scope; independent student review remains pending.
+Codex also implemented the separate real-SDK monitoring audit/helper, diagnosed
+required protocol trace compatibility, reviewed account scrubbing/IP/quota via
+Chrome, enabled project IP-storage prevention, ran controlled Android SDK wire/
+remote/reject/offline operations and reconciled the complete received JSONL.
+Only synthetic controlled usage logs went to the dedicated test project.
+Actual evidence, initial invalid payload and fixes, and remaining normal-app/
+real-OCR/participant gates are recorded in M5 verification and PROGRESS.
+No production OCR binding, stage, commit, push or merge was performed.
+
+### M5 handoff review and M6 preparation
+
+OpenAI Codex, L3 for the handoff/preparation documentation. Codex reviewed the
+M5 working diff and new files, reused the unchanged executed regression/native
+evidence, inspected local device/build readiness, and prepared the M6 candidate
+checklist plus an explicit future Git-delivery allowlist. No blocking code
+finding was identified; this is self-review and is not independent student
+review. No M6 implementation, build, study, key generation, commit or push
+was performed in this preparation checkpoint.

@@ -10,6 +10,7 @@ import { runSearchLatency, verifySearchLatencyRestart } from './runSearchLatency
 import { runOcrBenchmark } from './runOcrBenchmark';
 const CaptureVerificationHost=lazy(()=>import('./CaptureVerificationHost'));
 const DocumentVerificationHost=lazy(()=>import('./DocumentVerificationHost'));
+const CatalogVerificationHost=lazy(()=>import('./CatalogVerificationHost'));
 const BatchVerificationHost=lazy(()=>import('./BatchVerificationHost'));
 
 export function VerificationApp() {
@@ -19,6 +20,7 @@ export function VerificationApp() {
   const [capture,setCapture]=useState(false);
   const [documents,setDocuments]=useState(false);
   const [batch,setBatch]=useState(false);
+  const [catalog,setCatalog]=useState(false);
   async function run() {
     setBusy(true);
     try {
@@ -89,6 +91,7 @@ export function VerificationApp() {
       setResult(`PASS bench ${outcome.samples}/${outcome.requested} (${outcome.failures} skipped, no_text ${outcome.noText}, exact ${outcome.exact}): scored ${outcome.scored}, unscorable ${outcome.unscorable} (${outcome.unscorableWithText} with text); CER ${outcome.cer ?? 'n/a'}, WER ${outcome.wer ?? 'n/a'}, keyword recall ${outcome.keywordRecall ?? 'n/a'}, median ${outcome.medianMs}ms, p95 ${outcome.p95Ms}ms; groups ${outcome.groups}; worst ${outcome.worst}`);
     } catch (error) { const probe = error instanceof Error && /^BenchProbe:[a-z-]+$/.test(error.message) ? error.message : 'check'; setResult(`FAIL: OCR benchmark ${probe}`); } finally { setBusy(false); }
   }
+  if(catalog) return <Suspense fallback={<Text>Opening Catalog verification</Text>}><CatalogVerificationHost onClose={()=>setCatalog(false)} /></Suspense>;
   if(batch) return <Suspense fallback={<Text>Opening Batch verification</Text>}><BatchVerificationHost onClose={()=>setBatch(false)} /></Suspense>;
   if(capture) return <Suspense fallback={<Text>Opening Capture verification</Text>}><CaptureVerificationHost onClose={()=>setCapture(false)} /></Suspense>;
   if(documents) return <Suspense fallback={<Text>Opening document verification</Text>}><DocumentVerificationHost onClose={() => setDocuments(false)} /></Suspense>;
@@ -112,6 +115,7 @@ export function VerificationApp() {
     <Button title="Open Capture failure verification" disabled={busy} onPress={()=>setCapture(true)} />
     <Button title="Open document UI verification" disabled={busy} onPress={()=>setDocuments(true)} />
     <Button title="Open Batch verification" disabled={busy} onPress={()=>setBatch(true)} />
+    <Button title="Open Catalog verification" disabled={busy} onPress={()=>setCatalog(true)} />
     <Text accessibilityRole="alert">{result}</Text>
   </ScrollView>;
 }
