@@ -349,3 +349,47 @@ checklist plus an explicit future Git-delivery allowlist. No blocking code
 finding was identified; this is self-review and is not independent student
 review. No M6 implementation, build, study, key generation, commit or push
 was performed in this preparation checkpoint.
+
+## M6 — pre-integration candidate implementation
+
+OpenAI Codex, **L3 — Predominantly AI-Generated Work**. Codex verified main's
+M5 merge, created the M6 branch, implemented candidate labeling/local build/
+artifact-negative guards, safe matched-certificate installer, resource-session
+sampler and a separate synthetic native Search corpus probe. It diagnosed
+Java dependency DNS and Windows release CMake paths, prepared API33 tooling
+from a checksum-verified official Google image, and added ASCII folding with
+Unicode-origin equivalence tests while investigating long-text snippet costs.
+Actual completed measurements/attempts and blockers must be read from PROGRESS;
+no inferred speedup, physical-device pass or participant result is claimed.
+Công defined scope and will supply the Redmi phone in a later session. Student
+review remains pending; no M7 engine binding, signing-key generation, commit,
+push or merge is performed in this M6 task.
+
+M6 normal-Router QA also exposed a parent-back defect after Batch completion
+from Library: the Subject detail header followed global history to Library.
+Codex changed that named-parent action to dismissTo Subjects index and added
+two route regressions. It completed the 371-test/44-suite code gate and built
+m6.4, verified the same artifact on API33/API34 with preserved data, exercised
+the exact API34 Batch-to-subject parent-back path and real Catalog import/retry,
+and checked API33 offline Search/Preview-Back/subject navigation. Both AVDs were
+soft-stopped after restoring settings. The m6.3 resource/query/layout observations
+retain their own artifact/profile identity. Actual camera tests on API33 use an
+emulated sensor; Redmi optics and real participant data remain untested.
+
+Subsequent Redmi USB verification on unchanged m6.4 exercised the actual ARM64
+camera, Gallery denial/regrant, autofocus recovery, landscape capture, low-light
+flash comparison, persistence, Search, Batch, font200% and Catalog. Công physically
+positioned the phone/lighting and reported autofocus, pinch and flash behavior;
+Codex operated the documented app flows and inspected saved-image/UI evidence.
+These are bounded device observations, not optical measurements, real-engine OCR
+quality or an independent participant study. No new source build or Git delivery
+was performed for these verification-only sessions; see the current M6 report.
+
+M6 gate closure additionally used a version-only candidate5 build to verify
+active Batch receipt preservation across4→5 on API33 and the same standalone
+APK smoke on API34. Codex reran30targeted recovery tests,7artifact guards and
+actual native storage/Save/Batch-fault probes in an isolated debug composition
+with identical production sources. It added a host installer boot-completion
+precondition after observing incomplete-boot failures and consolidated the
+handoff/gate report. No production engine binding, final signing, independent
+human review or participant-study result is asserted by this work.

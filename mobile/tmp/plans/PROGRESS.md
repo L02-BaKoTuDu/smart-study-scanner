@@ -632,3 +632,263 @@ documentation-only packaging checkpoint; no app tests/builds were rerun.
   five pre-existing scratch excluded,no unaccounted mobile changes,index empty,
   all141 previously verified source hashes unchanged,and29 local Markdown
   links resolved. Proposed commit message has no Co-authored-by trailer.
+
+## M6 implementation started — 2026-12-20
+
+- Current owner authorizes M6 from latest main, code first/test after, no commit
+  or push. Main fetched and verified at2496c80 (merged PR#20), containing M5
+  7e23d4c. Created mobile/m6-preintegration-apk; pre-existing dirty .gitignore,
+  data and scratch retained. No stage/commit/push/merge in this task.
+- Added visible CandidateNotice only for build-time pre-integration config,
+  local candidate build/artifact/negative-source guard, safe explicit-device
+  installer and resource-session sampler. Normal engine/monitoring unchanged.
+  Generated owned candidate uses normal package and debug signing for internal
+  non-debuggable standalone QA, never custodian-signed final acceptance.
+- Added isolated 1000-document/10MiB synthetic-text native Search fixture with
+  no engine/monitoring. Progress is separate from a completed result. Original
+  production cases remain open until actual candidate results are recorded.
+- First full code gate passed: typecheck/lint,362tests/42suites, architecture119,
+  check:production. Subsequent build-helper/probe-only diagnostics require
+  affected validation before final checkpoint, not invented native passes.
+- First release Gradle attempt blocked by Java DNS for missing locked release
+  AARs. JVM-only hosts resolution (Windows DNS, original TLS hostnames) allowed
+  downloads, including observed repo.reactnative.dev redirect. No SDK/library
+  downgrade, certificate bypass or system-hosts edit. Native build continues.
+- API33 image official archive1707857511bytes/SHA1
+  2b96f5bd5c79bfe1cc645e70b3e630b5755d9711 verified against Google catalog;
+  existing android-sdk-license already present and SDK installer entered prepare.
+  Java downloader stalled; Windows HTTPS downloaded the same official archive.
+  Image extracted with path checks into new SDK API33 directory; created separate
+  m6-api33 AVD in owned .verification/avd-api33. Runtime gate still Pending.
+- Owner has Xiaomi Redmi Note11T Pro+ on Android14 and requests USB tests NEXT
+  session. Prepare arm64 support and safe instructions now; no physical-device
+  pass claimed and no request to connect again in this task. Android14 phone
+  cannot replace Android13/API33 runtime acceptance.
+
+### M6 latest code gate and baseline artifact
+
+- Final code gate after ASCII folding/probe/installer changes: typecheck exit0,
+  lint exit0 (--max-warnings=0, CLI exclusions only for pre-existing bundle.js
+  and labels.mjs), test:ci exit0:369tests/43suites,architecture119,production
+  preflight exit0. Jest sandbox realpath EPERM was resolved by appropriate
+  execution access; no assertion weakened. Runtime220.857seconds.
+- x86_64 baseline release1.0.0-m6.2/code2 build succeeded (44m03s retry),
+  58795345bytes,SHA256 c5e5bdb97c8eaefdcdabce4f168cd21f86a26f276f087271fc97307b59e8cb58.
+  aapt/apksigner/zipalign16KiB/bundledJS/source-map checks passed. CertSHA256
+  fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c matches
+  original normal debug app. Non-debuggable/debug-key internal only,not final.
+  Preserved APK/manifest/source marker under .verification/m6-input/candidate-v2.
+  This snapshot predates folding optimization; not the latest-source final artifact.
+- Latest-source snapshot1.0.0-m6.3/code3 prepared with arm64-v8a,x86_64; actual
+  incremental build ongoing. Do not infer ABI/pass from prepared marker.
+- Synthetic native Search probe completed1000docs/10486000bytes,30warm queries,
+  page30. API34 debug host under heavy native-build host load: first6912.7ms,
+  warmmean6242.4ms/p503842.8ms/p9522441.7ms,reopen12660.4ms. Functional30hits
+  each; latency target NOT passed in this run. Need controlled remeasurement;
+  DB reopen is not process restart. Engine/telemetry none,not OCR/user study.
+- Comparable folding CPU medians on same10486chars/debug runtime: old1459.6ms,
+  ASCII82.8ms (5samples each). Output/length match in probe; full offset-map
+  equivalence tested separately. No end-to-end speedup claim. SQL unchanged.
+- Added docs/m6-verification.md,docs/m6-physical-device-checklist.md and
+  docs/m7-participant-protocol.md. Physical Redmi Android14 Pending next USB
+  session; >=5nonteam participant protocol only, no invented study results.
+
+### Candidate runtime preparation corrections
+
+- API34 matched-certificate baseline install-r code1->2 succeeded without
+  uninstall/clear data. First transfer timed out before install (106MB old APK
+  under build I/O load); transfer/install timeout now600s,ordinary checks120s.
+- Implicit MAIN/LAUNCHER start returned Android error with ADB exit0. Fixed
+  helpers to explicit normal MainActivity plus Status-ok check; artifact guard
+  now requires aapt launchable-activity. Baseline explicit cold launch succeeded
+  6127ms; normal Library/visible pre-integration label with Metro off. Initial
+  library empty,not an image-fixture upgrade claim.
+- Guard subset after launcher correction7/7 pass,script syntax/scoped lint pass
+  before the final absent-package/session-identity checks; final scoped lint
+  still to run. Full369-test app gate remains valid for unchanged app graph.
+- Installer now detects absence with exact pm-list match for clean phones and
+  checks pm-path only when present. Sampler binds SHA/version/ABI to verified
+  install record and actual installed version; no false resume-success.
+- System PhotoPicker showed Media ANR during native-build host load; Wait chosen,
+  UI paused until load clears. Not counted Passed and not yet attributed to app.
+
+### M6 final QA — runtime evidence and navigation correction
+
+- m6.3/code3 exactSHA6c1a989d4ba313562d217dc17e6d885f2d304973267783a14efcd021af78dc59
+  passed actual signature/alignment/bundle/map/launcher checks,API34same-cert
+  update2->3 with subject/document/image/titleFTS retained,and API33fresh install.
+- API33offline/Metrooff: camera deny->Gallery fallback,crop editor/apply full
+  frame,rotate90and return0,inline subject creation preserving draft,Save and
+  matching Preview,title query/PreviewBack/process restart passed. Later camera
+  grant->CameraXpreview/capture/Retake worked on emulated sensor;optics not proved.
+- API33batch:multi-select2English/Vietnamese fixtures,review/reorder,2/2Saved,
+  separatePlaceholder OCRfailed,actualPreview1English/2Vietnamese. Process restart
+  retained3documents and recovered2/2batch receipt without re-import. Native
+  picker returnedRecent order instead of click order;explicit review is essential.
+- API33first-bootSystemUI popup recurred afterWait;CloseApp via system dialog
+  recovered it. dumpsyslastanr said no recordedANR. Keep this observation and
+  avoid asserting root cause/app crash from popup alone;subsequent flows worked.
+- Searchidle rerun:1000docs/10486000bytes,30samples,page30,first629.2ms,
+  mean265.1/p50263.6/p95349.5/reopen263.2ms,all<1s. No Gradle/secondVM during
+  rerun,latestB2graph with existing compatible.testnative container. No engine
+  or telemetry. Under-build failed run preserved separately,not a code speedup ratio.
+- m6.3normal API34 session finished1800849ms,31samples,6Home/resume,onePID20609.
+  PSS85428->90195KiB,peak90968KiB. Dataset1doc/1subject,not1000doc/OCRsession.
+  Actual completed report .verification/candidate/session-emulator-5554.json.
+- Late normalRouter QA found Subject detail Back-to-Subjects followed global
+  history toLibrary afterBatchDone;Subjects tab retained detail and blocked easy
+  access to index/Catalog. Fixed app/(tabs)/subjects/[id]/index.tsx to dismissTo
+  /subjects,matching named parent action. Added subject-route.test.tsx,2tests
+  pass for both global-history states. Typecheck/lint/production pass after fix.
+- Preparing/buildingm6.4/code4,sameABIs,for native route regression and handoff.
+  m6.3evidence is preserved by artifact identity;do not call its30minute session
+  an exactm6.4session. Resource/query/layout paths unchanged by parent-back fix.
+- ExistingSDKGradle512MiBmetaspace warned exhausted in completedm6.3build. Owned
+  candidatecompile now bounds heap2GiB/metaspace1GiB;Metroprepare maxWorkers2.
+  GlobalGradle/SDK/library versions unchanged. API33restoredradios0/1/1 then
+  gracefully stopped for build RAM;userdata preserved. API34font1.0/radios1/0/0.
+- Current M6scope22files,local doc links checked,index empty. Pre-existing
+  .gitignore/data/Information/scratch preserved. No stage/commit/push/merge.
+
+### M6 USB-ready final checkpoint
+
+- m6.4/code4 build exit0 in16m07s,119executed/502up-to-date. APK100118389bytes,
+  SHA256ac393f4afa391a216d43a9d07baa395e427abacc819dbd995d650345923dc55c,
+  arm64-v8a+x86_64,Placeholder/Noop,internal debug signing,normal nondebuggable
+  Router. Actual signature/16KiB alignment/bundle/map/identity guards pass.
+  Stable copy .verification/m6-input/candidate-v4/app-release.apk plus manifests.
+- Final code gate typecheck/lint/production exit0,371tests/44suites,architecture119.
+  Prepared119source hashes and lock match current tree; index remains empty.
+- BothAPI34/API33 install-r3->4,sameSHA/cert,no uninstall/clear,data preserved.
+  API34 exact Library->Batch1->Done->subject->Back now reaches Subjects index.
+  Real Catalog offline feedback,online timeout->Retry,import and duplicate
+  prevention passed;imported subject remained available offline.
+- API33 offline cold restart retains3documents;actual PreviewBatch1 matches
+  English fixture. QueryM6Api33 returns3,Preview-Back retains query;subject
+  parent-back reaches index/Catalog entry. New SystemUI nonresponding popup
+  closed via system dialog;app cold launch then Statusok2260ms. No root-cause
+  claim. Camera/font/batch/session evidence from m6.3 is not relabeled exact4.
+- RestoredAPI34radios1/0/0,font1.0;API33radios0/1/1,font null/default. BothAVDs
+  soft-stopped,userdata retained;Metro off. No real phone connected/tested yet.
+- RedmiNote11TPro+/Android14 next USB session: read checklist,actualserial/API/
+  ABI,verify then install existingartifact if unchanged. No rebuild needed.
+  Physical/fault-storage/finalrealengine/participant/CI-independent review
+  gates stay Pending as detailed in docs/m6-verification.md. No Git delivery.
+
+### M6 Redmi USB — 2026-12-21, partial execution
+
+- adb confirmed22041216UC/xagapro,Android14/API34,arm64-v8a. Verified unchanged
+  m6.4 SHAac393f4a...dc55c and119source hashes/lock;no rebuild/full-suite rerun.
+- Clean install(previousVersion null) succeeded with install-r;StatusokCOLD879ms.
+  Normal empty Library/candidate banner confirmed. PHY-01Passed,PHY-11N/A for
+  this clean-install session. Internal Placeholder/Noop,not final acceptance.
+- Adddocument->Takephoto->Allowcamera opened actual OS permission dialog.
+  adb then became offline before Deny/feedback could be confirmed. Helper stopped
+  without stale-UI actions;fixture push had not run. Remaining physical cases
+  Pending/blocked by USB until device returns. Owner asked to check cable/unlock.
+- Originalradio/font/rotation:0/0/0,1.0,accelerometer0/userrotation0;unchanged.
+  No data clear/uninstall/Git mutation. Raw install serial remains ignored.
+
+### M6 Redmi USB resumed — executed subset and preservation
+
+- Targeted adb reconnect restored USB;exactm6.4 reused without install/build.
+- Physical Gallery rotate90/crop95/apply/rotateback,inlineSubject/Save/Preview
+  passed. Offline process restart retains owner document and fixture;Search
+  needs explicit submit(not draft change),PreviewBack keeps appliedquery.
+- Batch2English/Vietnamese nativePicker/reorder/Save2of2/correctPreviews passed.
+  Force-stop/start cold275ms retained documents;Resume receipt2of2,Done subject,
+  scopedSearch2hits/PreviewBack/parentback passed. Separate agent-owned unsaved
+  batch Remove2->1 then confirmedCancel;no saved docs/source photos removed.
+- Font2.0Library/Search/filterwrap/PreviewscrollRetry checked and restored1.0.
+  Owner directly reported smooth pinch and visible flash;not FPS/light metrics.
+- RealCatalog offlinefeedback,Wi-FiGET/import1/idempotency/localoffline passed.
+- CAMERArevoke only as test setup;OSDenyfeedback checked,owner regranted. Real
+  preview/capture/Retake/portraitCameraSave/Preview passed;preserved ownertitle/
+  subject input. Intermittent hierarchy/transport failure handled by fresh reads,
+  no stale selector actions;not enough evidence to assert app crash/root cause.
+- Final coldrestart258ms retained5documents. Originalradios0/0/0,font1.0,
+  accelerometer0/userrotation0 restored,CAMERAgranted. No new appsource/test/
+  dependency changes;reuse371/44gate. No stage/commit/push/merge.
+- Partial physical:isolatedrefocus,landscapecapture,controlledlowlightflash,
+  Picker while denied. Full fault/storage exactcandidate and M7/CI/humanreview
+  remain open. Raw personal images/titles only in ignored outputs/private report.
+
+### M6 Redmi physical gaps closed — 2026-12-21, exactm6.4
+
+- Unchanged source119/lock/APKac393f4a...dc55c;no rebuild. USB transport initially
+  offline,reconnect recovered;only freshUI actions. No data reset/uninstall.
+- OSdialogDeny->GalleryPicker->syntheticVietnameseReview while CAMERAgrantedfalse
+  verified twice. Closed only own unsaved fixture draft,then OSdialoggrant restored
+  camera. PHY-05Passed,not inferred from visible Gallery button.
+- Owner near10cm->far25-35cm confirmed autofocus sharply recovered;agent captured
+  readable Review,Retake returnedcamera. PHY-02Passed observedcase;nativeAF,
+  no customtapfocus or quantitativefocus metric.
+- Owner confirmed physical90deglandscape;Capture/Review correctly oriented before
+  anyRotate. Savednewlandscape fixture,Preview correct before/after restart.
+  PHY-03Passed observedcase;portrait UI config unchanged.
+- Owner confirmed dimmerenvironment;agent flashoffCapture/Review,Retake,toggle
+  verifiedFlashon,Capture/Review. Owner confirmed visibleflash and clearertext.
+  Slightframingchange/handshadow,no lux/quality percentage. Saveflashon/restart
+  Preview correct. PHY-04Passed observedcase,not OCRaccuracy proof.
+- Final coldrestart245ms retained7docs(5previous+2newcaptures). BothnewPreviews
+  viewed. Radios0/0/0,font1.0,accelerometer0/userrotation0 unchanged,CAMERAgranted.
+  NormalLibrary left ready. No codeedit/testmod/fullsuite/build/Gitdelivery;
+  unchanged371tests/44suites gate retained,not reported as freshly rerun.
+- Physical fourgap checklist nowPassed with bounds. Fullfault/storage exact
+  candidate,CI/humanreview and M7production/participant/signing remainopen.
+
+### M6 local technical gate closure — 2026-12-21
+
+- Fresh targeted storage-schema/library-save/batch-import30/30tests,3suites,
+  exit0,28.902s. Retain full371/44source gate,not a fresh whole-suite run.
+- Candidate5built11m43s,621tasks:119executed/502up-to-date. Same119production
+  source/lock/source-map identity as4;only candidateversion increased.
+  APK100118389bytes,SHA4817f872e50bee62fd87b39386cfde94f99a15f38e0306d45b55a599b0a3f600,
+  twoABIs,Placeholder/Noop,nondebuggable/internaldebugkey. Artifact guards pass;
+  stablecopy candidate-v5 plus manifests. No publication or app behavior change.
+- InitialAPI33boot was incomplete/PackageManager unavailable,install failed;
+  no uninstall. Hostinstaller now requires boot_completed1 beforeverify/install.
+  Syntax/scopedlint/7artifactguardtests pass. Bootalone87663ms reached1;
+  SystemUIpopup closed via actualdialog. Attempts/limits retained in gate review.
+- ActualnormalBatch2 oncode4,receipt keptwithoutDone,install-r4->5samecert
+  retained2/2receipt,all5normalfixture docs,readablePreview. Cold5053ms.
+- Isolated.test B2 API33,currentproduction src hash matchescandidate;native
+  APK73f996f886c80c5f30d93515dc9f9298bcb2c839004e4a3520938cfe8b251a8b,
+  fingerprintd6c946030a258983be821dff6d9a681aa0662e6a100b2d49572a910d9047f404.
+  Native storage8/8/publicSave7/7;newprocess storage3/3/Savereplay3/3 passed.
+  CoversSQLiteFK/WAL/FTS,rollback,migrationbackupfailure,missingfile,ACKloss/
+  compensation. Separateverification DBs/roots,not normallibrary.
+- NativeBatch injectedStorageFull:1saved/1failed persisted acrossrestart;
+  Retryremaining->2/2,Done subjectcount2/noduplicates. Fakecompleted/no_text,
+  no realdiskfill/releasefaultswitch/realOCR claim. Faultprofile remains separate.
+- Exact5 Metro-off standalone:API33cold1775ms/titlequery2/PreviewBack;API34
+  install-r4->5/cold1642ms,airplane1/0/0,kept2oldnormaldocs,correctVietnamese
+  Preview/titleSearch/Backquery. SameSHA5bothAPIs;no wipe/reset.
+- Source119/lock/snapshotSHA/link/whitespace checks pass,indexempty. HANDOFF
+  consolidated;docs/m6-gate-review.md and private M6->M7 readiness report created.
+- M6 local technical candidate gates closed within statedprofiles. Physical4/
+  resource3 retainidentity. Ready for assignedM7integration;productionF/G,
+  realengine/monitoring/participant/signing,CI/studentreview stillPending.
+- Metrostopped/reverse8081removed,bothAVDssoftstopped/dataretained. API33radios
+  unchanged0/1/1,API34unchanged1/0/0. Redmi notoperated;kept7docs. No Gitdelivery.
+- Auto-review once failed duequota;Preview action didnotexecute. After stated
+  resettime/usercontinuation,official review allowed retry and blocked work was
+  completed. No bypass or unresolved approval block.
+
+### M6 final diff review and delivery proposal — awaiting owner approval
+
+- Reviewed tracked deltas and all new M6 files: candidate helpers/notice,
+  ASCII folding offsets,Subjectparentback,stressprobe/tests/docs. No blocking
+  finding identified;agent self-review,not independent student review.
+- Confirmed23file delivery allowlist;preserve dirty.gitignore,data/Information/
+  env/APKs/keys/rawoutputs and existing scratch. PROGRESS is already tracked,
+  no force-add. Index remains empty;no stage/commit/push/merge.
+- Source119/lock/snapshotAPK5 match;whitespace and14doclinks pass. Reused
+  unchanged371/44,30recovery,7artifactguard and native/API/Redmi evidence.
+- Private handoff report contains explicit PowerShell add/commit/push commands,
+  literal pathspecs for Router[id],exactstagedallowlist check and fixed message
+  file. Three command blocks parsed without execution;shown message matches
+  file and has no co-author trailer. No active local commit hook observed;
+  proposed workflow still verifies actual message/noCoAuthors before push.
+- Owner approval required for Git delivery under current session instruction;
+  owner creates/merges PR. M7 binding not started by this review.

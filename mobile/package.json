@@ -21,7 +21,10 @@
     "android:verify:start": "node scripts/build-verification.mjs --start",
     "doctor": "npx expo-doctor",
     "config": "expo config --type public",
-    "build:apk": "npx eas-cli@latest build --platform android --profile apk"
+    "build:apk": "npx eas-cli@latest build --platform android --profile apk",
+    "android:candidate:prepare": "node scripts/build-candidate.mjs --clone-native",
+    "android:candidate:build": "node scripts/build-candidate.mjs --compile-prepared",
+    "android:candidate:verify": "node scripts/build-candidate.mjs --verify"
   },
   "dependencies": {
     "@sentry/react-native": "~8.28.0",

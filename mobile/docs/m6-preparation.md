@@ -4,6 +4,12 @@ Ngày chuẩn bị: 19/12/2026. Đây là checklist triển khai tiếp theo sau
 **chưa phải kết quả kiểm thử M6**. Tham chiếu [phase 6](../tmp/plans/phase-06-verification-release.md),
 [verification](../tmp/plans/VERIFICATION.md), [HANDOFF](../HANDOFF.md).
 
+Cập nhật triển khai: M5 đã merge PR #20, main `2496c80`. M6 đang làm trên
+`mobile/m6-preintegration-apk`; trạng thái thực xem [báo cáo M6](m6-verification.md)
+và [checklist Redmi cho phiên sau](m6-physical-device-checklist.md). Các dòng
+“chưa build/chưa có helper/chưa merge” bên dưới là bối cảnh ngày chuẩn bị,
+không phải tình trạng triển khai mới nhất. Chưa stage/commit/push M6.
+
 ## Điểm xuất phát
 
 - M5 trên `mobile/m5-catalog-monitoring`, base `de2b7a2d09335e52e8a70850af58d1a475f36ce8`.

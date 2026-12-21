@@ -14,8 +14,13 @@ export type FoldedText = {
   readonly origin: readonly number[];
 };
 
-const foldCharacter = (character: string) =>
-  character.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd');
+const foldCharacter = (character: string) => {
+  // ASCII is already NFD and contains no combining marks. Avoid invoking
+  // Unicode normalization/regular expressions for every ordinary OCR character.
+  const code=character.charCodeAt(0);
+  if(code<128)return code>=65&&code<=90?String.fromCharCode(code+32):character;
+  return character.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd');
+};
 
 export function foldWithMap(value: string): FoldedText {
   const folded: string[] = [];
