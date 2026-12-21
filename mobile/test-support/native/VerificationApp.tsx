@@ -1,5 +1,6 @@
-import { lazy, Suspense, useState } from 'react';
-import { Button, ScrollView, StyleSheet, Text } from 'react-native';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Button, Linking, ScrollView, StyleSheet, Text } from 'react-native';
+import { runM6SearchStress } from './runM6SearchStress';
 import { runOcrSmoke } from './runOcrSmoke';
 import { runStorageSmoke, verifyStorageRestart } from './runStorageSmoke';
 import { prepareNativeOcrFixtures, runNativeOcrSmoke } from './runNativeOcrSmoke';
@@ -21,6 +22,19 @@ export function VerificationApp() {
   const [documents,setDocuments]=useState(false);
   const [batch,setBatch]=useState(false);
   const [catalog,setCatalog]=useState(false);
+  const stressActive=useRef(false);
+  async function stress(){
+    if(stressActive.current)return;stressActive.current=true;
+    setBusy(true);setResult('Measuring 1000-document / 10MiB synthetic fixture; no OCR engine');
+    try{const r=await runM6SearchStress();setResult(`COMPLETE M6 stress ${r.documents} docs / ${r.ocrTextBytes} bytes; p50 ${r.p50Ms.toFixed(1)}ms p95 ${r.p95Ms.toFixed(1)}ms; compare with the latency target separately`);}
+    catch{setResult('FAIL M6 synthetic search stress');}finally{stressActive.current=false;setBusy(false);}
+  }
+  useEffect(()=>{
+    // The isolated debug entry asserts its package before this host is mounted.
+    function intent(raw:string|null|undefined){if(raw==='smart-study-scanner-verification://m6-stress')void stress();}
+    void Linking.getInitialURL().then(intent);
+    const listener=Linking.addEventListener('url',event=>intent(event.url));return()=>listener.remove();
+  },[]);
   async function run() {
     setBusy(true);
     try {
@@ -110,6 +124,7 @@ export function VerificationApp() {
     <Button title="Run OCR lifecycle and Search checks" disabled={busy} onPress={() => ocrSearch(false)} />
     <Button title="Verify OCR and Search after restart" disabled={busy} onPress={() => ocrSearch(true)} />
     <Button title="Measure local search latency" disabled={busy} onPress={() => latency(false)} />
+    <Button title="Measure M6 synthetic 1000-document search" disabled={busy} onPress={()=>{void stress();}} />
     <Button title="Measure cold query after restart" disabled={busy} onPress={() => latency(true)} />
     <Button title="Run OCR benchmark on pushed corpus" disabled={busy} onPress={benchmark} />
     <Button title="Open Capture failure verification" disabled={busy} onPress={()=>setCapture(true)} />
