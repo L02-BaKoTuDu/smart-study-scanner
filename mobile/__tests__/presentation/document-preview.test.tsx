@@ -13,7 +13,7 @@ function setup() {
 test('Preview reads the saved ID and leases its actual image with honest OCR wording',async()=>{
   const s=setup(); const view=await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} /></SafeAreaProvider>);
   expect(await screen.findByText('Actual saved notes · Uncategorized')).toBeVisible(); expect(s.queries.get).toHaveBeenCalledWith('saved-id'); expect(s.images.lease).toHaveBeenCalledWith(image);
-  expect(screen.getByText('OCR unavailable')).toBeVisible();
+  expect(screen.getByText('OCR queued')).toBeVisible();
   expect(screen.queryByRole('button',{ name:/Copy|Edit details/ })).toBeNull();
   await fireEvent.press(screen.getByRole('button',{ name:'Zoom photo' }));
   expect(screen.getByRole('header',{ name:'Zoom photo' })).toBeVisible();
@@ -32,7 +32,7 @@ test('an existing persisted text outcome stays visible without invoking the unav
   jest.mocked(s.queries.get).mockResolvedValue(ok({ ...result.value,ocrState:'completed',ocrText:'Previously stored synthetic text' }));
   await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} /></SafeAreaProvider>);
   expect(await screen.findByText('Previously stored synthetic text')).toBeVisible();
-  expect(screen.getByText('OCR completed')).toBeVisible(); expect(screen.queryByText('OCR unavailable')).toBeNull();
+  expect(screen.getByText('OCR completed')).toBeVisible(); expect(screen.queryByText('OCR queued')).toBeNull();
 });
 
 test('Preview expands full OCR text and reports clipboard success or failure from the injected port', async () => {
@@ -92,6 +92,6 @@ test('a rejected retry is reported without claiming text will appear',async()=>{
 test('a pending document shows no retry action',async()=>{
   const s=setup();
   await render(<SafeAreaProvider initialMetrics={metrics}><DocumentPreviewScreen {...s} onRetryOcr={jest.fn()} /></SafeAreaProvider>);
-  await screen.findByText('OCR unavailable');
+  await screen.findByText('OCR queued');
   expect(screen.queryByRole('button',{ name:/Retry OCR|Try OCR again/ })).toBeNull();
 });

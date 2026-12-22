@@ -10,7 +10,7 @@ import { PrivateImage } from '../../../shared/ui/PrivateImage';
 import type { ReadableImages } from '../../../shared/ui/ReadableImages';
 import { documentOcrLabel } from './documentOcrLabel';
 
-export function LibraryScreen({ queries,subscribe,images,onAdd,onOpen }: { queries:LibraryQueries; subscribe:(listener:() => void) => () => void; images?:ReadableImages; onAdd?:()=>void; onOpen?:(id:string)=>void }) {
+export function LibraryScreen({ queries,subscribe,images,onAdd,onOpen,onPrivacy }: { queries:LibraryQueries; subscribe:(listener:() => void) => () => void; images?:ReadableImages; onAdd?:()=>void; onOpen?:(id:string)=>void;onPrivacy?:()=>void }) {
   const load=useCallback((after:DocumentCursor | null) => queries.list({ scope:{ kind:'all' },limit:30,after:after ?? undefined }),[queries]);
   const { state,retry,more }=useLibraryPage(load,subscribe);
   const { width,fontScale }=useWindowDimensions(),columns=width<360 || fontScale>1.3 ? 2 : 3;
@@ -22,6 +22,7 @@ export function LibraryScreen({ queries,subscribe,images,onAdd,onOpen }: { queri
     const row=section.data.at(-1); if(row && row.length<columns) row.push(item); else section.data.push([item]);
   }
   return <Screen><View style={styles.heading}><View style={{ flex:1 }}><Text accessibilityRole="header" style={styles.title}>Library</Text><Text style={styles.subtitle}>Photos on this device</Text></View></View>
+    {onPrivacy&&<View style={{paddingHorizontal:16,paddingBottom:8}}><ActionButton label="Privacy & diagnostics" onPress={onPrivacy}/></View>}
     {state.kind==='loading' ? <Feedback title="Loading documents" loading /> : state.kind==='error' ? <Feedback title="Couldn't load documents" retry={retry} />
       : <SectionList sections={sections} maintainVisibleContentPosition={{ minIndexForVisible:0 }} keyExtractor={(row) => row[0].id} contentContainerStyle={styles.list} stickySectionHeadersEnabled={false} renderSectionHeader={({ section })=><Text accessibilityRole="header" style={styles.date}>{section.title}</Text>}
         ListEmptyComponent={<Feedback title="No documents yet" message="Your saved study material will appear here." />}

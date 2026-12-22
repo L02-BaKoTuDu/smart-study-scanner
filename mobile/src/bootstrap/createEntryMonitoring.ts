@@ -19,10 +19,10 @@ export interface EntrySdk {
 }
 const noop: EntryMonitoring=Object.freeze({ telemetry:noopTelemetry,wrapRoot:(component: Root) => component });
 
-export function createEntryMonitoring(policy: MonitoringPolicy, wireVerified: boolean, sdk: EntrySdk): EntryMonitoring {
+export function createEntryMonitoring(policy: MonitoringPolicy, wireVerified: boolean, sdk: EntrySdk, identity?:{release:string;dist:string}): EntryMonitoring {
   if (!policy.enabled || !wireVerified) return noop;
   try {
-    sdk.init({ dsn:policy.dsn,environment:policy.environment,sendDefaultPii:false,
+    sdk.init({ dsn:policy.dsn,environment:policy.environment,...(identity?{release:identity.release,dist:identity.dist}:{}),sendDefaultPii:false,
       enableNative:false,enableNativeNagger:false,sendClientReports:false,
       enableAutoSessionTracking:false,enableAutoPerformanceTracing:false,enableUserInteractionTracing:false,
       enableCaptureFailedRequests:false,enableLogs:true,logsOrigin:'js',enableAutoConsoleLogs:false,

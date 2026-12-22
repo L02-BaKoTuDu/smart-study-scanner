@@ -1,7 +1,7 @@
 /**
- * Bounded engine classification. `placeholder` is the normal pre-integration
- * composition; it is never counted as real recognition, and `fake` never leaves
- * FakeTelemetry. A real engine is added only through a reviewed contract change.
+ * Bounded engine classification. `placeholder` identifies historical M6 evidence;
+ * it is never counted as real recognition, and `fake` never leaves FakeTelemetry.
+ * M7 binds ML Kit through explicit composition without changing event contracts.
  */
 export type Engine = 'mlkit_latin' | 'placeholder' | 'fake';
 export type SaveErrorCode = 'storage_full' | 'storage_unavailable' | 'database_unavailable' | 'image_unreadable' | 'write_conflict' | 'unexpected';

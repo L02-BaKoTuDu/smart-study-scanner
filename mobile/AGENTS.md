@@ -58,15 +58,16 @@ privacy/acceptance gate; a failed mandatory local check prevents local merge.
 
 ## OCR ownership and release boundary
 
-Use [ocr-handoff](tmp/plans/ocr-handoff.md). Maintain existing OcrEngine contract,
-Placeholder normal composition and isolated deterministic Fake tests. This agent
-owns DI/lifecycle/persistence/retry/recovery/Search/telemetry, not the real engine.
-Do not install ML Kit, implement native adapters, select models or benchmark OCR
-accuracy. Preserve historical PR-04 work/evidence without activating or extending
-it. Placeholder reports Unavailable; never fabricate text/no_text/success. No
-production Fake import or public engine toggle. An APK using Placeholder is a
-pre-integration build; full production acceptance waits for external engine and
-all final device/privacy/evaluation/signing gates. Independent app work continues.
+Use [ocr-handoff](tmp/plans/ocr-handoff.md). M7 binding is now explicitly authorized:
+consume the delivered createMlKitOcrModule through the normal public module with
+the same graph-owned image reader. Maintain OcrEngine and isolated deterministic
+Fake tests. This agent owns DI/lifecycle/persistence/retry/recovery/Search/telemetry,
+not new native adapters/models/accuracy research. Do not reinstall ML Kit, select
+models or extend the engine algorithm. Placeholder is historical fixture-only,
+reports Unavailable and must not be in the M7 normal bundle. No production Fake
+import or public engine toggle. M6 evidence remains versioned history. Internal
+M7 APK uses debug signing/Noop until the distinct privacy/evaluation/signing gates
+are actually closed; a working real engine alone is not final acceptance.
 
 ## Load only relevant skills
 

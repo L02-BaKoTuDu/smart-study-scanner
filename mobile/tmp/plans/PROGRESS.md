@@ -1,5 +1,16 @@
 # Progress and handoff
 
+## Active M7 checkpoint
+
+Owner authorized M7 after merge PR#21. Verified origin/main and local base
+`4c3fb76a37d70d46bee7d2ebd70a384f341c16a5` contains M6 `4c9d896`.
+Branch `mobile/m7-final-acceptance`; no stage/commit/push/merge authorized.
+Owner confirms internal integration APK first, final keystore not yet selected;
+actual non-team participants and schedule arranged, study results not supplied.
+Current execution/evidence: [M7 integration](../../docs/m7-integration.md).
+All baseline/current-execution notes below before the M7 checkpoint are historical.
+
+
 Current baseline — 2026-12-19. GitHub main is
 `de2b7a2d09335e52e8a70850af58d1a475f36ce8` (M4 merge PR #19). It contains
 M4 `85ce64d088f9208d6bec063bd7b74e6400e894c9`, M3/M2 follow-up from #18 and
@@ -892,3 +903,82 @@ documentation-only packaging checkpoint; no app tests/builds were rerun.
   proposed workflow still verifies actual message/noCoAuthors before push.
 - Owner approval required for Git delivery under current session instruction;
   owner creates/merges PR. M7 binding not started by this review.
+
+### M7 internal integration checkpoint — current working tree
+
+- Base4c3fb76(PR#21 merge),branchmobile/m7-final-acceptance. Owner chose internal
+  APK first/no final keystore yet;actual participants/schedule arranged,not results.
+- Normal graph consumes createMlKitOcrModule(files),same image leases;engine-neutral
+  worker/public composition excludes Placeholder/Fake from bundle. Ordered shared
+  disposal waits worker/native before Capture/GC/writes/DB;startup failure releases
+  engine. Save/queued/processing labels now describe actual post-Save recognition.
+- Distinct integrated build/install workspace,debug key/Noop/banner;Router/project
+  roots and Metro cache pinned per workspace. Initial native build25m57s was
+  rejected:bundle pointed to old M6 Router context,never installed. New source-map
+  content/hash guard rejects stale source;index.ts dependency-suffix false positive
+  fixed+regression. Final compile/verify1m39s passed,621tasks/40executed/581up-to-date.
+- APK1.0.0-m7.6/code6,100127653bytes,arm64-v8a+x86_64,normal package,min24/
+  target36/compile37,bundled JS/nondebuggable/aligned/signature verified. Stable
+  .verification/m7-input/candidate-v6. SHA7cc576fe208f6757e69bf7697bd5043a3c3d20140fd4e52ff7394f187365797d.
+- Same cert fac61745...1033b9c as M6,internal debug only. MapSHA
+  cdb583a2139c318d7ced037534e03d8233a16905cd00d53a9a8470ef31875eb5.
+  Source122/lock/marker proof match;no dependency/native/model changes.
+- Final full gate:379/379tests,47/47suites,57.177s;typecheck/lint/architecture122/
+  production exit0. Excluded only preexisting scratch bundle.js/labels.mjs from
+  lint. Prior targeted55/56 had Search5s timeout during build+AVD;final idle full
+  rerun passed same case,no timeout/assertion weakening. Initial sandbox JestEPERM
+  resolved via approved execution;not reported as a successful test run.
+- API34 normal standalone SHA6:upgrade5->6 kept2old docs;offline1/0/0 SaveEnglish
+  ->real text/FTS->query12345->correct Preview,Copy,Back-query,restart passed.
+  Retry oldM6BaselineDoc failed->completed;blank fixture real no_text. Batch2
+  English/Vietnamese2/2saved+OCRcompleted,receipt2/2 afterforce-stop,reopened both
+  items;foldedngoai query/snippet preserves accents. Font200% Preview scroll/actions
+  reachable;configuration recreation returned Library,not claimed route retention.
+  Restoredfont1.0,kept6docs(2old+4new),radios unchanged1/0/0,AVDsoftstopped.
+- API33 exactsameSHA6:upgrade5->6 kept5old docs;offline1/0/0 SaveVi->realtext/
+  FTS->ngoai->Preview/Back-query;process restart stillcorrectimage/text/index.
+  OldM6Upgrade4 receipt still2/2/notDone;6docs=5old+1new. Restoredradios0/1/1,
+  fontnull/default unchanged;AVDsoftstopped. No Redmi present/operated this turn.
+- Concrete recognition limitation:fixture KỸ read KÝ;raw engine output retained.
+  Functional checks are not accuracybenchmark/ordinary>=80% acceptance/study.
+- Pending wholeM7:normal/evaluation Sentry audit/receipt,real-engine native hard
+  cases/resource/Catalog-online,physicalARM64,actual>=5nonteam study+improvement/
+  retest,quality disposition,keystore/final exactAPK,remoteCI/studentreview. Noop
+  is deliberate for this internal build,not fulfillment of monitoring requirements.
+- HANDOFF/AGENTS/docs/m7-integration.md/AI_ASSISTANCE updated;private report and
+  participant worksheet in Information. M6 historical artifacts/evidence remain.
+  Index empty,no stage/commit/push/merge;preserve .gitignore/data/private scratch.
+
+### Expanded M7 checkpoint — 2026-12-22
+
+- See docs/m7-monitoring-release.md latest checkpoint. Real Redmi now connected,
+  custodian audit7 clean install after owner manually uninstalled oldM6.
+- Correct app label Smart Study Scanner verified in APK + real permission dialog.
+- Normal integrated Sentry audit7: 3 accepted logs/server3 exact timestamp+message,
+  strict sanitized wire privacy passes; real offline1 log dropped/no crash,
+  refusal/withdraw no new requests. Private evidence Information/m7-audit.
+- Camera bright saved/previewable but default4640x3472 violates16M OCR guard;
+  failed original retained. Camera size selection fix +2unit regressions added.
+  Typecheck +21tests/5suites pass. Audit8 rebuild and full regression in progress.
+- Custodian backup confirmed. Final freeze/API33+34 exactSHA, remaining physical
+  hard cases and improvement retest pending. No stage/commit/push/merge.
+
+### Signed 1.0.0 (9) QA continuation
+
+- Audit8 Redmi retest passed bright/low-light real OCR after camera-size fix.
+  User confirmed flash fired and the text was clearer. Both synthetic Batch
+  items completed; a folded query reopened the correct image after force-stop.
+  Catalog online imported one subject. Raw OCR errors were kept.
+- A synthetic ARM64 OCR run was interrupted by Home and returned to a usable
+  completed Preview. The delete candidate completed before the confirmation UI,
+  so it does not count as an in-flight delete. Current ADB reconnect attempts see
+  the emulator only while Windows identifies Redmi and its ADB interface.
+- Final source checks passed for 126 production source files and 387 tests / 51
+  suites, with the two pre-existing scratch scripts excluded from ESLint.
+- Signed artifact 1.0.0 (9) SHA
+  `7a0978aa1af4ce6d487f53eae4e27973005fe7f5cbad81965dcadac2fb5705c5`.
+  API33 and API34 clean and v8→v9 upgrade all passed offline Search/Preview/restart
+  on isolated AVDs. API34 upgrade preserved a camera fixture and `no_text`. The
+  separate clean run verified Vietnamese OCR Search. The M7 technical checkpoint
+  records the remaining physical in-flight delete gate and USB blocker. No
+  package data reset, Git staging, commit or publication.

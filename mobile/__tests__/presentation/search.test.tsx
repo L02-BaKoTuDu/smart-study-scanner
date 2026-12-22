@@ -48,7 +48,7 @@ test('a saved document with pending OCR is listed by title and opens Preview', a
   await s.view();
   expect(await screen.findByText('Document pending')).toBeVisible();
   // A document without text is still listed; only its OCR wording changes.
-  expect(screen.getByText('Uncategorized · OCR unavailable')).toBeVisible();
+  expect(screen.getByText('Uncategorized · OCR queued')).toBeVisible();
   expect(screen.getByText('Uncategorized · OCR failed')).toBeVisible();
   expect(screen.queryByText('Điện tử công suất')).toBeNull();
   await fireEvent.press(screen.getByRole('button', { name: 'Open Document pending' }));
