@@ -1,0 +1,100 @@
+\documentclass[a4paper,13pt]{article}
+\input{preamble}
+
+% CONTENT OF DOCUMENT %
+\begin{document}
+
+% =========================
+% TRANG BÌA
+% =========================
+\setlength{\parindent}{0.8cm}
+\begin{titlepage}
+\begin{center}
+\textbf{\Large{
+ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH \\
+TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}
+\end{center}
+
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.0cm,height=4.0cm]{hcmut.png}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{c}
+{\centering \textbf{\LARGE BÁO CÁO BÀI TẬP LỚN}}\\
+\\
+\multicolumn{1}{l}{\textbf{{\LARGE \centerline{PHÁT TRIỂN ỨNG DỤNG TRÊN THIẾT BỊ DI ĐỘNG}}}}\\
+~~\\
+\hline
+\\
+\\
+\LARGE \textit{\textbf{Smart Study Scanner: ứng dụng quản lí tài nguyên}}\\[0.25cm]
+\LARGE \textit{\textbf{ ảnh trong học tập tích hợp OCR}}
+\vspace{0.5cm}
+\\
+\\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{table}[h]
+\begin{tabular}{rll}
+\hspace{4cm}
+& \large \textbf{Giảng viên:} & \large ThS.Hoàng Lê Hải Thanh \\[6pt]
+& \large \textbf{Nhóm báo cáo:} & \large \textbf{BaKoTuDu} - L02 \\[6pt]
+& \large \textbf{Thành viên:} & \large Trần Trọng Nghĩa - 2312285 \\[2pt]
+&& \large Nguyễn Lê Nguyên - 2312365 \\[2pt]
+&& \large Lữ Quốc Pháp - 2312365 \\[2pt]
+&& \large Nguyễn Thành Công - 2312365 \\[2pt]
+&& \large Đặng Thành Duy Đan - 2312365 \\[2pt]
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\begin{center}
+{\large Thành phố Hồ Chí Minh, 12/2026}
+\end{center}
+\end{titlepage}
+
+\newpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+% \newpage
+\renewcommand{\listfigurename}{Danh mục hình ảnh}
+\listoffigures
+
+% \newpage
+\renewcommand{\listtablename}{Danh mục bảng}
+\listoftables
+
+
+
+
+
+% =====================================================
+% NỘI DUNG CHÍNH
+% Uncomment từng file khi bắt đầu viết chương tương ứng.
+% =====================================================
+
+\input{section/1_overview}
+\input{section/2_architecture}
+\input{section/3_UX}
+\input{section/4_development}
+\input{section/5_testing_deploy}
+\input{section/6_evaluation}
+\input{section/7_problems}
+\input{section/8_AI_usage}
+
+
+% =========================
+% PHỤ LỤC
+% =========================
+\input{section/9_appendix}
+
+\end{document}
