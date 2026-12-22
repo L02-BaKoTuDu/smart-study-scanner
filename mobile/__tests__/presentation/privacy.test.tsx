@@ -1,21 +1,21 @@
 import {SafeAreaProvider} from 'react-native-safe-area-context';
-import {fireEvent,render,screen} from '@testing-library/react-native';
+import {render,screen} from '@testing-library/react-native';
 import PrivacyRoute from '../../app/privacy';
-import {appMonitoring} from '../../src/bootstrap/monitoring';
 jest.mock('expo-router',()=>({useRouter:()=>({back:jest.fn()})}));
 jest.mock('../../src/bootstrap/monitoring',()=>{
-  const {ConsentMonitoring}=jest.requireActual('../../src/bootstrap/ConsentMonitoring');
-  return{appMonitoring:new ConsentMonitoring({ready:true,start:async()=>({telemetry:{emit:jest.fn()},close:async()=>undefined}),stopRequests:jest.fn()}),monitoringAuditEnabled:false,flushMonitoringAudit:jest.fn()};
+ const state={enabled:true,ready:true,busy:false,error:false};
+ return {appMonitoring:{subscribe:()=>()=>undefined,getSnapshot:()=>state},
+ monitoringAuditEnabled:false,flushMonitoringAudit:jest.fn()};
 });
-test('session privacy defaults off, explains data exclusions, permits opt-in and immediate withdrawal',async()=>{
- await appMonitoring.setConsent(false);
+
+test('privacy informs users of automatic diagnostics without opt-in or withdrawal controls',async()=>{
  await render(<SafeAreaProvider initialMetrics={{frame:{x:0,y:0,width:400,height:800},insets:{top:24,bottom:24,left:0,right:0}}}><PrivacyRoute/></SafeAreaProvider>);
- expect(screen.getByText('Diagnostics off')).toBeVisible();
+ expect(screen.getByText('Technical diagnostics active')).toBeVisible();
  expect(screen.getByRole('button',{name:'Back to Settings'})).toBeVisible();
  expect(screen.getByText(/Photos, recognized text, titles, search terms and file paths are excluded/)).toBeVisible();
+ expect(screen.getByText(/Diagnostics cannot be switched off/)).toBeVisible();
+ expect(screen.queryByRole('button',{name:'Allow diagnostics this session'})).toBeNull();
+ expect(screen.queryByRole('button',{name:'Withdraw consent'})).toBeNull();
+ expect(screen.queryByRole('button',{name:'Keep diagnostics off'})).toBeNull();
  expect(screen.queryByRole('button',{name:'Audit checkpoint'})).toBeNull();
- await fireEvent.press(screen.getByRole('button',{name:'Allow diagnostics this session'}));
- expect(await screen.findByText('Diagnostics on for this session')).toBeVisible();
- await fireEvent.press(screen.getByRole('button',{name:'Withdraw consent'}));
- expect(await screen.findByText('Diagnostics off')).toBeVisible();
 });

@@ -97,6 +97,11 @@ the user's task, deployment, signing changes or other out-of-scope operations.
 
 ## Verification, privacy and integrity
 
+Owner-approved v11 evaluation releases start manual technical diagnostics
+automatically; Settings contains read-only Privacy information, not a consent
+toggle. Keep test/Fake builds disabled and all payload allowlists/exclusions.
+See docs/v11-diagnostics-release.md; v7–v10 consent evidence is historical.
+
 Use [VERIFICATION](tmp/plans/VERIFICATION.md) for exact profiles/build/device/gates;
 phase plans supply scenarios. Docs changes get document checks, not app rebuilds.
 Keep real vs mocked, historical vs current, candidate vs final and Placeholder vs

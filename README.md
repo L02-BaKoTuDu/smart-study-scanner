@@ -11,11 +11,11 @@ backend của nhóm khi có mạng.
 
 ## Tải và cài ứng dụng
 
-**[Tải APK 1.0.0 (10)](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/download/v1.0.0-build.10/Smart-Study-Scanner-1.0.0-10.apk)**
-· [GitHub Release và checksum](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/tag/v1.0.0-build.10)
+**[Tải APK 1.0.0 (11)](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/download/v1.0.0-build.11/Smart-Study-Scanner-1.0.0-11.apk)**
+· [GitHub Release và checksum](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/tag/v1.0.0-build.11)
 
 1. Dùng thiết bị **Android 13 trở lên** có ABI ARM64, hoặc emulator x86_64.
-2. Tải `Smart-Study-Scanner-1.0.0-10.apk` từ Release, mở file và cho phép cài từ
+2. Tải `Smart-Study-Scanner-1.0.0-11.apk` từ Release, mở file và cho phép cài từ
    nguồn tải nếu Android yêu cầu.
 3. Mở **Smart Study Scanner**, tạo môn học hoặc dùng Uncategorized.
 4. Chụp/chọn ảnh → Review → đặt tên/chọn môn → Save. Đợi trạng thái OCR hoàn tất,
@@ -30,11 +30,11 @@ Gallery. Nếu nâng cấp báo certificate mismatch, dừng và liên hệ nhó
 
 | Thông tin APK | Giá trị |
 | --- | --- |
-| Version / versionCode | `1.0.0` / `10` |
+| Version / versionCode | `1.0.0` / `11` |
 | Tên / package | `Smart Study Scanner` / `com.smartstudyscanner.mobile` |
 | ABI | `arm64-v8a`, `x86_64` |
-| Dung lượng | 100.616.417 byte |
-| APK SHA-256 | `57b297a65d1b425e996b020843c83ecdbee31849114d55f79c3f31d2b90c6025` |
+| Dung lượng | 100.616.937 byte |
+| APK SHA-256 | `56737c62c059ab9cfeef55b554129803ee15997a360120bfcc5e0a9c226cf4f9` |
 
 
 ## Setup để phát triển
@@ -72,7 +72,7 @@ Catalog đã deploy.
 | Dữ liệu local | Expo SQLite/FTS, private image files và lease |
 | OCR / capture | Google ML Kit Latin bundled, Expo Camera, ImagePicker, ImageManipulator |
 | Backend | Node.js 22, Express/TypeScript, MongoDB Atlas, Zod, Swagger/OpenAPI |
-| Monitoring | Sentry manual JS logs với session consent và allowlist |
+| Monitoring | Sentry manual JS logs với allowlist; tự bật từ release v11 |
 | Test / automation | Jest, React Native Testing Library, GitHub Actions, hồ sơ kiểm Android |
 
 ## Cấu trúc và tài liệu

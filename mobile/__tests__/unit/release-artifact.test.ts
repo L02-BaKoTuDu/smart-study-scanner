@@ -6,6 +6,9 @@ test('release verifier rejects debug cert, wrong name, incomplete/final claims; 
  const script=`import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {readReleaseCustody,validateReleaseEvidence} from ${JSON.stringify(module)};
  const cert='a'.repeat(64),good={package:'com.smartstudyscanner.mobile',launcherActivity:'com.smartstudyscanner.mobile.MainActivity',applicationLabel:'Smart Study Scanner',stage:'release-candidate',engine:'google-mlkit-latin',monitoring:'session-opt-in',signing:'custodian-release',certificateSha256:cert,bundledJs:true,debuggable:false,aligned:true,signatureVerified:true,sourceMapVerified:true,finalProductionAccepted:false,versionName:'1.0.0',versionCode:9,minSdk:24,targetSdk:36,abis:['arm64-v8a','x86_64']};
  assert.deepEqual(validateReleaseEvidence(good,cert),[]);
+ assert.deepEqual(validateReleaseEvidence({...good,versionCode:11,monitoring:'always-on'},cert),[]);
+ assert(validateReleaseEvidence({...good,versionCode:11},cert).length);
+ assert(validateReleaseEvidence({...good,monitoring:'always-on'},cert).length);
  for(const changed of [{applicationLabel:'Smart Scanner'},{certificateSha256:'b'.repeat(64)},{signing:'android-debug-internal-only'},{debuggable:true},{bundledJs:false},{finalProductionAccepted:true},{sourceMapVerified:false},{abis:['x86_64']},{versionCode:7}])assert(validateReleaseEvidence({...good,...changed},cert).length);
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'m7-release-')),repo=path.join(dir,'repo');fs.mkdirSync(repo);
  try{

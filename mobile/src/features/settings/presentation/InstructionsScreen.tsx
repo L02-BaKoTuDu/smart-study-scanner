@@ -9,7 +9,7 @@ const sections=[
   ['3. Wait for offline OCR','Recognition starts after saving. Keep the app open for progress; interrupted work can recover when you return. Photos remain viewable while OCR is pending or failed. Use Retry when offered. A blank image may have no text.'],
   ['4. Find and organize','Search matches titles and recognized text. Combine keywords, choose a subject or date filter, then open a result. In Subjects, open a subject to find its documents. Preview offers document actions such as rename, move and delete.'],
   ['5. Read, zoom and copy','Open Preview to view the saved photo and OCR text. Open the image viewer to pinch to zoom and drag. Copy recognized text when available. Check names, numbers and Vietnamese accents against the photo: OCR can make mistakes.'],
-  ['6. Catalog and diagnostics','Catalog needs an internet connection to load shared subject suggestions. In Settings → Privacy & diagnostics, you may allow technical diagnostics for this session or withdraw consent. Diagnostics start off when the app process starts.'],
+  ['6. Catalog and diagnostics','Catalog needs an internet connection to load shared subject suggestions. Technical diagnostics start automatically when the app opens. Settings → Privacy information explains the data collected. Photos, recognized text, titles, search terms and file paths are excluded. Offline logs may be dropped.'],
   ['7. Keep your study material safe','This version stores documents on this device. Uninstalling the app or clearing app storage can remove them. Cloud Sync & Integrations are planned for the next phase; the switches remain off and do not export or upload notes.'],
 ] as const;
 

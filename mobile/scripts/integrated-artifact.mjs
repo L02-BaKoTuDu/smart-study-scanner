@@ -36,11 +36,11 @@ export function matchesIntegratedBuild(proof, actual) {
 export function validateIntegratedEvidence(e) {
   const errors=[];
   if(e.applicationLabel!=='Smart Study Scanner')errors.push('Android application label must be Smart Study Scanner');
-  if(e.package!=='com.smartstudyscanner.mobile'||e.launcherActivity!==e.package+'.MainActivity'||e.stage!=='integration'||e.engine!=='google-mlkit-latin'||!(e.monitoring==='noop'||(e.versionCode>=7&&e.monitoring==='session-opt-in')))errors.push('Wrong integration identity/composition');
+  if(e.package!=='com.smartstudyscanner.mobile'||e.launcherActivity!==e.package+'.MainActivity'||e.stage!=='integration'||e.engine!=='google-mlkit-latin'||!(e.monitoring==='noop'||(e.versionCode>=7&&e.monitoring===(e.versionCode>=11?'always-on':'session-opt-in'))))errors.push('Wrong integration identity/composition');
   if(!e.bundledJs||e.debuggable||!e.signatureVerified||!e.aligned||!/^[a-f0-9]{64}$/i.test(e.certificateSha256||''))errors.push('Standalone artifact checks incomplete');
   if(!Array.isArray(e.abis)||!e.abis.length||new Set(e.abis).size!==e.abis.length||e.abis.some(a=>!['x86_64','arm64-v8a'].includes(a)))errors.push('Unsupported ABI');
   if(!Number.isSafeInteger(e.versionCode)||e.versionCode<6||e.versionName!=='1.0.0-m7.'+e.versionCode)errors.push('Integration version missing');
-  if(!e.sourceMapVerified||e.finalProductionAccepted!==false||!(e.signing==='android-debug-internal-only'||(e.versionCode>=7&&e.monitoring==='session-opt-in'&&e.signing==='custodian-audit')))errors.push('Internal/final distinction missing');
+  if(!e.sourceMapVerified||e.finalProductionAccepted!==false||!(e.signing==='android-debug-internal-only'||(e.versionCode>=7&&e.monitoring===(e.versionCode>=11?'always-on':'session-opt-in')&&e.signing==='custodian-audit')))errors.push('Internal/final distinction missing');
   if(!Number.isInteger(e.minSdk)||e.minSdk>33||!Number.isInteger(e.targetSdk)||e.targetSdk<33)errors.push('Invalid SDK metadata');
   return errors;
 }
