@@ -9,7 +9,7 @@ import { colors,type } from '../src/shared/theme/tokens';
 export default function PrivacyRoute(){
   const state=useSyncExternalStore(appMonitoring.subscribe,appMonitoring.getSnapshot,appMonitoring.getSnapshot),router=useRouter();
   return <Screen><ScrollView contentContainerStyle={s.content}>
-    <ActionButton label="Back to Library" onPress={()=>router.back()}/>
+    <ActionButton label="Back to Settings" onPress={()=>router.back()}/>
     <Text accessibilityRole="header" style={s.heading}>Privacy & diagnostics</Text>
     <Text style={s.body}>Scanning and search work offline whether diagnostics are on or off.</Text>
     <Text style={s.body}>With your permission, this session sends technical event names, outcomes, durations and counts to our Sentry project. Photos, recognized text, titles, search terms and file paths are excluded.</Text>

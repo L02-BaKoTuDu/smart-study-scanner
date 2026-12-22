@@ -1,6 +1,7 @@
 /** @type {import('expo/config').ExpoConfig} */
 const config = {
   name: 'Smart Study Scanner',
+  icon: './assets/brand/app-logo.png',
   slug: 'smart-study-scanner',
   version: '1.0.0',
   scheme: 'smart-study-scanner',
@@ -8,6 +9,7 @@ const config = {
   userInterfaceStyle: 'light',
   platforms: ['android'],
   android: {
+    adaptiveIcon: { foregroundImage: './assets/brand/app-logo.png', backgroundColor: '#f1f5f9' },
     package: 'com.smartstudyscanner.mobile',
     versionCode: 1,
     allowBackup: false,

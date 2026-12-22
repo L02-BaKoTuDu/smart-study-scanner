@@ -4,7 +4,9 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 export function installInternalApk(integrated=false){
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),workspace=path.join(root,'.verification',integrated?'integrated':'candidate');
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),workspace=path.resolve(process.env.SCANNER_BUILD_WORKSPACE||path.join(root,'.verification',integrated?'integrated':'candidate'));
+const workspaceRelative=path.relative(path.join(root,'.verification'),workspace);
+if(!workspaceRelative||workspaceRelative.startsWith('..')||path.isAbsolute(workspaceRelative))throw new Error('Install workspace must be inside .verification');
 const serial=process.argv[2],pkg='com.smartstudyscanner.mobile';
 if(!/^[A-Za-z0-9-]{4,80}$/.test(serial||''))throw new Error('Supply one explicit USB/emulator serial from adb devices');
 const sdk=process.env.ANDROID_HOME||process.env.ANDROID_SDK_ROOT,adb=path.join(sdk,'platform-tools','adb.exe');

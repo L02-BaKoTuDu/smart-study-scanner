@@ -30,7 +30,9 @@ export function validateCandidateSources(sources){
 }
 export function buildInternalApk(integrated=false) {
 let profile='internal';
-const workspace=path.join(root,'.verification',integrated?'integrated':'candidate');
+const workspace=path.resolve(process.env.SCANNER_BUILD_WORKSPACE||path.join(root,'.verification',integrated?'integrated':'candidate'));
+const workspaceRelative=path.relative(path.join(root,'.verification'),workspace);
+if(!workspaceRelative||workspaceRelative.startsWith('..')||path.isAbsolute(workspaceRelative))throw new Error('Build workspace must be inside .verification');
 function exec(command,args,cwd=workspace,capture=false){
   const r=spawnSync(command,args,{cwd,env:buildEnvironment(),encoding:'utf8',stdio:capture?'pipe':'inherit',maxBuffer:32*1024*1024});
   if(r.error||r.status!==0)throw new Error('Candidate command failed: '+path.basename(command));
@@ -55,7 +57,8 @@ function owned(){
   return marker;
 }
 function shortAppPaths(android){
-  const staging=path.resolve(root,'..','tmp',integrated?'c7':'c6'),marker=path.join(staging,'candidate-owner.json');
+  const stagingName=(integrated?'c7':'c6')+(process.env.SCANNER_BUILD_WORKSPACE?'-'+createHash('sha256').update(workspace).digest('hex').slice(0,8):'');
+  const staging=path.resolve(root,'..','tmp',stagingName),marker=path.join(staging,'candidate-owner.json');
   if(fs.existsSync(staging)){
     if(fs.realpathSync(staging)!==staging)throw new Error('Unexpected staging link');
     if(!fs.existsSync(marker)||JSON.parse(fs.readFileSync(marker,'utf8')).workspace!==workspace)throw new Error('Unowned candidate CMake staging');
@@ -77,7 +80,7 @@ function prepare(versionCode,abi){
   fs.writeFileSync(path.join(workspace,'package.json'),JSON.stringify(pkg,null,2)+'\n');
   const versionName=profile==='release'?'1.0.0':(integrated?'1.0.0-m7.':'1.0.0-m6.')+versionCode;
   fs.writeFileSync(path.join(workspace,'app.config.js'),`const base=require(${JSON.stringify(path.join(root,'app.config.js'))});\nmodule.exports={...base,name:${JSON.stringify('Smart Study Scanner')},version:${JSON.stringify(versionName)},\nandroid:{...base.android,package:${JSON.stringify(candidatePackage)},versionCode:${versionCode}},\nplugins:(base.plugins||[]).filter(p=>(Array.isArray(p)?p[0]:p)!=='@sentry/react-native/expo'),\nextra:{automatedBuild:false,releaseStage:${JSON.stringify(profile==='release'?'release-candidate':integrated?'integration':'pre-integration')},ocrEngine:${JSON.stringify(integrated?'google-mlkit-latin':'placeholder-unavailable')},monitoring:${JSON.stringify(profile!=='internal'?'session-opt-in':'noop')},monitoringReviewed:${profile!=='internal'},monitoringAudit:${profile.startsWith('audit')}}};\n`);
-  fs.writeFileSync(path.join(workspace,'metro.config.js'),`const path=require('node:path');\nconst {getDefaultConfig}=require('expo/metro-config');\nconst c=getDefaultConfig(__dirname);\nc.maxWorkers=2;\nc.projectRoot=__dirname;\nc.cacheVersion="scanner-workspace-v1:"+__dirname;\nc.watchFolders.push(path.resolve(__dirname,'../..','node_modules'));\nc.resolver.blockList=[/[\\\\/]android[\\\\/](?:.*[\\\\/])?(?:build|\\.cxx|\\.gradle)[\\\\/]/];\nmodule.exports=c;\n`);
+  fs.writeFileSync(path.join(workspace,'metro.config.js'),`const path=require('node:path');\nconst {getDefaultConfig}=require('expo/metro-config');\nconst c=getDefaultConfig(__dirname);\nc.maxWorkers=2;\nc.projectRoot=__dirname;\nc.cacheVersion="scanner-workspace-v1:"+__dirname;\nc.watchFolders.push(${JSON.stringify(path.join(root,'node_modules'))});\nc.resolver.blockList=[/[\\\\/]android[\\\\/](?:.*[\\\\/])?(?:build|\\.cxx|\\.gradle)[\\\\/]/];\nmodule.exports=c;\n`);
   const files=[];
   function collect(dir){for(const item of fs.readdirSync(path.join(workspace,dir),{withFileTypes:true})){const rel=path.join(dir,item.name);if(item.isDirectory())collect(rel);else if(/\.[jt]sx?$/.test(item.name))files.push({path:rel.replaceAll('\\','/'),sha256:digest(path.join(workspace,rel))});}}
   for(const dir of ['src','app'])collect(dir);
@@ -88,7 +91,10 @@ function prepare(versionCode,abi){
   fs.writeFileSync(path.join(workspace,'candidate-owner.json'),JSON.stringify(marker,null,2));return marker;
 }
 function cloneNative(marker){
-  const seed=path.join(root,'.verification','app'),owner=JSON.parse(fs.readFileSync(path.join(seed,'verification-owner.json'),'utf8'));
+  const seed=path.resolve(process.env.SCANNER_NATIVE_SEED_WORKSPACE||path.join(root,'.verification','app'));
+  const seedRelative=path.relative(path.join(root,'.verification'),seed);
+  if(!seedRelative||seedRelative.startsWith('..')||path.isAbsolute(seedRelative))throw new Error('Native seed must be inside .verification');
+  const owner=JSON.parse(fs.readFileSync(path.join(seed,'verification-owner.json'),'utf8'));
   if(owner.sourceRoot!==root||owner.builtFingerprint!==marker.nativeFingerprint)throw new Error('Compatible owned native seed required');
   const target=path.resolve(workspace,'android');owned();
   if(path.dirname(target)!==workspace)throw new Error('Unsafe native target');
