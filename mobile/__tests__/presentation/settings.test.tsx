@@ -11,7 +11,7 @@ const metrics={frame:{x:0,y:0,width:400,height:800},insets:{top:24,bottom:24,lef
 test('Settings opens privacy and instructions through the real route callbacks',async()=>{
   await render(<SafeAreaProvider initialMetrics={metrics}><SettingsRoute/></SafeAreaProvider>);
   expect(screen.getByText('Smart Study Scanner')).toBeVisible();
-  await fireEvent.press(screen.getByRole('button',{name:'Privacy & diagnostics'}));
+  await fireEvent.press(screen.getByRole('button',{name:'Privacy information'}));
   expect(mockPush).toHaveBeenLastCalledWith('/privacy');
   await fireEvent.press(screen.getByRole('button',{name:'Instructions for use'}));
   expect(mockPush).toHaveBeenLastCalledWith('/instructions');

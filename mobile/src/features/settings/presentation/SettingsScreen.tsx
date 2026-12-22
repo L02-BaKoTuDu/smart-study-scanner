@@ -15,8 +15,8 @@ export function SettingsScreen({onPrivacy,onInstructions}:{onPrivacy:()=>void;on
     <Text accessibilityRole="header" style={s.title}>Settings</Text>
     <View style={s.brand}><Image source={logo} style={s.logo} contentFit="contain" accessible={false}/><Text style={s.brandName}>Smart Study Scanner</Text></View>
     <Text accessibilityRole="header" style={s.section}>Privacy & help</Text>
-    <ActionButton label="Privacy & diagnostics" onPress={onPrivacy}/>
-    <Text style={s.body}>Manage optional diagnostics for this session. Your photos and recognized text stay on this device.</Text>
+    <ActionButton label="Privacy information" onPress={onPrivacy}/>
+    <Text style={s.body}>Technical diagnostics start automatically to help evaluate reliability. Your photos and recognized text stay on this device.</Text>
     <ActionButton label="Instructions for use" onPress={onInstructions}/>
     <Text accessibilityRole="header" style={s.section}>Cloud Sync & Integrations</Text>
     <Text style={s.body}>Coming in the next phase. Both integrations are off; no notes or recognized text are sent to these services.</Text>

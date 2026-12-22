@@ -4,7 +4,7 @@ import { noopTelemetry } from '../core/infrastructure/monitoring/NoopTelemetry';
 type Port={telemetry:Telemetry;close:()=>Promise<unknown>};
 export type ConsentState={readonly consent:boolean;readonly enabled:boolean;readonly busy:boolean;readonly error:boolean;readonly ready:boolean};
 
-/** Session consent: no SDK initialization before explicit opt-in, no persisted queue. */
+/** Delivery lifetime gate. Legacy builds use opt-in; approved v11 builds start automatically. */
 export class ConsentMonitoring {
   private state:ConsentState;
   private port:Port|null=null;
@@ -15,6 +15,10 @@ export class ConsentMonitoring {
     this.state=Object.freeze({consent:false,enabled:false,busy:false,error:false,ready:options.ready});
   }
   getSnapshot=()=>this.state;
+  /** Build-owned activation; unavailable/test targets never initialize a client. */
+  async startAutomatically(approved:boolean):Promise<void>{
+    if(approved&&this.state.ready)await this.setConsent(true);
+  }
   subscribe=(listener:()=>void)=>{this.listeners.add(listener);return()=>{this.listeners.delete(listener);};};
   private update(state:ConsentState){this.state=Object.freeze(state);try{this.options.changed?.(this.state);}catch{/* Audit is optional. */}for(const listener of this.listeners){try{listener();}catch{/* Isolated view. */}}}
   async setConsent(consent:boolean):Promise<void>{

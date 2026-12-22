@@ -1,7 +1,7 @@
 # AI Usage and Contribution Statement
 
 **Smart Study Scanner — CO3043, nhóm L02_BaKoTuDu.** Khai báo áp dụng cho mã
-nguồn và tài liệu trong repository đến phiên bản v10, theo khung L0–L3 của môn học.
+nguồn và tài liệu trong repository đến phiên bản v11, theo khung L0–L3 của môn học.
 
 ## 1. Công cụ và mức sử dụng
 
@@ -37,3 +37,7 @@ trên một số ảnh được ghi nhận nguyên trạng trong kết quả ki�
 
 Nhóm chịu trách nhiệm hoàn toàn về tính đúng đắn, chất lượng và khả năng giải
 thích các quyết định kỹ thuật của sản phẩm cuối.
+
+Bổ sung v11: Codex hỗ trợ sửa luồng diagnostics tự bật, thông tin privacy, test
+và script phát hành (L3); nhóm quyết định chính sách thu thập phục vụ đánh giá.
+Kết quả kiểm v10 ở trên giữ nguyên phạm vi, gate v11 ghi tại `mobile/docs/v11-diagnostics-release.md`.

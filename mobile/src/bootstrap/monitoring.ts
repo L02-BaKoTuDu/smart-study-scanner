@@ -71,3 +71,5 @@ export async function flushMonitoringAudit(){
   audit({kind:'checkpoint',...appMonitoring.getSnapshot(),attempted,received,dropped,flushed});
 }
 audit({kind:'startup',...appMonitoring.getSnapshot(),attempted,received,dropped});
+// v11 evaluation policy approved by the team. Automated/Fake builds have no target.
+void appMonitoring.startAutomatically(!!target&&config?.extra?.monitoring==='always-on');
