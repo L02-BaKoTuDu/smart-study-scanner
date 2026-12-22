@@ -6,7 +6,7 @@ export function documentOcrLabel(state: DocumentDetail['ocrState']) {
     case 'completed': return 'OCR completed';
     case 'no_text': return 'No text found';
     case 'failed': return 'OCR failed';
-    case 'processing': return 'OCR pending recovery';
-    default: return 'OCR unavailable';
+    case 'processing': return 'Recognizing text';
+    default: return 'OCR queued';
   }
 }

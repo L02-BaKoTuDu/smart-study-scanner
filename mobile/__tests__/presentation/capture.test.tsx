@@ -40,6 +40,9 @@ test('Gallery review/save uses real session, no Camera request, delayed title va
 });
 test('create subject selects the returned subject and preserves title before durable Save',async()=>{
   const s=setup(); await openSave(s);
+  expect(screen.getByText('OCR runs after saving')).toBeVisible();
+  expect(screen.queryByText('OCR unavailable')).toBeNull();
+  expect(s.commands.save).not.toHaveBeenCalled();
   await fireEvent.changeText(screen.getByLabelText('Document title'),'Keep this title');
   await fireEvent.press(screen.getByRole('button',{ name:'+ Create subject' }));
   await fireEvent.changeText(screen.getByLabelText('Subject name'),'Geometry');

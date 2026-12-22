@@ -3,16 +3,17 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),workspace=path.join(root,'.verification','candidate');
+export function installInternalApk(integrated=false){
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),workspace=path.join(root,'.verification',integrated?'integrated':'candidate');
 const serial=process.argv[2],pkg='com.smartstudyscanner.mobile';
 if(!/^[A-Za-z0-9-]{4,80}$/.test(serial||''))throw new Error('Supply one explicit USB/emulator serial from adb devices');
 const sdk=process.env.ANDROID_HOME||process.env.ANDROID_SDK_ROOT,adb=path.join(sdk,'platform-tools','adb.exe');
 function call(command,args,timeout=120000){const result=spawnSync(command,args,{encoding:'utf8',maxBuffer:8*1024*1024,timeout});if(result.status!==0)throw new Error('Device command failed; no uninstall attempted');return result.stdout;}
 const shell=(...args)=>call(adb,['-s',serial,'shell',...args]);
 if(shell('getprop','sys.boot_completed').trim()!=='1')throw new Error('Device boot is incomplete; wait before installing. Existing data was not changed.');
-const verify=spawnSync(process.execPath,[path.join(root,'scripts','build-candidate.mjs'),'--verify'],{stdio:'inherit',cwd:root});
+const verify=spawnSync(process.execPath,[path.join(root,'scripts',integrated?'build-integrated.mjs':'build-candidate.mjs'),'--verify'],{stdio:'inherit',cwd:root});
 if(verify.status!==0)throw new Error('Candidate verification failed');
-const artifact=JSON.parse(fs.readFileSync(path.join(workspace,'candidate-artifact.json'),'utf8'));
+const artifact=JSON.parse(fs.readFileSync(path.join(workspace,integrated?'integrated-artifact.json':'candidate-artifact.json'),'utf8'));
 const apk=path.join(workspace,'android','app','build','outputs','apk','release','app-release.apk');
 if(createHash('sha256').update(fs.readFileSync(apk)).digest('hex')!==artifact.apkSha256)throw new Error('APK changed');
 const api=Number(shell('getprop','ro.build.version.sdk').trim()),abis=shell('getprop','ro.product.cpu.abilist').trim().split(',');
@@ -36,3 +37,6 @@ fs.writeFileSync(path.join(workspace,'install-'+serial+'.json'),JSON.stringify({
 const launch=shell('am','start','-W','-n',pkg+'/.MainActivity');
 if(!/Status:\s*ok/.test(launch))throw new Error('Installed candidate launcher did not start; keep data and inspect device');
 console.log(launch);
+
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))installInternalApk();

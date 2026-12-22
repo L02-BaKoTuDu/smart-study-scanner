@@ -13,3 +13,11 @@ test('pre-integration build clearly reports unavailable OCR while retaining loca
  expect(screen.getByText('PRE-INTEGRATION / OCR UNAVAILABLE')).toBeVisible();
  expect(screen.getByText(/saved images and title search/)).toBeVisible();
 });
+
+test('integration build distinguishes real OCR from pending final acceptance',async()=>{
+ Constants.expoConfig!.extra!.releaseStage='integration';
+ await render(<SafeAreaProvider initialMetrics={{frame:{x:0,y:0,width:400,height:800},insets:{top:24,bottom:24,left:0,right:0}}}><CandidateNotice/></SafeAreaProvider>);
+ expect(screen.getByText('INTEGRATION / ML KIT OCR')).toBeVisible();
+ expect(screen.getByText(/monitoring off.*final acceptance pending/)).toBeVisible();
+ expect(screen.queryByText(/OCR UNAVAILABLE/)).toBeNull();
+});

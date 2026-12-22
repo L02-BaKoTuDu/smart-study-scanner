@@ -8,7 +8,9 @@ import type { Telemetry } from '../core/contracts/telemetry';
 import { monotonicClock } from '../core/infrastructure/monitoring/monotonicClock';
 import type { ReadableImages } from '../shared/ui/ReadableImages';
 import { err, ok } from '../core/contracts/result';
-import { createOcrModule, createOcrWorker } from '../features/ocr/module';
+import { createOcrWorker, createMlKitOcrModule } from '../features/ocr/module';
+import type { OcrEngine } from '../features/ocr';
+import { applicationDisposer } from './disposeApplication';
 import { createCaptureModule } from '../features/capture/module';
 import { createSearchModule } from '../features/search/module';
 import { createCatalogModule } from '../features/remote-catalog/module';
@@ -28,7 +30,7 @@ export type ApplicationGraph = {
   readonly monotonic: typeof monotonicClock;
   readonly images: ReadableImages;
   readonly copyText: typeof copyOcrText;
-  readonly ocr: ReturnType<typeof createOcrModule>;
+  readonly ocr: { readonly engine: OcrEngine };
   /** Explicit user Retry for one document; injected into Preview by the shell. */
   readonly retryOcr: OcrRetry;
   readonly capture: ReturnType<typeof createCaptureModule>;
@@ -41,10 +43,15 @@ export async function createApplication(telemetry: Telemetry): Promise<Applicati
   let stopWorker: (() => Promise<void>) | undefined;
   let stopLifecycle: (() => void) | undefined;
   let stopCapture: (() => Promise<void>) | undefined;
+  let stopEngine: (() => Promise<void>) | undefined;
   try {
     const files=new PrivateImageFiles(randomIds);
     const library=createLibraryModule({ database:opened.value,writes,files,now:Date.now,ids:randomIds,telemetry });
-    const ocr=createOcrModule(),capture=createCaptureModule({ files,commands:library.commands,ids:randomIds,now:Date.now,database:opened.value,writes });
+    // Use the same graph-owned reader: native recognition keeps its stored-image
+    // lease until it settles; deletion/GC cannot remove the active input.
+    const ocr=createMlKitOcrModule(files);
+    stopEngine=() => ocr.dispose();
+    const capture=createCaptureModule({ files,commands:library.commands,ids:randomIds,now:Date.now,database:opened.value,writes });
     stopCapture = () => capture.dispose();
     await capture.batch.open(null);
     const catalog=createCatalogModule({baseUrl:process.env.EXPO_PUBLIC_API_BASE_URL || 'https://smart-study-scanner.onrender.com',importer:library.importer,telemetry});
@@ -61,21 +68,21 @@ export async function createApplication(telemetry: Telemetry): Promise<Applicati
     stopLifecycle = () => { lifecycle.remove(); unsubscribeGc(); };
     await worker.runner.start({ initiallyActive: AppState.currentState==='active' || AppState.currentState===null });
     collect();
-    let disposed=false;
+    const dispose=applicationDisposer([
+      () => stopLifecycle?.(), () => worker.runner.stop(), () => ocr.dispose(),
+      () => capture.dispose(), () => library.management.collect(), () => writes.idle(), () => opened.value.close(),
+    ]);
     const images: ReadableImages={ async lease(image) { try { const lease=await files.lease(image); return ok({ uri:lease.uri,release:() => { lease.release(); capture.cleanup(); } }); } catch { return err({ code:'FileUnavailable' }); } } };
     return Object.freeze({ library:{ commands:library.commands, queries:library.queries, management:library.management, subjects:library.subjects,
       subjectQueries:library.subjectQueries, subscribe:library.subscribe },
     catalog, search, telemetry, monotonic:monotonicClock, images, copyText:copyOcrText, ocr, retryOcr:library.ocrWork.requeue.bind(library.ocrWork), capture,
-    async dispose() {
-      if (disposed) return; disposed=true;
-      stopLifecycle?.();
-      await worker.runner.stop(); await capture.dispose(); await library.management.collect(); await writes.idle(); await opened.value.close();
-    } });
+    dispose });
   } catch {
     // Dispose every already-created resource before rethrowing the safe startup failure.
     // The original error is deliberately not attached: its message may contain a private path.
     stopLifecycle?.();
     try { await stopWorker?.(); } catch { /* Keep the original failure. */ }
+    try { await stopEngine?.(); } catch { /* Keep the original failure. */ }
     try { await stopCapture?.(); } catch { /* Keep the original failure. */ }
     try { await writes.idle(); } catch { /* Keep the original failure. */ }
     try { await opened.value.close(); } catch { /* Keep the original failure. */ }

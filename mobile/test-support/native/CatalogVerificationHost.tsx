@@ -13,7 +13,8 @@ import { SubjectsScreen,SubjectDocumentsScreen,DocumentPreviewScreen } from '../
 import { createCatalogModule } from '../../src/features/remote-catalog/module';
 import { CatalogScreen } from '../../src/features/remote-catalog/ui';
 import type { CatalogError } from '../../src/features/remote-catalog';
-import { createOcrModule,createOcrWorker } from '../../src/features/ocr/module';
+import { createOcrWorker } from '../../src/features/ocr/worker-module';
+import { createOcrModule } from '../../src/features/ocr/placeholder-module';
 import { FakeTelemetry } from '../monitoring/FakeTelemetry';
 import { storagePng } from './storageFixture';
 function value<T>(result:Result<T,unknown>){if(!result.ok)throw new Error('Catalog verification unavailable');return result.value;}
