@@ -65,4 +65,4 @@ PR's exact head; its actual result is tracked in the PR, not inferred here.
 The task owner separately approved H-TEST and H-DATA; see
 [implementation decisions](implementation-decisions.md). Those approvals are not
 independent student review or native verification. AI contribution is disclosed
-in [AI_ASSISTANCE.md](../AI_ASSISTANCE.md).
+in [AI_ASSISTANCE.md](../../AI_ASSISTANCE.md).

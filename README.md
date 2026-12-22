@@ -94,7 +94,7 @@ Catalog đã deploy.
 - [Hướng dẫn kiểm API](docs/06-api-testing-guide.md)
 - [GitHub Project](https://github.com/orgs/L02-BaKoTuDu/projects/1)
 - [Checklist Redmi](mobile/docs/redmi-self-test.md)
-- [AI Usage and Contribution Statement](mobile/AI_ASSISTANCE.md)
+- [AI Usage and Contribution Statement](AI_ASSISTANCE.md)
 - [Wiki](https://github.com/L02-BaKoTuDu/smart-study-scanner/wiki)
 - [Báo lỗi/feedback](https://github.com/L02-BaKoTuDu/smart-study-scanner/issues)
 

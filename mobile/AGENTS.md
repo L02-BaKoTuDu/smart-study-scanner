@@ -112,7 +112,7 @@ initialize a real telemetry client. No automatic console/native logs, taps,
 Replay/profiling/sessions, new persistent telemetry queue or unrequested provider.
 Use synthetic/consented fixtures and scoped fault hooks; preserve real user data.
 
-Update AI_ASSISTANCE.md for significant implementation with actual L0–L3 work;
+Update ../AI_ASSISTANCE.md at the repository root for significant implementation with actual L0–L3 work;
 do not present AI code as independently student-authored or invent student review.
 Skills do not authorize outsourcing the assessed submission; follow Assignment 3.
 Independent human review and real >=5 non-team participant evidence remain
