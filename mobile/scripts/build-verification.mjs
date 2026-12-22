@@ -63,6 +63,7 @@ export function prepareVerification(workspace = path.join(mobileRoot, '.verifica
     .update(fs.readFileSync(path.join(mobileRoot, 'app.config.js')))
     .update(nativeSource(path.join(mobileRoot, 'modules')))
     .update(nativeSource(path.join(mobileRoot, 'assets', 'fonts')))
+    .update(nativeSource(path.join(mobileRoot, 'assets', 'brand')))
     .update(nativeSource(path.join(mobileRoot, 'plugins'))).digest('hex');
   fs.writeFileSync(markerFile, JSON.stringify({ ...previous, version: 1, sourceRoot: mobileRoot, nativeFingerprint: fingerprint }, null, 2));
   for (const item of sourceDirectories) {

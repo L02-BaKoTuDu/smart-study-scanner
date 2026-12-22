@@ -10,5 +10,6 @@ export default function TabLayout() {
     <Tabs.Screen name="index" options={{ title:'Library',tabBarIcon:({ focused }) => <Icon name="library" color={focused ? colors.primary : colors.text} /> }} />
     <Tabs.Screen name="subjects" options={{ title:'Subjects',tabBarIcon:({ focused }) => <Icon name="folder" color={focused ? colors.primary : colors.text} /> }} />
     <Tabs.Screen name="search" options={{ title:'Search',tabBarIcon:({ focused }) => <Icon name="search" color={focused ? colors.primary : colors.text} /> }} />
+    <Tabs.Screen name="settings" options={{ title:'Settings',tabBarIcon:({ focused }) => <Icon name="settings" color={focused ? colors.primary : colors.text} /> }} />
   </Tabs>;
 }

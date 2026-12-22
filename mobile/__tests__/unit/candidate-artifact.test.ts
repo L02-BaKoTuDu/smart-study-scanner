@@ -1,6 +1,14 @@
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 
+test.each(['build-integrated.mjs','install-integrated.mjs'])('%s refuses an external build workspace before build/device access',script=>{
+ const result=spawnSync(process.execPath,[path.resolve('scripts',script),'--verify'],{
+  encoding:'utf8',env:{...process.env,SCANNER_BUILD_WORKSPACE:path.resolve('..')},
+ });
+ expect(result.status).toBe(1);
+ expect(result.stderr).toContain('workspace must be inside .verification');
+});
+
 test('candidate artifact and source guards reject wrong engine, test packages and incomplete standalone evidence',()=>{
   const module=path.resolve('scripts/build-candidate.mjs').replaceAll('\\','/');
   const script=`import assert from 'node:assert/strict';import {validateCandidateEvidence,validateCandidateSources} from ${JSON.stringify('file:///'+module)};
