@@ -60,7 +60,7 @@ thao tác board được thực hiện qua Chrome đã đăng nhập. Bằng ch�
 
 Checkpoint v10 đã cập nhật trong [hồ sơ phát hành](v10-apk-validation.md).
 Công xác nhận toàn bộ checklist trên Redmi pass, APK đã đăng trên Releases.
-Khai báo AI hiện nằm ở [AI_ASSISTANCE.md](../AI_ASSISTANCE.md).
+Khai báo AI hiện nằm ở [root repository](../../AI_ASSISTANCE.md).
 
 Source đang chờ Công duyệt commit/push sau khi sửa README. Danh sách 29 đường
 dẫn và lệnh Git nằm tại `.verification/v10/git-review-v10.md`. Thay đổi cũ trong

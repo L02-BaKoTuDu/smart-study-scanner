@@ -316,7 +316,7 @@ Xem hồ sơ APK v10 để đối chiếu kiểm runtime trên emulator và các
 - [Protocol user test](docs/m7-participant-protocol.md), [backend](../backend/README.md),
   [API guide](../docs/06-api-testing-guide.md), [báo lỗi/feedback](https://github.com/L02-BaKoTuDu/smart-study-scanner/issues).
 - [AGENTS](AGENTS.md) hướng dẫn agent theo kiến trúc, [project skills](.agents/README.md)
-  ghi nguồn và cách dùng skills. [AI_ASSISTANCE](AI_ASSISTANCE.md)
+  ghi nguồn và cách dùng skills. [AI_ASSISTANCE](../AI_ASSISTANCE.md) ở root
   khai báo các đóng góp AI và cách kiểm chứng.
 
 Ảnh/XML và install metadata đầy đủ đang ở `.verification/`, audit JSONL ở
