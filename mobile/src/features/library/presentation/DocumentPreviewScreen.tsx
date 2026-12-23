@@ -9,7 +9,8 @@ import { IconButton } from '../../../shared/ui/IconButton';
 import { ActionButton, Feedback } from '../../../shared/ui/Feedback';
 import { colors, type } from '../../../shared/theme/tokens';
 import type { Result } from '../../../core/contracts/result';
-import { documentOcrLabel } from './documentOcrLabel';
+import { DocumentOcrStatus } from './DocumentOcrStatus';
+import { Icon } from '../../../shared/ui/Icon';
 import { DocumentActions } from './DocumentActions';
 import { DocumentZoom } from './DocumentZoom';
 
@@ -63,20 +64,20 @@ export function DocumentPreviewScreen({ id, queries, images, subscribe, onBack, 
         {/* The saved original is leased from private storage, so it opens while OCR runs or after a failure. */}
         <PrivateImage image={document.image} reader={images} fit="contain" style={s.image} />
         <View style={s.actions}>
-          <ActionButton label="Zoom photo" onPress={() => setZoom(true)} />
-          {management && <ActionButton label="Edit details" onPress={() => setEditing({ document, mode: 'edit' })} />}
+          <ActionButton label="Zoom photo" icon="zoom" onPress={() => setZoom(true)} />
+          {management && <ActionButton label="Edit details" icon="edit" onPress={() => setEditing({ document, mode: 'edit' })} />}
         </View>
         <Text style={s.caption}>Saved {new Date(document.createdAt).toLocaleDateString()} · 1 photo · {document.source === 'camera' ? 'Camera' : 'Gallery'}</Text>
         <Text style={s.title}>Recognized Text</Text>
         <View style={s.notice}>
-          <Text style={s.body}>{documentOcrLabel(document.ocrState)}</Text>
+          <DocumentOcrStatus state={document.ocrState}/>
           {recognized ? <>
             <Text selectable={expanded} numberOfLines={expanded ? undefined : 4} style={s.body}>{recognized}</Text>
             <View style={s.actions}>
               <ActionButton label={expanded ? 'Collapse text' : 'Show full text'} onPress={() => setExpanded(value => !value)} />
-              {copyText && <ActionButton label="Copy text" disabled={copy === 'busy'} onPress={() => { void copyRecognized(recognized); }} />}
+              {copyText && <ActionButton label="Copy text" icon="copy" disabled={copy === 'busy'} onPress={() => { void copyRecognized(recognized); }} />}
             </View>
-            {copy === 'copied' && <Text accessibilityRole="alert" style={s.caption}>Copied text.</Text>}
+            {copy === 'copied' && <View style={{flexDirection:'row',alignItems:'center',gap:8}}><Icon name="check" color={colors.success} size={18}/><Text accessibilityRole="alert" style={[s.caption,{color:colors.success,flexShrink:1}]}>Copied text.</Text></View>}
             {copy === 'failed' && <Text accessibilityRole="alert" style={s.caption}>Could not copy text. Try again.</Text>}
           </> : <Text style={s.caption}>{ocrExplanation(document)}</Text>}
           {retryable && onRetryOcr && <ActionButton label={document.ocrState==='failed' ? 'Retry OCR' : 'Try OCR again'} disabled={retry==='busy'} onPress={() => { void requestRetry(); }} />}

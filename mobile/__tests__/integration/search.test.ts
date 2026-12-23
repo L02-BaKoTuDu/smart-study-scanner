@@ -205,3 +205,18 @@ test('snippets keep original accented text and never split a code point', () => 
   // A title-only hit has no OCR text to quote.
   expect(buildSnippet('   ', 'x')).toBeNull();
 });
+
+test('a keyword/date query finds a stored document outside the first 30 Library items',async()=>{
+ const s=await setup();
+ try{
+  const day={year:2026,month:10,day:12},captured=dayStart(day)+60000;
+  for(let n=1;n<=35;n++)await s.add(n,{title:`Recent ${n}`,createdAt:captured+86400000+n});
+  const target=await s.add(99,{title:'Older lecture',text:'Điện tử ngoại tuyến',createdAt:captured-86400000,capturedAt:captured});
+  const initial=await s.search.execute(emptyCriteria(),{limit:30});
+  expect(initial.ok).toBe(true);if(!initial.ok)throw Error('Expected initial page');
+  expect(initial.value.items).toHaveLength(30);expect(initial.value.items.some(item=>item.id===target)).toBe(false);
+  const filtered=await s.search.execute({...emptyCriteria(),query:'dien ngoai',from:day,to:day},{limit:30});
+  expect(filtered.ok).toBe(true);if(!filtered.ok)throw Error('Expected filtered page');
+  expect(filtered.value.items.map(item=>item.id)).toEqual([target]);
+ }finally{await s.database.close();}
+});

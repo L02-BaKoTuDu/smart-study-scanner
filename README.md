@@ -11,11 +11,17 @@ backend của nhóm khi có mạng.
 
 ## Tải và cài ứng dụng
 
-**[Tải APK 1.0.0 (11)](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/download/v1.0.0-build.11/Smart-Study-Scanner-1.0.0-11.apk)**
-· [GitHub Release và checksum](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/tag/v1.0.0-build.11)
+**v12 đã kiểm xong và được chủ dự án duyệt phát hành.** Bản `1.0.0 / 12`
+có Search/Date trong Library, badge OCR xanh, feedback Subjects và icon tác vụ
+theo UI P0/P1. Kiểm nâng cấp giữ dữ liệu và Copy standalone đã pass API 33/34;
+Công xác nhận toàn bộ checklist v12 pass trên Redmi Note 11T Pro+ Android 14.
+Xem [biên bản v12](mobile/docs/v12-ui-release-qa.md).
+
+**[Tải APK 1.0.0 (12)](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/download/v1.0.0-build.12/Smart-Study-Scanner-1.0.0-12.apk)**
+· [GitHub Release và checksum](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/tag/v1.0.0-build.12)
 
 1. Dùng thiết bị **Android 13 trở lên** có ABI ARM64, hoặc emulator x86_64.
-2. Tải `Smart-Study-Scanner-1.0.0-11.apk` từ Release, mở file và cho phép cài từ
+2. Tải `Smart-Study-Scanner-1.0.0-12.apk` từ Release, mở file và cho phép cài từ
    nguồn tải nếu Android yêu cầu.
 3. Mở **Smart Study Scanner**, tạo môn học hoặc dùng Uncategorized.
 4. Chụp/chọn ảnh → Review → đặt tên/chọn môn → Save. Đợi trạng thái OCR hoàn tất,
@@ -28,13 +34,14 @@ Gallery. Nếu nâng cấp báo certificate mismatch, dừng và liên hệ nhó
 
 ## Thông tin ứng dụng
 
-| Thông tin APK | Giá trị |
+| APK v12 | Giá trị |
 | --- | --- |
-| Version / versionCode | `1.0.0` / `11` |
+| Version / versionCode | `1.0.0` / `12` |
 | Tên / package | `Smart Study Scanner` / `com.smartstudyscanner.mobile` |
 | ABI | `arm64-v8a`, `x86_64` |
-| Dung lượng | 100.616.937 byte |
-| APK SHA-256 | `56737c62c059ab9cfeef55b554129803ee15997a360120bfcc5e0a9c226cf4f9` |
+| Dung lượng | 100.631.909 byte |
+| APK SHA-256 | `3778ecb6fffad43816d1fc0086d90c8548f138d34dd016ec9a0b3f6e80a45bc1` |
+| Certificate SHA-256 | `5ec5c6ad17d3f19cb90e514a9b762f46ddc70aa3d46baabb4254cc5d450eb924` |
 
 
 ## Setup để phát triển
@@ -62,6 +69,11 @@ npm run test:ci
 [Hướng dẫn mobile](mobile/README.md) có cấu hình Android, phát triển với Metro,
 quy trình build standalone từ checkout mới và ký release. Backend phục vụ
 Catalog đã deploy.
+
+OCR vẫn có thể sai dấu/chữ trên ảnh khó; nhãn completed chỉ xác nhận xử lý xong.
+Dữ liệu nằm local; Cloud Sync & Integrations hiện chỉ thông báo tính năng tương
+lai. Hồ sơ kiểm thiết bị không thay thế kết quả user study hay audit Sentry mới.
+
 ## Kiến trúc và công nghệ hiện dùng
 
 | Phần | Hiện thực |

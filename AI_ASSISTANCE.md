@@ -38,6 +38,3 @@ trên một số ảnh được ghi nhận nguyên trạng trong kết quả ki�
 Nhóm chịu trách nhiệm hoàn toàn về tính đúng đắn, chất lượng và khả năng giải
 thích các quyết định kỹ thuật của sản phẩm cuối.
 
-Bổ sung v11: Codex hỗ trợ sửa luồng diagnostics tự bật, thông tin privacy, test
-và script phát hành (L3); nhóm quyết định chính sách thu thập phục vụ đánh giá.
-Kết quả kiểm v10 ở trên giữ nguyên phạm vi, gate v11 ghi tại `mobile/docs/v11-diagnostics-release.md`.

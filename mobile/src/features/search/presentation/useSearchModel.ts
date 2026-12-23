@@ -113,6 +113,7 @@ export function useSearchModel(input: {
 
   // Initial browse only: no user intent yet, so it is never a search.performed candidate.
   useEffect(() => { void run(initial, false); }, [initial, run]);
+  useEffect(()=>()=>{latest.current+=1;observer.begin(false);},[observer]);
   // A user intent re-runs immediately, even when the criteria are identical to the last run.
   const commit = useCallback((criteria: SearchCriteria) => {
     setDraft(criteria);
