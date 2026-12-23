@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { SectionList, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import type { DocumentCursor, DocumentDetail, LibraryQueries } from '../domain/documents';
 import { useLibraryPage } from './useLibraryPage';
@@ -8,12 +8,24 @@ import { colors, type } from '../../../shared/theme/tokens';
 import { Icon } from '../../../shared/ui/Icon';
 import { PrivateImage } from '../../../shared/ui/PrivateImage';
 import type { ReadableImages } from '../../../shared/ui/ReadableImages';
-import { documentOcrLabel } from './documentOcrLabel';
+import { DocumentOcrStatus } from './DocumentOcrStatus';
+
+type GridState={readonly kind:'loading'}|{readonly kind:'error'}|{
+  readonly kind:'ready';readonly items:readonly DocumentDetail[];readonly next:DocumentCursor|null;
+  readonly moreBusy:boolean;readonly moreError:boolean;readonly refreshError?:boolean;
+};
 
 export function LibraryScreen({ queries,subscribe,images,onAdd,onOpen }: { queries:LibraryQueries; subscribe:(listener:() => void) => () => void; images?:ReadableImages; onAdd?:()=>void; onOpen?:(id:string)=>void }) {
   const load=useCallback((after:DocumentCursor | null) => queries.list({ scope:{ kind:'all' },limit:30,after:after ?? undefined }),[queries]);
   const { state,retry,more }=useLibraryPage(load,subscribe);
-  const { width,fontScale }=useWindowDimensions(),columns=width<360 || fontScale>1.3 ? 2 : 3;
+  return <LibraryGrid state={state} retry={retry} more={more} images={images} onAdd={onAdd} onOpen={onOpen}/>;
+}
+
+/** Model-independent grid; composition supplies the shared Search use case. */
+export function LibraryGrid({state,retry,more,images,onAdd,onOpen,toolbar,filtered=false}:{
+  state:GridState;retry:()=>void;more:()=>void;images?:ReadableImages;onAdd?:()=>void;onOpen?:(id:string)=>void;toolbar?:ReactNode;filtered?:boolean;
+}) {
+  const { width,fontScale }=useWindowDimensions(),columns=fontScale>1.7?1:width<360 || fontScale>1.3 ? 2 : 3;
   const sections: { title:string; data:DocumentDetail[][] }[]=[];
   if(state.kind==='ready') for(const item of state.items) {
     const title=new Date(item.capturedAt ?? item.createdAt).toLocaleDateString();
@@ -22,10 +34,12 @@ export function LibraryScreen({ queries,subscribe,images,onAdd,onOpen }: { queri
     const row=section.data.at(-1); if(row && row.length<columns) row.push(item); else section.data.push([item]);
   }
   return <Screen><View style={styles.heading}><View style={{ flex:1 }}><Text accessibilityRole="header" style={styles.title}>Library</Text><Text style={styles.subtitle}>Photos on this device</Text></View></View>
-    {state.kind==='loading' ? <Feedback title="Loading documents" loading /> : state.kind==='error' ? <Feedback title="Couldn't load documents" retry={retry} />
-      : <SectionList sections={sections} maintainVisibleContentPosition={{ minIndexForVisible:0 }} keyExtractor={(row) => row[0].id} contentContainerStyle={styles.list} stickySectionHeadersEnabled={false} renderSectionHeader={({ section })=><Text accessibilityRole="header" style={styles.date}>{section.title}</Text>}
-        ListEmptyComponent={<Feedback title="No documents yet" message="Your saved study material will appear here." />}
-        renderItem={({ item:row }) => <View style={styles.row}>{row.map(item=><Pressable key={item.id} accessibilityRole="button" accessibilityLabel={`Open ${item.title}`} disabled={!onOpen} onPress={()=>onOpen?.(item.id)} style={styles.tile}>{images && <PrivateImage image={item.image} reader={images} style={styles.thumbnail} />}<Text style={styles.card}>{item.title}</Text><Text style={styles.subtitle}>{item.subjectName ?? 'Uncategorized'}</Text><Text style={styles.subtitle}>{documentOcrLabel(item.ocrState)}</Text></Pressable>)}{Array.from({ length:columns-row.length },(_,index)=><View key={`space-${index}`} style={{ flex:1 }} />)}</View>}
+    {toolbar}
+    {state.kind==='loading' ? <Feedback title="Loading documents" loading /> : state.kind==='error' ? <Feedback title="Couldn't load documents" icon="warning" tone="danger" retry={retry} />
+      : <SectionList keyboardShouldPersistTaps="handled" sections={sections} maintainVisibleContentPosition={{ minIndexForVisible:0 }} keyExtractor={(row) => row[0].id} contentContainerStyle={styles.list} stickySectionHeadersEnabled={false} renderSectionHeader={({ section })=><Text accessibilityRole="header" style={styles.date}>{section.title}</Text>}
+        ListHeaderComponent={state.refreshError?<Feedback title="Couldn't refresh documents" message="Showing the last results. Try again." icon="warning" tone="danger" retry={retry}/>:undefined}
+        ListEmptyComponent={<Feedback icon={filtered?'search':'empty'} title={filtered?'No results':'No documents yet'} message={filtered?'No documents match this keyword and date filter. Clear the search or dates to see more.':'Your saved study material will appear here.'} />}
+        renderItem={({ item:row }) => <View style={styles.row}>{row.map(item=><Pressable key={item.id} accessibilityRole="button" accessibilityLabel={`Open ${item.title}`} disabled={!onOpen} onPress={()=>onOpen?.(item.id)} style={styles.tile}>{images && <PrivateImage image={item.image} reader={images} style={styles.thumbnail} />}<Text style={styles.card}>{item.title}</Text><Text style={styles.subtitle}>{item.subjectName ?? 'Uncategorized'}</Text><DocumentOcrStatus state={item.ocrState}/></Pressable>)}{Array.from({ length:columns-row.length },(_,index)=><View key={`space-${index}`} style={{ flex:1 }} />)}</View>}
         ListFooterComponent={state.next ? <View style={styles.footer}>{state.moreError && <Text accessibilityRole="alert" style={styles.subtitle}>Couldn't load more documents.</Text>}<ActionButton label={state.moreError ? 'Try loading more' : 'Load more'} onPress={more} disabled={state.moreBusy} /></View> : undefined} />}
     {onAdd && <Pressable accessibilityRole="button" accessibilityLabel="Add document" onPress={onAdd} style={styles.add}><Icon name="plus" color={colors.surface} /><Text style={styles.addText}>Document</Text></Pressable>}
   </Screen>;

@@ -11,9 +11,11 @@ import { IconButton } from '../../../shared/ui/IconButton';
 import { Icon } from '../../../shared/ui/Icon';
 import { SubjectEditor } from './SubjectEditor';
 import { SubjectActions } from './SubjectActions';
+import { SubjectSavedFeedback } from './SubjectSavedFeedback';
 
 export function SubjectsScreen({ queries,commands,subjectQueries,subscribe,onBack,onOpen,onCatalog }: { queries:LibraryQueries; commands?:SubjectCommands; subjectQueries?:SubjectQueries; subscribe:(listener:() => void) => () => void; onBack?:() => void; onOpen?:(id:string) => void; onCatalog?:()=>void }) {
   const [sort,setSort]=useState<SubjectSort>('name-asc'),[creating,setCreating]=useState(false),[target,setTarget]=useState<SubjectSummary|null>(null);
+  const [savedName,setSavedName]=useState<string|null>(null);
   const load=useCallback(async (after:SubjectCursor | null) => {
     const result=await queries.subjects({ limit:30,after:after ?? undefined,sort });
     if (!result.ok || after) return result;
@@ -25,14 +27,15 @@ export function SubjectsScreen({ queries,commands,subjectQueries,subscribe,onBac
   return <Screen><View style={styles.heading}>{onBack && <IconButton name="back" label="Back to Library" onPress={onBack} />}<View style={styles.headingText}><Text accessibilityRole="header" style={styles.title}>Subjects</Text><Text style={styles.subtitle}>Keep your study material organized</Text></View></View>
     {onCatalog && <ActionButton label="Import sample subjects" onPress={onCatalog} />}
     <View style={styles.sorts}>{(['name','created'] as const).map(key => <Pressable key={key} accessibilityRole="button" accessibilityLabel={`Sort by ${key==='name' ? 'Name' : 'Created'}`} accessibilityState={{ selected:sort.startsWith(key) }} style={[styles.sort,sort.startsWith(key) && styles.selected]} onPress={() => setSort(sort===`${key}-asc` ? `${key}-desc` : `${key}-asc`)}><Text style={styles.subtitle}>{key==='name' ? 'Name' : 'Created'} {sort.startsWith(key) ? sort.endsWith('asc') ? '↑' : '↓' : ''}</Text></Pressable>)}</View>
-    {state.kind==='loading' ? <Feedback title="Loading subjects" loading /> : state.kind==='error' ? <Feedback title="Couldn't load subjects" retry={retry} />
+    {state.kind==='loading' ? <Feedback title="Loading subjects" message="Preparing your subject list…" loading /> : state.kind==='error' ? <Feedback title="Couldn't load subjects" message="Please try loading your saved subjects again." icon="warning" tone="danger" retry={retry} />
       : <FlatList data={state.items} keyExtractor={(item) => item.id} contentContainerStyle={styles.list}
-        ListHeaderComponent={state.items.length===1 ? <Feedback title="No subjects yet" message="Documents without a subject stay in Uncategorized." /> : undefined}
+        ListHeaderComponent={state.items.length===1 ? <Feedback title="No subjects yet" icon="empty" message="Create a subject to keep related documents together. Documents without a subject stay in Uncategorized." /> : undefined}
         renderItem={({ item }) => <View style={styles.card}><Pressable disabled={!onOpen} accessibilityRole="button" accessibilityLabel={`Open ${item.displayName}, ${item.count} documents`} onPress={() => onOpen?.(item.id)} style={styles.cardMain}><Text style={styles.name}>{item.displayName}</Text><Text style={styles.subtitle}>{item.count} {item.count===1 ? 'document' : 'documents'}</Text></Pressable>{commands && subjectQueries && item.id!=='uncategorized' && <IconButton name="more" label={`Options for ${item.displayName}`} onPress={() => setTarget(item)} />}</View>}
         ListFooterComponent={state.next ? <View style={styles.footer}>{state.moreError && <Text accessibilityRole="alert" style={styles.subtitle}>Couldn't load more subjects.</Text>}<ActionButton label={state.moreError ? 'Try loading more' : 'Load more'} disabled={state.moreBusy} onPress={more} /></View> : undefined} />}
     {commands && <Pressable accessibilityRole="button" accessibilityLabel="Add subject" onPress={() => setCreating(true)} style={styles.add}><Icon name="plus" color={colors.surface} /><Text style={styles.addText}>Add subject</Text></Pressable>}
-    {creating && commands && <SubjectEditor commands={commands} onSaved={() => setCreating(false)} onCancel={() => setCreating(false)} />}
-    {target && commands && subjectQueries && <SubjectActions key={target.id} target={target} commands={commands} queries={subjectQueries} onClose={() => setTarget(null)} />}
+    {creating && commands && <SubjectEditor commands={commands} onSaved={subject => {setCreating(false);setSavedName(subject.displayName);}} onCancel={() => setCreating(false)} />}
+    {target && commands && subjectQueries && <SubjectActions key={target.id} target={target} commands={commands} queries={subjectQueries} onSaved={subject=>setSavedName(subject.displayName)} onClose={() => setTarget(null)} />}
+    {savedName!==null&&<SubjectSavedFeedback name={savedName} onClose={()=>setSavedName(null)}/>}
   </Screen>;
 }
 const styles=StyleSheet.create({ heading:{ paddingHorizontal:8,paddingVertical:4,minHeight:56,flexDirection:'row',alignItems:'center',gap:8 },headingText:{ flex:1 },title:{ ...type.compact,color:colors.text },subtitle:{ ...type.caption,color:colors.secondary },

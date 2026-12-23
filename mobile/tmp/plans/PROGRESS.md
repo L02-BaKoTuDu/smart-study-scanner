@@ -982,3 +982,56 @@ documentation-only packaging checkpoint; no app tests/builds were rerun.
   separate clean run verified Vietnamese OCR Search. The M7 technical checkpoint
   records the remaining physical in-flight delete gate and USB blocker. No
   package data reset, Git staging, commit or publication.
+
+### UI P0/P1 approved implementation checkpoint
+
+- Branch codex/mobile-ui-icons, main base 305c7f3. Private plan moved to
+  Information/plan_add_icon.md; do not stage it or the pre-existing dirty files.
+- Library full-database Search/Date, shared OCR state icons, Subjects feedback,
+  subject Search entry, Search filter icons and Preview action icons implemented.
+- Native debug/Metro smoke: API33 + API34 Library/calendar/Subjects create/saved/
+  scoped Search passed; API34 real Vietnamese OCR and folded Library search with
+  query retained after Preview Back. Calendar seven-column fix visually retested.
+- Native Copy success remains unaccepted: isolated Metro lazy import fails;
+  native synthetic clipboard probe succeeds. Retest on standalone APK before
+  release. Redmi and signed APK upgrade QA not run for this UI change.
+- Technical record: docs/ui-icon-update.md. No stage, commit, push or release.
+- Final validation after calendar correction: typecheck/lint/production guard/
+  architecture passed; test:ci 412/412 tests, 54/54 suites (115.185s). Native Copy
+  investigation confirmed the isolated Metro import resolution limitation;
+  production code unchanged. All protected dirty hashes unchanged; index empty.
+
+### v12 signed standalone APK, owner-authorized local QA
+
+- Built 1.0.0 (12), existing custodian release key, normal ML Kit + automatic
+  diagnostics, ARM64/x86_64, bundled JS/assets, non-debuggable. Frozen artifact:
+  .verification/v12/Smart-Study-Scanner-1.0.0-12.apk, SHA256
+  3778ecb6fffad43816d1fc0086d90c8548f138d34dd016ec9a0b3f6e80a45bc1.
+- Same APK passed v11->v12 upgrades on API33/API34, preserving old image/OCR
+  states; offline Search/Preview/Back and force-stop restart passed. No uninstall.
+- Standalone Copy + paste equal to actual Vietnamese OCR passed both APIs;
+  earlier isolated Metro import-resolution issue did not reproduce. API34 new
+  Gallery fixture also completed real ML Kit offline. OCR text not edited.
+- Record: docs/v12-ui-release-qa.md. Redmi is owner's next check; no commit,
+  push or Release publication authorized or performed. Existing source gate
+  412/412 tests /54 suites remains valid; app code unchanged for packaging.
+
+### v12 Redmi acceptance and pre-commit review
+
+- Owner confirmed every v12 Redmi checklist item passed on Note 11T Pro+
+  Android14, including data retention, UI P0/P1, offline Copy and font 200%.
+  This is owner-reported physical acceptance, distinct from agent AVD evidence.
+- Root/mobile README and v12 QA record updated; public download links remain v11
+  because v12 publication is not yet authorized. Stale build/version references
+  corrected. No application source changed; the 134-file APK snapshot still matches.
+- Reviewed exact 39-file Git allowlist and PowerShell command syntax, diff
+  whitespace, protected dirty hashes and empty index. Commands for owner approval
+  saved privately in Information/GIT_V12_REVIEW.md. No stage/commit/push/Release.
+
+### Owner authorization: v12 Git and Release delivery
+
+- Owner approved the 39-file allowlist and exact commit message, including their
+  finalized AI_ASSISTANCE.md content unchanged. No Co-Authors; no main merge.
+- README download links updated to v12 for the authorized publication. Planned
+  Release tag v1.0.0-build.12 targets the delivery commit on codex/mobile-ui-icons,
+  not unmerged main. Upload only frozen APK and SHA256SUMS; keep old releases.

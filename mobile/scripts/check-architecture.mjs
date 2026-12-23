@@ -99,7 +99,10 @@ export function checkArchitecture(rootDirectory) {
       if (/^src\/features\/[^/]+\/module\.ts$/.test(target) && !composition) {
         fail(node, `module.ts is composition-only (${target}).`);
       }
-      if (/^src\/features\/[^/]+\/ui\.ts$/.test(target) && !presentation && !from.startsWith('src/app/') && !from.startsWith('app/') && from !== 'App.tsx') {
+      // UI composition adapters live outside src/app: Expo treats that folder as
+      // a Router root and would hide this project's existing app/ route tree.
+      const uiComposition=/^src\/bootstrap\/presentation\/[^/]+\.tsx$/.test(from);
+      if (/^src\/features\/[^/]+\/ui\.ts$/.test(target) && !presentation && !uiComposition && !from.startsWith('src/app/') && !from.startsWith('app/') && from !== 'App.tsx') {
         fail(node, `ui.ts is UI-only (${target}).`);
       }
       const otherFeature = /^src\/features\/([^/]+)\/(.+)$/.exec(target);

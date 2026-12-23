@@ -31,6 +31,20 @@ test('accepts type-only public contracts and composition imports', () => {
   expect(execFileSync(process.execPath, [script, '--root', root], { encoding: 'utf8' })).toContain('Architecture passed');
 });
 
+test('UI composition adapters can use public UI while non-UI bootstrap files cannot',()=>{
+  const good=fixture({
+    'src/features/library/ui.ts':'export const Grid=()=>null;',
+    'src/bootstrap/presentation/LibraryRoute.tsx':"import { Grid } from '../../features/library/ui'; export const Route=Grid;",
+  });
+  expect(execFileSync(process.execPath,[script,'--root',good],{encoding:'utf8'})).toContain('Architecture passed');
+  const bad=fixture({
+    'src/features/library/ui.ts':'export const Grid=()=>null;',
+    'src/bootstrap/createApplication.ts':"import { Grid } from '../features/library/ui'; void Grid;",
+  });
+  const result=spawnSync(process.execPath,[script,'--root',bad],{encoding:'utf8'});
+  expect(result.status).toBe(1);expect(result.stderr).toContain('UI-only');
+});
+
 test.each([
   ['framework in Domain', 'src/features/ocr/domain/engine.ts', "import 'react-native';", 'Domain cannot depend'],
   ['framework import-type in Domain', 'src/features/ocr/domain/engine.ts', "export type Style = import('react-native').ViewStyle;", 'Domain cannot depend'],

@@ -1,4 +1,4 @@
-# Smart Study Scanner — mobile v11
+# Smart Study Scanner — mobile v12
 
 App Android đã tích hợp Camera/Gallery, quản lý môn và tài liệu, Batch Import,
 OCR ML Kit thật, Search offline, Preview/Copy/Zoom, Catalog backend và Sentry
@@ -9,19 +9,27 @@ Thư mục này thuộc monorepo `L02-BaKoTuDu/smart-study-scanner`. Các lệnh
 chạy từ **`mobile/`**, trừ khi ghi rõ vị trí khác. Đọc
 [HANDOFF](HANDOFF.md) để xem tiến độ và việc BTL3 cần hoàn thiện.
 
-## 1. Tải APK v11
+## 1. APK v12 và trạng thái phát hành
 
-**[Tải Smart-Study-Scanner-1.0.0-11.apk](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/download/v1.0.0-build.11/Smart-Study-Scanner-1.0.0-11.apk)**
-· [Release v1.0.0-build.11 và checksum](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/tag/v1.0.0-build.11)
+**v12 đã hoàn tất kiểm thử và được chủ dự án duyệt phát hành.** Công xác nhận
+toàn bộ checklist v12 pass trên Redmi Note 11T Pro+ Android 14: nâng cấp giữ dữ
+liệu, UI P0/P1, Copy offline và chữ 200%. Đây là kết quả máy thật do chủ dự án
+trực tiếp kiểm; kết quả emulator được ghi riêng trong [biên bản v12](docs/v12-ui-release-qa.md).
+
+APK local đã freeze tại `.verification/v12/Smart-Study-Scanner-1.0.0-12.apk`
+trên máy custodian. Thư mục này không nằm trong Git; tải bản phân phối từ Release:
+
+**[Tải Smart-Study-Scanner-1.0.0-12.apk](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/download/v1.0.0-build.12/Smart-Study-Scanner-1.0.0-12.apk)**
+· [Release v1.0.0-build.12 và checksum](https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/tag/v1.0.0-build.12)
 
 | Trường | Giá trị |
 | --- | --- |
 | Tên Android | **Smart Study Scanner** |
-| Version / versionCode | `1.0.0` / `11` |
+| Version / versionCode (v12 đã kiểm) | `1.0.0` / `12` |
 | Package | `com.smartstudyscanner.mobile` |
-| Dung lượng | 100.616.937 byte |
+| Dung lượng | 100.631.909 byte |
 | ABI | `arm64-v8a`, `x86_64` |
-| APK SHA-256 | `56737c62c059ab9cfeef55b554129803ee15997a360120bfcc5e0a9c226cf4f9` |
+| APK SHA-256 | `3778ecb6fffad43816d1fc0086d90c8548f138d34dd016ec9a0b3f6e80a45bc1` |
 | Certificate SHA-256 | `5ec5c6ad17d3f19cb90e514a9b762f46ddc70aa3d46baabb4254cc5d450eb924` |
 
 APK đã kiểm trên Android 13/API 33 và Android 14/API 34. Manifest minSdk 24,
@@ -31,10 +39,12 @@ hoạt động độc lập khi Metro tắt.
 
 ### Cài trực tiếp trên điện thoại
 
-1. Tải APK từ Release, mở file, cho phép cài từ nguồn tải nếu Android yêu cầu.
+1. Tải APK v12 từ Release hoặc nhận đúng file từ custodian, mở file,
+   cho phép cài từ nguồn tải nếu Android yêu cầu. Cài đè cùng chữ ký để giữ dữ liệu.
 2. Mở Smart Study Scanner, tạo môn hoặc dùng Uncategorized.
 3. Chụp/chọn ảnh → Review/crop/rotate nếu cần → Continue → đặt tên/chọn môn → Save.
-4. Đợi OCR completed hoặc trạng thái thực tế, tìm từ khóa trong Search rồi mở Preview.
+4. Đợi trạng thái OCR thực tế; dùng Search documents/Date ngay trong Library,
+   hoặc tab Search để tìm và mở Preview. Nhấn Search trên bàn phím để áp dụng từ khóa.
 5. Batch Import cho phép chọn nhiều ảnh, kiểm thứ tự và lưu từng ảnh thành tài liệu.
 
 Camera chỉ xin quyền khi chụp. Gallery dùng system picker. Người dùng vẫn lưu
@@ -43,12 +53,12 @@ hoạt động offline. Catalog môn mẫu cần mạng, không bắt buộc đ�
 
 ### Tải và cài qua ADB trên Windows
 
-Tải ra thư mục tạm ngoài source. File checksum cũng có trên Release.
+Dùng bản v12 tải từ Release; kiểm SHA trước khi cài.
 
 ```powershell
-$apk = Join-Path $env:TEMP 'Smart-Study-Scanner-1.0.0-11.apk'
-Invoke-WebRequest -Uri 'https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/download/v1.0.0-build.11/Smart-Study-Scanner-1.0.0-11.apk' -OutFile $apk
-$expected = '56737c62c059ab9cfeef55b554129803ee15997a360120bfcc5e0a9c226cf4f9'
+$apk = Join-Path $env:TEMP 'Smart-Study-Scanner-1.0.0-12.apk'
+Invoke-WebRequest -Uri 'https://github.com/L02-BaKoTuDu/smart-study-scanner/releases/download/v1.0.0-build.12/Smart-Study-Scanner-1.0.0-12.apk' -OutFile $apk
+$expected = '3778ecb6fffad43816d1fc0086d90c8548f138d34dd016ec9a0b3f6e80a45bc1'
 if ((Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) {
   throw 'APK SHA-256 mismatch'
 }
@@ -156,10 +166,10 @@ Monitoring release v11 lấy cấu hình build và tự bật khi mở app; auto
 
 ## 4. Build standalone trên Windows
 
-### Bản dùng để phát hành hiện tại
+### Bản v12 đã kiểm
 
-Tải APK v10 từ Release để nhận đúng SHA ở mục 1. Bản local đã kiểm ở
-`.verification/v10/Smart-Study-Scanner-1.0.0-11.apk`. Build lại tạo artifact có
+Bản đã kiểm ở `.verification/v12/Smart-Study-Scanner-1.0.0-12.apk`, SHA ở mục 1.
+Tải APK từ Release để nhận đúng artifact đã kiểm. Build lại tạo artifact có
 định danh riêng, cần ghi hash và kiểm trước khi phân phối.
 
 ### Bản tích hợp nội bộ từ checkout mới
@@ -175,14 +185,14 @@ node scripts/build-verification.mjs --build
 if ($LASTEXITCODE -ne 0) { throw 'Native seed build failed' }
 
 # B2: snapshot app chính với ML Kit, clone native seed rồi compile/verify.
-node scripts/build-integrated.mjs --build --version-code 11 --abi arm64-v8a,x86_64 --profile internal
+node scripts/build-integrated.mjs --build --version-code 12 --abi arm64-v8a,x86_64 --profile internal
 if ($LASTEXITCODE -ne 0) { throw 'Integrated internal build failed' }
 ```
 
 Seed `.verification/app` là test host riêng. B2 đóng gói app chính từ source M7.
 Profile `internal` dùng key debug và diagnostics off, phù hợp phát triển nội bộ.
 Sử dụng emulator QA hoặc thiết bị chưa có bản ký release để tránh khác certificate.
-Đây là bản mới code 10 với version nội bộ, không ghi đè file tải v9 đã phát hành.
+Đây là code 12 với version nội bộ, khác bản ký release đã kiểm ở mục 1.
 
 Kết quả app chính ở
 `.verification/integrated/android/app/build/outputs/apk/release/app-release.apk`.
@@ -199,17 +209,17 @@ File JSON chứa các trường `custodian`, `alias`, `certificateSha256`, `keys
 để ký, không tạo key thay thế cho bản đang dùng.
 
 Sau khi đã có seed B1, điền `.env.local` với DSN project đã duyệt và đặt đường dẫn
-custody thực tế. Ví dụ build versionCode 11
+custody thực tế. Ví dụ build versionCode 12
 
 ```powershell
 $env:SCANNER_RELEASE_CUSTODY_FILE = 'D:\PrivateReleaseKeys\smart-study-scanner\custody.json'
-node scripts/build-integrated.mjs --build --version-code 11 --abi arm64-v8a,x86_64 --profile release
+node scripts/build-integrated.mjs --build --version-code 12 --abi arm64-v8a,x86_64 --profile release
 if ($LASTEXITCODE -ne 0) { throw 'Signed release build failed' }
 node scripts/build-integrated.mjs --verify
 if ($LASTEXITCODE -ne 0) { throw 'Release verification failed' }
 ```
 
-Lệnh này tạo một bản build lại. Khi phát hành bản cập nhật sau v11, tăng
+Lệnh này tạo một bản build lại. Khi phát hành bản cập nhật sau v12, tăng
 `--version-code`, giữ cùng key, ghi SHA/version/commit và retest. `--profile release`
 hiện đặt version name `1.0.0`, cả hai ABI và bắt buộc certificate theo custody.
 Đổi version name cần thay quy tắc build/validation tương ứng trong một thay đổi
@@ -218,7 +228,7 @@ hiện đặt version name `1.0.0`, cả hai ABI và bắt buộc certificate th
 Nếu workspace đã chuẩn bị đúng source/native và chỉ cần incremental compile
 
 ```powershell
-node scripts/build-integrated.mjs --prepare-only --version-code 11 --abi arm64-v8a,x86_64 --profile internal
+node scripts/build-integrated.mjs --prepare-only --version-code 12 --abi arm64-v8a,x86_64 --profile internal
 node scripts/build-integrated.mjs --compile-prepared
 node scripts/build-integrated.mjs --verify
 ```
@@ -245,8 +255,8 @@ npm run check:production
 npm run test:ci
 ```
 
-`test:ci` gồm architecture guard và Jest. Kết quả v11 là **396 test / 52 suite
-pass**, typecheck/lint/production guard pass, architecture 131 file. Trên
+`test:ci` gồm architecture guard và Jest. Kết quả source v12 là **412 test / 54 suite
+pass**, typecheck/lint/production guard pass, architecture 134 file. Trên
 workspace có hai scratch cũ bị giữ lại, lượt lint đã kiểm dùng
 
 ```sh
@@ -254,7 +264,12 @@ npm run lint -- --ignore-pattern bundle.js --ignore-pattern labels.mjs
 ```
 
 Checkout sạch dùng `npm run lint` bình thường. Test tự động dùng dependency được
-kiểm soát, không khởi tạo telemetry thật. Hồ sơ runtime gồm **4/4 ca v10**
+kiểm soát, không khởi tạo telemetry thật. V12 đã pass **2/2 ca nâng cấp v11→v12**
+trên API33/API34, cùng SHA, giữ tài liệu/ảnh/trạng thái OCR, Search/Preview và
+force-stop/restart offline. Copy standalone đã đối chiếu nội dung dán với OCR
+trên cả hai API. Đây là kiểm nâng cấp, không ghi thành ca clean install.
+Công xác nhận toàn bộ checklist v12 pass trên Redmi; không thay thế hồ sơ user study.
+Hồ sơ lịch sử còn có **4/4 ca v10**
 clean/upgrade v9 → v10 trên API33/API34, cùng SHA, standalone/offline và restart.
 API34 upgrade giữ ảnh camera `no_text`. Ca clean kiểm OCR tiếng Việt mới. CI config nằm
 ở `../.github/workflows/android-ci.yml`, kết quả local không tự xác nhận remote CI.
@@ -268,7 +283,8 @@ query hay đường dẫn cá nhân. Offline logs có thể drop, không lưu qu
 
 Audit v7 đã đối chiếu 3 log online với JSONL/dashboard và kiểm offline/drop,
 từ chối/rút consent. V8 đã có log OCR hoàn tất thực tế. Trước buổi thu metrics
-v11, kiểm release `com.smartstudyscanner.mobile@1.0.0+11` trên đúng APK.
+v12, cần đối chiếu release `com.smartstudyscanner.mobile@1.0.0+12` trên đúng APK.
+Lượt QA v12 chủ yếu offline, chưa có đối chiếu dashboard Sentry riêng cho v12.
 Không suy ra crash-free users từ cấu hình manual logs hiện tại.
 
 Giới hạn còn mở
@@ -278,9 +294,9 @@ Giới hạn còn mở
 - Camera chọn kích thước trong 16 triệu pixel đã retest đủ sáng/thiếu sáng trên
   Redmi Android14 bằng v8. Gallery ảnh vượt giới hạn engine vẫn có thể OCR failed,
   ảnh đã lưu vẫn xem được.
-- Công xác nhận tự kiểm toàn bộ checklist v10 trên Redmi Note 11T Pro+
-  Android14 và tất cả ca pass. Hồ sơ emulator và kết quả máy thật được ghi
-  trong [validation v10](docs/v10-apk-validation.md).
+- Công xác nhận tự kiểm toàn bộ checklist v12 trên Redmi Note 11T Pro+
+  Android14 và tất cả ca pass. Xem [validation v12](docs/v12-ui-release-qa.md).
+  [Validation v10](docs/v10-apk-validation.md) giữ làm hồ sơ lịch sử.
 - Login/sync/cloud OCR thuộc hướng sau. Dữ liệu local cần được người dùng giữ
   khi thay máy hoặc gỡ app.
 - BTL3 còn user test ít nhất 5 người ngoài nhóm, phân tích usage, report, poster,
@@ -327,3 +343,20 @@ Xem hồ sơ APK v10 để đối chiếu kiểm runtime trên emulator và các
 Ảnh/XML và install metadata đầy đủ đang ở `.verification/`, audit JSONL ở
 `Information/` tại máy custodian. Chia sẻ bản đã ẩn danh theo quyền của nhóm.
 Keystore, password, token, APK và dữ liệu cá nhân không đưa vào source Git.
+
+## UI v12 — P0/P1
+
+- Library có Search documents và Date lọc toàn bộ dữ liệu, không chỉ trang đầu;
+  giữ ngữ cảnh khi mở Preview/quay lại, hỗ trợ Apply/Cancel/Clear dates.
+- OCR completed có dấu tích và chữ xanh; các trạng thái khác giữ nhãn phù hợp.
+- Subjects có loading/empty/error và Subject saved sau khi tạo/đổi tên thật;
+  Uncategorized vẫn giữ tài liệu chưa phân môn.
+- Subject Documents có lối vào tìm trong môn; Search và Preview thống nhất icon
+  kính lúp/môn/lịch, Zoom/Edit/Copy và dấu tích khi Copy thành công.
+- SVG mới là hình tương đương do dự án tạo theo Figma, không phải exact export.
+  Xem [phạm vi và nguồn asset](docs/ui-icon-update.md).
+
+V12 đã pass API33/API34 và checklist Redmi do Công xác nhận. Xem
+[biên bản v12](docs/v12-ui-release-qa.md) để lấy SHA và phạm vi bằng chứng.
+V12 được chủ dự án duyệt phát hành; source đang bàn giao trên nhánh
+`codex/mobile-ui-icons`, chờ nhóm review và merge PR.

@@ -1,4 +1,6 @@
 export { LibraryScreen } from './presentation/LibraryScreen';
+export { LibraryGrid } from './presentation/LibraryScreen';
+export { DocumentOcrStatus } from './presentation/DocumentOcrStatus';
 export { SubjectsScreen } from './presentation/SubjectsScreen';
 export { SubjectDocumentsScreen } from './presentation/SubjectDocumentsScreen';
 export { SubjectEditor } from './presentation/SubjectEditor';

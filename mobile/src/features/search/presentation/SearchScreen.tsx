@@ -7,7 +7,8 @@ import { Screen } from '../../../shared/ui/Screen';
 import { ActionButton, Feedback } from '../../../shared/ui/Feedback';
 import { IconButton } from '../../../shared/ui/IconButton';
 import { colors, type } from '../../../shared/theme/tokens';
-import { documentOcrLabel } from '../../library/ui';
+import { DocumentOcrStatus } from '../../library/ui';
+import { Icon } from '../../../shared/ui/Icon';
 import type { SearchHit } from '../domain/SearchDocuments';
 import { formatDay } from '../domain/SearchCriteria';
 import { DateRangeSheet, FilterChip, SubjectFilterSheet } from './SearchFilters';
@@ -33,23 +34,24 @@ export function SearchScreen({ model, images, subjects, subjectsError, onOpenRes
       {onBack && <IconButton name="back" label="Back" onPress={onBack} />}
       <Text accessibilityRole="header" style={s.title}>{heading}</Text>
       <View style={s.field}>
+        <Icon name="search" size={20}/>
         <TextInput accessibilityLabel="Search documents" value={draft.query} onChangeText={model.setQuery} onSubmitEditing={model.apply}
-          placeholder="Search title and text" placeholderTextColor={colors.secondary} returnKeyType="search" style={s.input} autoCorrect={false} />
+          placeholder="Search title and text" placeholderTextColor={colors.secondary} maxLength={200} returnKeyType="search" style={s.input} autoCorrect={false} />
         {applied.query.length > 0 && <Pressable accessibilityRole="button" accessibilityLabel="Clear query" onPress={model.clearQuery} hitSlop={8} style={s.clear}><Text style={s.clearText}>×</Text></Pressable>}
       </View>
       <View style={s.chips}>
-        <FilterChip label={scopeLabel} active={applied.scope.kind !== 'all'} onPress={() => setSubjectSheet(true)} onClear={model.clearFilters} />
-        <FilterChip label={dateLabel} active={Boolean(applied.from || applied.to)} onPress={() => setDateSheet(true)} onClear={model.clearDates} />
+        <FilterChip icon="folder" label={scopeLabel} active={applied.scope.kind !== 'all'} onPress={() => setSubjectSheet(true)} onClear={model.clearFilters} />
+        <FilterChip icon="calendar" label={dateLabel} active={Boolean(applied.from || applied.to)} onPress={() => setDateSheet(true)} onClear={model.clearDates} />
         <FilterChip label={applied.order === 'newest' ? 'Newest first' : 'Oldest first'} active={false}
           onPress={() => model.setOrder(applied.order === 'newest' ? 'oldest' : 'newest')} />
       </View>
     </View>
 
     {state.kind === 'loading' ? <Feedback title="Searching documents" loading />
-      : state.kind === 'error' ? <Feedback title="Couldn't search documents" message="Your saved documents are kept. Try again." retry={model.retry} />
+      : state.kind === 'error' ? <Feedback icon="warning" tone="danger" title="Couldn't search documents" message="Your saved documents are kept. Try again." retry={model.retry} />
         : <FlatList data={state.items} keyExtractor={(item) => item.id} contentContainerStyle={s.list} maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
           ListHeaderComponent={state.refreshError ? <Text accessibilityRole="alert" style={s.caption}>Couldn't refresh results. Showing the last results.</Text> : undefined}
-          ListEmptyComponent={<Feedback title="No results" message={empty} />}
+          ListEmptyComponent={<Feedback title="No results" icon="search" message={empty} />}
           renderItem={({ item }) => <ResultRow item={item} images={images} onOpen={onOpenResult} />}
           ListFooterComponent={state.next ? <View style={s.footer}>
             {state.moreError && <Text accessibilityRole="alert" style={s.caption}>Couldn't load more results.</Text>}
@@ -71,7 +73,8 @@ function ResultRow({ item, images, onOpen }: { item: SearchHit; images: Readable
     <PrivateImage image={item.image} reader={images} style={s.thumbnail} />
     <View style={s.rowBody}>
       <Text numberOfLines={2} style={s.name}>{item.title}</Text>
-      <Text style={s.caption}>{item.subjectName ?? 'Uncategorized'} · {documentOcrLabel(item.ocrState)}</Text>
+      <Text style={s.caption}>{item.subjectName ?? 'Uncategorized'}</Text>
+      <DocumentOcrStatus state={item.ocrState}/>
       {item.snippet && <Text numberOfLines={2} style={s.snippet}>
         {item.snippet.truncatedStart ? '…' : ''}{item.snippet.before}
         <Text style={s.highlight}>{item.snippet.match}</Text>
