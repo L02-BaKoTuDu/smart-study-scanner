@@ -327,8 +327,8 @@ Each package acceptance: complete owned subsections, indexed traceable sources, 
 
 - **Status:** READY.
 - **Writing objective:** Present security and privacy accurately within the evidence boundary.
-- **Required content:** Describe private storage/backup policy, bounded input, no content telemetry, session consent, public Catalog and backend API-key limits.
-- **Sources and local references:** [SRC-MOB-02](Documents/Mobile/storage-state-and-search.md); [SRC-BE-03](Documents/Backend/implemented-api-and-catalog.md); [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md); [CFG-03](Evidence/Configuration/mobile__app.config.js).
+- **Required content:** Describe private storage/backup policy, bounded input, no content telemetry, historical v9/v10 session consent versus v11/v12 automatic diagnostics, public Catalog and backend API-key limits.
+- **Sources and local references:** [SRC-MOB-02](Documents/Mobile/storage-state-and-search.md); [SRC-BE-03](Documents/Backend/implemented-api-and-catalog.md); [SRC-MON-04](Documents/Monitoring/sentry-live-evidence-2026-12-24.md); [SRC-MON-05](Documents/Monitoring/v11-diagnostics-release.md); [CFG-03](Evidence/Configuration/mobile__app.config.js).
 - **Required figures/tables:** Data/permission/remote-payload table.
 - **Available evidence:** Config/code; small recorded final-wire audit.
 - **Missing information/evidence:** Avoid claiming penetration/security certification or no logging anywhere.
@@ -685,11 +685,11 @@ Each package acceptance: complete owned subsections, indexed traceable sources, 
 
 - **Status:** READY.
 - **Writing objective:** Present application monitoring accurately within the evidence boundary.
-- **Required content:** Describe optional session logs/events/privacy, consent and technical metrics definitions; no general analytics SDK claims.
-- **Sources and local references:** [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md); [SRC-MON-02](Documents/Monitoring/m7-monitoring-release.md); [SRC-TEST-03](Documents/Testing/m5-verification.md).
-- **Required figures/tables:** Event/attribute/denominator table.
-- **Available evidence:** Code-derived transport and small recorded physical audit.
-- **Missing information/evidence:** Privacy-reviewed dashboard image missing; no participant received-log proof.
+- **Required content:** Describe the nine-event allowlist and bounded technical fields, final-wire minimization, historical v9/v10 consent and automatic diagnostics from v11/v12; do not claim a general analytics/crash SDK.
+- **Sources and local references:** [SRC-MON-04](Documents/Monitoring/sentry-live-evidence-2026-12-24.md); [SRC-MON-05](Documents/Monitoring/v11-diagnostics-release.md); [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md).
+- **Required figures/tables:** Event meanings/denominator table; [IMG-MON-02](Images/Monitoring/sentry-v12-received-ocr.png).
+- **Available evidence:** Code-derived transport, historical controlled audits and live dashboard/export observation: 223 total logs, 32 matching v12/evaluation.
+- **Missing information/evidence:** No complete client attempted/sent/dropped denominator or confirmed external-participant cohort; do not infer engagement rates.
 - **Dependencies:** Indexed local sources above; no missing primary input for the bounded scope. Follow the work-package order; final assembly waits for package review.
 - **Related sections (editorial cross-references, not scheduling edges):** 2.9; 6.5.
 - **Expected output (relative to report/):** `section/6_evaluation.tex`; planning only, not written here.
@@ -699,11 +699,11 @@ Each package acceptance: complete owned subsections, indexed traceable sources, 
 
 - **Status:** PARTIAL.
 - **Writing objective:** Present monitoring results and analysis accurately within the evidence boundary.
-- **Required content:** Analyze3 audit7 received logs/2envelopes and1offline drop with exact build/context; keep real-user reliability/performance metrics TODO.
-- **Sources and local references:** [SRC-MON-02](Documents/Monitoring/m7-monitoring-release.md); [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md); [SRC-REL-01](Documents/Release/v10-validation.md).
-- **Required figures/tables:** Audit attempt/receipt/drop table; no unsupported graphs.
-- **Available evidence:** Technical reconciliation narrative only.
-- **Missing information/evidence:** Private exports not copied; anonymized real-user aggregates and v10 receipt absent.
+- **Required content:** Analyze the 223-row received-log snapshot by six releases, separating 28 known audit-host logs from 195 unattributed release logs. Present v12 32-row breakdown and descriptive duration statistics with n and nearest-rank p95; keep user-level reliability/accuracy claims out.
+- **Sources and local references:** [SRC-MON-04](Documents/Monitoring/sentry-live-evidence-2026-12-24.md); [EVD-MON-01](Evidence/Monitoring/received-log-summary.json); [EVD-MON-03](Evidence/Monitoring/counts-by-release.csv); [EVD-MON-04](Evidence/Monitoring/recorded-durations.csv).
+- **Required figures/tables:** Per-release/event counts, v11/v12 observed duration table, live v12 dashboard screenshot; retain small-sample and mixed-cohort caveats.
+- **Available evidence:** Full 223/223 UI export reconciliation, 32/223 v12 UI filter match, projected technical CSV, reproducible analysis and live figures.
+- **Missing information/evidence:** Confirmed >=5 external-user cohort/time windows and client attempt/drop counts remain unavailable. This snapshot is not a participant study, crash-free rate or OCR accuracy benchmark.
 - **Dependencies:** Indexed local sources above; the listed missing evidence is required for finalization, but a qualified partial draft can proceed. Follow the work-package order; final assembly waits for package review.
 - **Related sections (editorial cross-references, not scheduling edges):** 6.4; Appendix F.
 - **Expected output (relative to report/):** `section/6_evaluation.tex`; planning only, not written here.
@@ -1015,11 +1015,11 @@ Each package acceptance: complete owned subsections, indexed traceable sources, 
 
 - **Status:** PARTIAL.
 - **Writing objective:** Present application monitoring evidence accurately within the evidence boundary.
-- **Required content:** Document audit7small technical sample and payload/receipt/drop distinctions; use sanitized aggregate only.
-- **Sources and local references:** [SRC-MON-02](Documents/Monitoring/m7-monitoring-release.md); [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md).
-- **Required figures/tables:** Reconciliation/denominator table.
-- **Available evidence:** Recorded audit narrative.
-- **Missing information/evidence:** Privacy-approved export/figure and external-user aggregates.
+- **Required content:** Provide live received-log sources, source hashes and projection schema, UI filter/settings, counts/durations and historical audit separation; exclude raw JSONL, IDs, DSN and browser profile data.
+- **Sources and local references:** [SRC-MON-04](Documents/Monitoring/sentry-live-evidence-2026-12-24.md); [EVD-MON-07](Evidence/Monitoring/README.md); [EVD-MON-05](Evidence/Monitoring/projection-provenance.json); [IMG-MON-01](Images/Monitoring/sentry-7d-overview.png); [IMG-MON-02](Images/Monitoring/sentry-v12-received-ocr.png).
+- **Required figures/tables:** Live overview/v12 receipt figures, per-release/event counters, field projection and metric limitations.
+- **Available evidence:** Live UI captures, all 223 projected rows, repeatable local statistics and exact-copy v11 policy. Raw export remains private.
+- **Missing information/evidence:** Participant provenance cannot be recovered from metadata alone; client attempt/drop denominator and unique-user metrics are not available.
 - **Dependencies:** Indexed local sources above; the listed missing evidence is required for finalization, but a qualified partial draft can proceed. Follow the work-package order; final assembly waits for package review.
 - **Related sections (editorial cross-references, not scheduling edges):** 6.4–6.5.
 - **Expected output (relative to report/):** `section/9_appendix.tex`; planning only, not written here.

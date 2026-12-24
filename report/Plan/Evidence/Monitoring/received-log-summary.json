@@ -1,0 +1,213 @@
+{
+  "scope": "Sentry received-log snapshot; mixed QA/pilot/unattributed traffic, not a user study",
+  "dashboard_rows_at_export": 223,
+  "exported_rows": 223,
+  "project_slug": "smart-study-scanner",
+  "project_id": "4512627430522880",
+  "ui_time_filter": "7D",
+  "oldest_event_utc": "2026-12-19T15:42:56.608+00:00",
+  "newest_event_utc": "2026-12-24T02:12:26.338+00:00",
+  "by_environment": {
+    "monitoring-verification": 10,
+    "evaluation": 213
+  },
+  "by_event": {
+    "catalog.import_completed": 2,
+    "catalog.import_failed": 1,
+    "document.save_failed": 1,
+    "document.saved": 60,
+    "ocr.completed": 63,
+    "ocr.failed": 1,
+    "ocr.retried": 0,
+    "ocr.started": 64,
+    "search.performed": 31
+  },
+  "by_release": [
+    {
+      "label": "audit1",
+      "release": "com.smartscannermonitoringaudit@1.0.0+1",
+      "received_logs": 10,
+      "catalog.import_completed": 1,
+      "catalog.import_failed": 1,
+      "document.save_failed": 1,
+      "document.saved": 1,
+      "ocr.completed": 0,
+      "ocr.failed": 0,
+      "ocr.retried": 0,
+      "ocr.started": 0,
+      "search.performed": 6
+    },
+    {
+      "label": "audit7",
+      "release": "com.smartstudyscanner.mobile@1.0.0-m7.7+7",
+      "received_logs": 3,
+      "catalog.import_completed": 0,
+      "catalog.import_failed": 0,
+      "document.save_failed": 0,
+      "document.saved": 0,
+      "ocr.completed": 0,
+      "ocr.failed": 1,
+      "ocr.retried": 0,
+      "ocr.started": 1,
+      "search.performed": 1
+    },
+    {
+      "label": "audit8",
+      "release": "com.smartstudyscanner.mobile@1.0.0-m7.8+8",
+      "received_logs": 15,
+      "catalog.import_completed": 0,
+      "catalog.import_failed": 0,
+      "document.save_failed": 0,
+      "document.saved": 5,
+      "ocr.completed": 5,
+      "ocr.failed": 0,
+      "ocr.retried": 0,
+      "ocr.started": 5,
+      "search.performed": 0
+    },
+    {
+      "label": "v9",
+      "release": "com.smartstudyscanner.mobile@1.0.0+9",
+      "received_logs": 66,
+      "catalog.import_completed": 1,
+      "catalog.import_failed": 0,
+      "document.save_failed": 0,
+      "document.saved": 18,
+      "ocr.completed": 19,
+      "ocr.failed": 0,
+      "ocr.retried": 0,
+      "ocr.started": 19,
+      "search.performed": 9
+    },
+    {
+      "label": "v11",
+      "release": "com.smartstudyscanner.mobile@1.0.0+11",
+      "received_logs": 97,
+      "catalog.import_completed": 0,
+      "catalog.import_failed": 0,
+      "document.save_failed": 0,
+      "document.saved": 27,
+      "ocr.completed": 30,
+      "ocr.failed": 0,
+      "ocr.retried": 0,
+      "ocr.started": 30,
+      "search.performed": 10
+    },
+    {
+      "label": "v12",
+      "release": "com.smartstudyscanner.mobile@1.0.0+12",
+      "received_logs": 32,
+      "catalog.import_completed": 0,
+      "catalog.import_failed": 0,
+      "document.save_failed": 0,
+      "document.saved": 9,
+      "ocr.completed": 9,
+      "ocr.failed": 0,
+      "ocr.retried": 0,
+      "ocr.started": 9,
+      "search.performed": 5
+    }
+  ],
+  "completed_outcomes": {
+    "recognized": 56,
+    "no_text": 7
+  },
+  "known_separate_audit_logs": 28,
+  "recorded_durations": [
+    {
+      "label": "audit1",
+      "event": "search.performed",
+      "n": 6,
+      "min_ms": 6.271499998867512,
+      "median_ms": 10.67564999870956,
+      "p95_nearest_rank_ms": 17.964400000870228,
+      "max_ms": 17.964400000870228
+    },
+    {
+      "label": "audit7",
+      "event": "ocr.failed",
+      "n": 1,
+      "min_ms": 32.6846150001511,
+      "median_ms": 32.6846150001511,
+      "p95_nearest_rank_ms": 32.6846150001511,
+      "max_ms": 32.6846150001511
+    },
+    {
+      "label": "audit7",
+      "event": "search.performed",
+      "n": 1,
+      "min_ms": 21.493923999369144,
+      "median_ms": 21.493923999369144,
+      "p95_nearest_rank_ms": 21.493923999369144,
+      "max_ms": 21.493923999369144
+    },
+    {
+      "label": "audit8",
+      "event": "ocr.completed",
+      "n": 5,
+      "min_ms": 93.58361500035971,
+      "median_ms": 441.73792300000787,
+      "p95_nearest_rank_ms": 533.1990000000224,
+      "max_ms": 533.1990000000224
+    },
+    {
+      "label": "v9",
+      "event": "ocr.completed",
+      "n": 19,
+      "min_ms": 171.84484599996358,
+      "median_ms": 444.46149899996817,
+      "p95_nearest_rank_ms": 1230.0896530000027,
+      "max_ms": 1230.0896530000027
+    },
+    {
+      "label": "v9",
+      "event": "search.performed",
+      "n": 9,
+      "min_ms": 14.2850379999727,
+      "median_ms": 29.851269999984652,
+      "p95_nearest_rank_ms": 41.95923099992797,
+      "max_ms": 41.95923099992797
+    },
+    {
+      "label": "v11",
+      "event": "ocr.completed",
+      "n": 30,
+      "min_ms": 159.0721540004015,
+      "median_ms": 373.5887500010431,
+      "p95_nearest_rank_ms": 489.1916160006076,
+      "max_ms": 497.9951149988919
+    },
+    {
+      "label": "v11",
+      "event": "search.performed",
+      "n": 10,
+      "min_ms": 14.715384999290109,
+      "median_ms": 34.59871149988612,
+      "p95_nearest_rank_ms": 527.9529000000039,
+      "max_ms": 527.9529000000039
+    },
+    {
+      "label": "v12",
+      "event": "ocr.completed",
+      "n": 9,
+      "min_ms": 396.0634610000998,
+      "median_ms": 1250.723900000099,
+      "p95_nearest_rank_ms": 2818.824099999969,
+      "max_ms": 2818.824099999969
+    },
+    {
+      "label": "v12",
+      "event": "search.performed",
+      "n": 5,
+      "min_ms": 9.054230999201536,
+      "median_ms": 49.90123100578785,
+      "p95_nearest_rank_ms": 86.27353800088167,
+      "max_ms": 86.27353800088167
+    }
+  ],
+  "p95_method": "nearest rank: sorted values[ceil(0.95*n)-1]; small samples, descriptive only",
+  "unique_users": null,
+  "delivery_rate": null,
+  "ocr_accuracy": null,
+  "crash_free_rate": null
+}

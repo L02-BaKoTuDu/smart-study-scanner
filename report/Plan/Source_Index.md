@@ -1,5 +1,11 @@
 # Report source index
 
+**Live monitoring addendum, 2026-12-24:** use
+[SRC-MON-04](Documents/Monitoring/sentry-live-evidence-2026-12-24.md) and the
+new source table at the end of this index for the observed 223-row export,
+v12 receipt, current diagnostics policy and figures. The original preparation
+snapshot/Git refs below remain historical; they were not silently replaced.
+
 Preparation checks: [validation and restricted-reader simulation](Evidence/validation.md), [original-input hashes](Evidence/preserved-inputs.json), [concurrent input change](Evidence/concurrent-input-changes.json). Optional maintenance tools: [collector](Evidence/prepare_workspace.py), [validator](Evidence/validate_workspace.py). Writers do not need to read or rerun the collector; it would replace generated drafts with the frozen snapshot.
 
 Primary discovery point. Read [Plan.md](Plan.md) and [repository snapshot](Documents/Project_Management/repository-state.md), then only the selected sources. All Local Path values below resolve relative to report/Plan/. Exact original snapshots preserve legacy repository-relative links; use this index for portable discovery. A source's existence never proves its assertions were independently verified.
@@ -101,3 +107,28 @@ Working checkout `cfac5fcf4d9d3e9328936540ab66a3226c1e043a` on report; primary c
 ## Missing primary sources
 
 See Plan.md consolidated gaps and Evidence/missing-evidence.json. In particular: official assignment, actual participant study, safe monitoring aggregates/figures, latest v10 app screenshots/raw QA, prior submitted design reports, final promotion assets, contribution confirmations and live release/CI/deploy verification. Missing evidence is never indexed as present. Historical tracked images do not replace absent current screenshots.
+
+## Live monitoring update — 2026-12-24 (takes precedence for current receipt/policy)
+
+Fetched the requested report branch at `388d077`; no commit/push or app execution
+was performed. Existing copied primary sources remain historical snapshots.
+The absence of monitoring exports/figures noted above is superseded by this
+received-log evidence; external-user attribution and delivery denominators remain
+missing. Do not rerun the historical collector over later report edits.
+
+| Source ID | Local Path (relative to report/Plan) | Original Source | Verification Status |
+| --- | --- | --- | --- |
+| SRC-MON-04 | [Documents/Monitoring/sentry-live-evidence-2026-12-24.md](Documents/Monitoring/sentry-live-evidence-2026-12-24.md) | Live Sentry UI/export observation, 2026-12-24 | Observed receipt, interpreted with explicit limitations |
+| SRC-MON-05 | [Documents/Monitoring/v11-diagnostics-release.md](Documents/Monitoring/v11-diagnostics-release.md) | mobile/docs/v11-diagnostics-release.md @ 388d07798e33044a756ff2893532d1694d6bae98 | Exact Git snapshot; current policy reference, historical QA narrative |
+| EVD-MON-01 | [Evidence/Monitoring/received-log-summary.json](Evidence/Monitoring/received-log-summary.json) | Projected live 223-row export | Counts/statistics recalculated; unknown metrics null |
+| EVD-MON-02 | [Evidence/Monitoring/received-events.sanitized.csv](Evidence/Monitoring/received-events.sanitized.csv) | Strict field projection of privately held live export | 223 rows, no ID/trace/content columns |
+| EVD-MON-03 | [Evidence/Monitoring/counts-by-release.csv](Evidence/Monitoring/counts-by-release.csv) | Recalculated from projected CSV | Six releases, nine event counters |
+| EVD-MON-04 | [Evidence/Monitoring/recorded-durations.csv](Evidence/Monitoring/recorded-durations.csv) | Recalculated from projected CSV | n/median/nearest-rank p95; descriptive only |
+| EVD-MON-05 | [Evidence/Monitoring/projection-provenance.json](Evidence/Monitoring/projection-provenance.json) | Raw hash and deterministic field-projection metadata | No raw export copied |
+| EVD-MON-06 | [Evidence/Monitoring/summarize_sentry_export.py](Evidence/Monitoring/summarize_sentry_export.py) | Local deterministic analysis script | No network/app operations; private input required only to rerun |
+| EVD-MON-07 | [Evidence/Monitoring/README.md](Evidence/Monitoring/README.md) | Self-contained live evidence guide | Writer-facing guide and query/privacy boundary |
+| EVD-MON-08 | [Evidence/Monitoring/validate_monitoring_evidence.py](Evidence/Monitoring/validate_monitoring_evidence.py) | Focused document/data validator for live update | Recalculates hashes/counters/durations and checks links |
+| IMG-MON-01 | [Images/Monitoring/sentry-7d-overview.png](Images/Monitoring/sentry-7d-overview.png) | Sentry UI capture, 2026-12-24 | Fresh unmodified screenshot; 223 mixed received logs |
+| IMG-MON-02 | [Images/Monitoring/sentry-v12-received-ocr.png](Images/Monitoring/sentry-v12-received-ocr.png) | Sentry UI capture, 2026-12-24 | Fresh unmodified screenshot; v12 filter and real OCR attributes |
+
+Use [the focused validator](Evidence/Monitoring/validate_monitoring_evidence.py) for this live update. The original validator hard-codes its old HEAD/origin-main/clean-tree invariants and overwrites its historical narrative; those are not acceptance conditions for the authorized live fetch and preserved private dirty files.

@@ -18,7 +18,7 @@
     "priority": "P0",
     "missing": "Real-user interaction/reliability/performance aggregates and meaningful retest",
     "sections": "6.5\u20136.6; 7.4; F/G",
-    "action": "Obtain privacy-reviewed aggregate with version/time/denominators and actual retest; distinguish internal audit traffic."
+    "action": "Live received-log counters/durations are available in SRC-MON-04. Obtain cohort-linked >=5 participant observations and retest evidence before claiming real-user performance/reliability; separate QA and historical audits."
   },
   {
     "id": "CONTRIBUTIONS",
@@ -44,9 +44,9 @@
   {
     "id": "MONITORING-EXPORT",
     "priority": "P1",
-    "missing": "Privacy-reviewed Sentry figure/query/export and exact release receipt",
+    "missing": "External-participant provenance and client attempted/sent/dropped denominators; live received-log figures/export projection now available",
     "sections": "6.4\u20136.5; F",
-    "action": "Owner prepares sanitized aggregate/crop; never copy private Information audit raw files or imply v10 participants generated audit7 logs."
+    "action": "Use SRC-MON-04/EVD-MON-01..08 and IMG-MON-01/02 for verified receipt/counts; do not equate mixed logs to unique users or delivery/accuracy rates."
   },
   {
     "id": "RELEASE-PROVENANCE",
