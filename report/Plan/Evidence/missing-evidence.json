@@ -1,0 +1,100 @@
+[
+  {
+    "id": "ASG-PRIMARY",
+    "priority": "P0",
+    "missing": "Official Assignment3 brief/rubric/AI rules and deadline",
+    "sections": "All; front matter; 8",
+    "action": "Obtain primary assignment sheet; confirm deliverables/weights; do not infer marks from handoff."
+  },
+  {
+    "id": "UX-STUDY",
+    "priority": "P0",
+    "missing": ">=5 non-team participant/consent/task/questionnaire records",
+    "sections": "6.2\u20136.3,6.6; Appendices D/E",
+    "action": "Team runs or supplies actual anonymized study; keep identities/contacts private. Four feedback records do not meet participant requirement."
+  },
+  {
+    "id": "EVAL-METRICS",
+    "priority": "P0",
+    "missing": "Real-user interaction/reliability/performance aggregates and meaningful retest",
+    "sections": "6.5\u20136.6; 7.4; F/G",
+    "action": "Obtain privacy-reviewed aggregate with version/time/denominators and actual retest; distinguish internal audit traffic."
+  },
+  {
+    "id": "CONTRIBUTIONS",
+    "priority": "P0",
+    "missing": "Confirmed roster/student IDs/member contributions and review",
+    "sections": "Front matter; 4.4; 8.3\u20138.4",
+    "action": "Resolve duplicated IDs in main.tex; members confirm work/review without invented effort percentages."
+  },
+  {
+    "id": "LATEST-SCREENS",
+    "priority": "P1",
+    "missing": "Actual v10 UI/QA images/install logs",
+    "sections": "3.3; 5.3\u20135.4; 7.4",
+    "action": "Supply screenshots of real v10/engine/device; preserve privacy; older screenshots only with historical captions."
+  },
+  {
+    "id": "ASSIGNMENT-BASELINES",
+    "priority": "P1",
+    "missing": "Submitted Assignment1/2 reports, Figma/prototype/exports",
+    "sections": "1.6; 3.1; 3.5",
+    "action": "Supply exact submitted versions; historical discovery is partial evidence only."
+  },
+  {
+    "id": "MONITORING-EXPORT",
+    "priority": "P1",
+    "missing": "Privacy-reviewed Sentry figure/query/export and exact release receipt",
+    "sections": "6.4\u20136.5; F",
+    "action": "Owner prepares sanitized aggregate/crop; never copy private Information audit raw files or imply v10 participants generated audit7 logs."
+  },
+  {
+    "id": "RELEASE-PROVENANCE",
+    "priority": "P1",
+    "missing": "Current asset accessibility, tag target and source\u2194APK confirmation",
+    "sections": "5.8\u20135.9; A",
+    "action": "Owner/read-only live check release/tag/asset SHA/build source; cached documentation is not live verification."
+  },
+  {
+    "id": "BACKEND-CI",
+    "priority": "P1",
+    "missing": "Deployment revision/current health and actual remote CI/review links",
+    "sections": "4.3; 5.6\u20135.7",
+    "action": "Collect read-only deploy/run evidence with tested SHA; no inferred green CI from merged PR."
+  },
+  {
+    "id": "PROMOTION",
+    "priority": "P1",
+    "missing": "Actual landing page/feedback link/A0 poster PDF/Behance",
+    "sections": "5.9; A",
+    "action": "Team supplies completed public artifacts and access instructions; README scaffolds are not deployment evidence."
+  },
+  {
+    "id": "OCR-QUALITY",
+    "priority": "P1",
+    "missing": "Raw corrected benchmark/labels and target-specific quality/resource evidence",
+    "sections": "2.7; 5.5; 6.6",
+    "action": "Supply permitted corpus/aggregate methodology or retain unassessed target; no invented80% result."
+  },
+  {
+    "id": "PHYSICAL-TIMING",
+    "priority": "P1",
+    "missing": "Per-case record for timing-sensitive in-flight delete on exact v10",
+    "sections": "5.3\u20135.5; 7.4",
+    "action": "Ask owner to identify R19 run/version/timing; distinguish later all-pass declaration from earlier unresolved timing evidence."
+  },
+  {
+    "id": "DIAGRAMS",
+    "priority": "P2",
+    "missing": "Current architecture/dataflow diagram figures",
+    "sections": "2.1,2.3,2.5\u20132.6",
+    "action": "Later writer renders code-derived diagram from collected references; label as derived, not design export."
+  },
+  {
+    "id": "BIBLIOGRAPHY",
+    "priority": "P2",
+    "missing": "Exact official external reference editions/access dates",
+    "sections": "References",
+    "action": "Verify version-specific official docs when writing; no fabricated source quotes or citation details."
+  }
+]

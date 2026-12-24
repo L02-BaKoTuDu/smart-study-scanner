@@ -1,0 +1,18 @@
+{
+  "report/hcmut.png": "370a473c28b0a76b64a0d9518483ddf196c18a6f096445c4a878db6adafb9e31",
+  "report/main.tex": "82df1a3dfd0d6f48105cae483a1793582d44bce67b087d59b527fcc9d5dcff11",
+  "report/preamble.tex": "3e8fea3753f4896f123e9c4c5b3423f78d407fb95f16121457d7f59001968d78",
+  "report/template.md": "cab2dc28fdeeca73ff1cfe9e19e0d41cf0d15251e32639d660d16ef15d90d9f1",
+  "report/Plan/Sections.md": "cab2dc28fdeeca73ff1cfe9e19e0d41cf0d15251e32639d660d16ef15d90d9f1",
+  "report/Plan/Task.md": "9fd2da8411aeab7dc14399ba5b94acc4125c93b9f3f70ba304de90afa5a3af08",
+  "report/section/1_overview.tex": "1ffab1fa398f661b0c659607ff21a3c1268d1a25bbb86e97a3fb782d2ec3fe55",
+  "report/section/2_architecture.tex": "080536ce874b41d77410e12f8741ecafd628b1fe92d5dfe1bbb77c10ab79e552",
+  "report/section/3_UX.tex": "412c9a58abd452f76b610e38b89c8863ead06d26b0c5de955827db48729b5393",
+  "report/section/4_development.tex": "b31b3f34e31c5dbf3e6278fd9f406a7d292747446e733ffe8232dff145b5ce21",
+  "report/section/5_testing_deploy.tex": "c25f6d64572789171007abc6758a6c881cca292fc555575201920f55b695e5b7",
+  "report/section/6_evaluation.tex": "4e38a98cfc1880b028894a0af1649d2855239acdd9f4b4571c61ad322b8ab39a",
+  "report/section/7_problems.tex": "59df3367e5426d4d100b682436c65f47af724863c7019fec1d22a9c6f112ebbb",
+  "report/section/8_AI_usage.tex": "94cb3ab8b7663ae665f4dd7999614fed46cb414d24cae17954a06a23e4c8688e",
+  "report/section/9_appendix.tex": "20040e81c52c4d757d3234c1e9b4590493d2880be7db3a341ab409020ff1c26c",
+  "report/Plan/Usability Survey/survey.md": "1bd7a4c2a1592b8d35b24b43064d49ca163387d34436f53c5dff116db39b9521"
+}

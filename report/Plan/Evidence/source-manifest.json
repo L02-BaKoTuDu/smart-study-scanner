@@ -1,0 +1,897 @@
+{
+  "checkout": "cfac5fcf4d9d3e9328936540ab66a3226c1e043a",
+  "implementation": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+  "date": "2026-12-24",
+  "sources": [
+    {
+      "id": "SRC-PROD-01",
+      "path": "Documents/Product/current-readme.md",
+      "original": "README.md @ 7f0fdf2cf5a5",
+      "section": "1; 5.8–5.9",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "a9779c7921656e693b510e5a6cf4b13312adac639506b5390615d81e73cc29bc"
+    },
+    {
+      "id": "SRC-PROD-02",
+      "path": "Documents/Product/assignment1-direction.md",
+      "original": "docs/01-project-direction.md @ 7f0fdf2cf5a5",
+      "section": "1.1–1.4; 1.6",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "75424f81e88eba1cffe7ce1f9f6c28833e2bce32fe41387760af43d96622eca6"
+    },
+    {
+      "id": "SRC-PROD-03",
+      "path": "Documents/Product/assignment1-research.md",
+      "original": "docs/02-research-evidence.md @ 7f0fdf2cf5a5",
+      "section": "1.2–1.4; 6.1",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "1679651c97a8440a34205edbe38541df10585183fcad84bf4c33cda2cb93b110"
+    },
+    {
+      "id": "SRC-PROD-04",
+      "path": "Documents/Product/mvp-specification.md",
+      "original": "mobile/docs/specifications/mvp-scope.md @ 7f0fdf2cf5a5",
+      "section": "1.5; 2; 7",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "20f1f82a79d90a22d2091f86031652c0d1183de0c95d665050d2b54c65cbbcf9"
+    },
+    {
+      "id": "SRC-ARCH-01",
+      "path": "Documents/Architecture/architecture-specification.md",
+      "original": "mobile/docs/architecture.md @ 7f0fdf2cf5a5",
+      "section": "2",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "5706bb83fceaca1d93179b540251cd12a111964dd07902810085eebc632aa319"
+    },
+    {
+      "id": "SRC-ARCH-02",
+      "path": "Documents/Architecture/implementation-decisions.md",
+      "original": "mobile/docs/implementation-decisions.md @ 7f0fdf2cf5a5",
+      "section": "2.10; 4.5",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "4028bddb78b7ccfc0ccb2fc9534af9f0a37884c8417e94272bab9b4e86947189"
+    },
+    {
+      "id": "SRC-MOB-01",
+      "path": "Documents/Mobile/current-readme.md",
+      "original": "mobile/README.md @ 7f0fdf2cf5a5",
+      "section": "2; 5.8",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "c06ae7ed4a1b4e6500e695f7039ae242e206b675730c441cf877c1c9402d1e72"
+    },
+    {
+      "id": "SRC-BE-01",
+      "path": "Documents/Backend/backend-readme.md",
+      "original": "backend/README.md @ 7f0fdf2cf5a5",
+      "section": "2.4; 5.7",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "4c34d548a6a8658f760900f5989e4a89f78a8584ee7f4aabb5aa23a6a3643aae"
+    },
+    {
+      "id": "SRC-BE-02",
+      "path": "Documents/Backend/api-documentation.md",
+      "original": "docs/05-api-documentation.md @ 7f0fdf2cf5a5",
+      "section": "2.4; Appendix B",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "a04423dd4faa9b9267a35a9a3d593192cfe545018d9d2aacf519246c7b6d654d"
+    },
+    {
+      "id": "SRC-TEST-01",
+      "path": "Documents/Testing/api-testing-guide.md",
+      "original": "docs/06-api-testing-guide.md @ 7f0fdf2cf5a5",
+      "section": "5.1–5.3; Appendix C",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "bbcf9e1632a59e3f11078dbd16c0cb0f1083a3db8c442dc4a0bd8d50213a345c"
+    },
+    {
+      "id": "SRC-TEST-02",
+      "path": "Documents/Testing/test-foundation.md",
+      "original": "mobile/docs/test-foundation.md @ 7f0fdf2cf5a5",
+      "section": "5.1–5.2",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "ace50c317a2decaaba28f11cfcfcef7e809d85701bdef59ba22b0b3290b01329"
+    },
+    {
+      "id": "SRC-TEST-03",
+      "path": "Documents/Testing/m5-verification.md",
+      "original": "mobile/docs/m5-catalog-monitoring-verification.md @ 7f0fdf2cf5a5",
+      "section": "2.4; 5.3; 6.4–6.5",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "1161f935f84203800597b879bf04f805c3d6a5a1078c72ec9a895192dfe83222"
+    },
+    {
+      "id": "SRC-TEST-04",
+      "path": "Documents/Testing/m6-verification.md",
+      "original": "mobile/docs/m6-verification.md @ 7f0fdf2cf5a5",
+      "section": "5.3–5.5",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "fa8c18d4800fba03b48ca503c2956284456c9d515ca70769e117fa93862d73e8"
+    },
+    {
+      "id": "SRC-REL-01",
+      "path": "Documents/Release/v10-validation.md",
+      "original": "mobile/docs/v10-apk-validation.md @ 7f0fdf2cf5a5",
+      "section": "5.4; 5.8; 7.4",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "a481afb367ed335dc9682f595f9c0dfd6eeed8451bf0ea486840e35911b0f979"
+    },
+    {
+      "id": "SRC-REL-02",
+      "path": "Documents/Release/m7-integration.md",
+      "original": "mobile/docs/m7-integration.md @ 7f0fdf2cf5a5",
+      "section": "2.7; 5.8",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "f64485f7e3f66ad00388b190adf2cd3c74b1b8f8b01c6c51bc25bcefda124f95"
+    },
+    {
+      "id": "SRC-MON-01",
+      "path": "Documents/Monitoring/monitoring-specification.md",
+      "original": "mobile/docs/monitoring.md @ 7f0fdf2cf5a5",
+      "section": "2.9; 6.4",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "6899248730d565aec5fb68ce12c5a14d1c212555c7078d70a77e0d3fcb04255e"
+    },
+    {
+      "id": "SRC-MON-02",
+      "path": "Documents/Monitoring/m7-monitoring-release.md",
+      "original": "mobile/docs/m7-monitoring-release.md @ 7f0fdf2cf5a5",
+      "section": "5.5; 6.4–6.5; 7.3–7.4",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "2321980f987ce12db75122f6f24eede0eb4e769f398ca79be5538099a83cb894"
+    },
+    {
+      "id": "SRC-UX-02",
+      "path": "Usability Survey/participant-protocol.md",
+      "original": "mobile/docs/m7-participant-protocol.md @ 7f0fdf2cf5a5",
+      "section": "6.1–6.3; Appendix D",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "57ffc8800e5a1cc6d6ff4011fb339dc63207d2776aeb0881932261574d8610b5"
+    },
+    {
+      "id": "SRC-UX-03",
+      "path": "Usability Survey/post-m7-improvements.md",
+      "original": "mobile/docs/post-m7-feedback.md @ 7f0fdf2cf5a5",
+      "section": "3.5; 4.2; 7",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "61c7c4cd1ca5695daeaa451f2b20db01ac2bccc88b748fd272b6783581a9734b"
+    },
+    {
+      "id": "SRC-UX-04",
+      "path": "Documents/Testing/redmi-checklist.md",
+      "original": "mobile/docs/redmi-self-test.md @ 7f0fdf2cf5a5",
+      "section": "5.3–5.4; Appendix C",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "2abcf46ebd3bc9b4b5c8740ca54b5d5a05c5a0fed30d0517ef60c659172fc7db"
+    },
+    {
+      "id": "SRC-PM-01",
+      "path": "Documents/Project_Management/development-workflow.md",
+      "original": "mobile/tmp/plans/WORKFLOW.md @ 7f0fdf2cf5a5",
+      "section": "4.1–4.3",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "0a783204db4ca9138c3fbeb345d156d3e1fa6bd89d4aecd1a858e2ec645fe4cc"
+    },
+    {
+      "id": "SRC-PM-02",
+      "path": "Documents/Project_Management/progress-history.md",
+      "original": "mobile/tmp/plans/PROGRESS.md @ 7f0fdf2cf5a5",
+      "section": "4; 5; 7",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "400874ab414a8c00180e1d7c4b0072051738174e2f4337e7bd4d5c70ea1a470e"
+    },
+    {
+      "id": "SRC-PM-03",
+      "path": "Documents/Project_Management/mobile-handoff.md",
+      "original": "mobile/HANDOFF.md @ 7f0fdf2cf5a5",
+      "section": "4; 5; 7",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "4c23d2e60aa49853e4910ab80216764bc9f0c554f48333cd4719a48ffcfc07af"
+    },
+    {
+      "id": "SRC-AI-01",
+      "path": "Documents/AI_Assistance/root-statement.md",
+      "original": "AI_ASSISTANCE.md @ 7f0fdf2cf5a5",
+      "section": "8",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "8db03204d37e17f78064b373a9d367816c6fb00ec8f7069d387b0dd061d2a1d8"
+    },
+    {
+      "id": "SRC-AI-02",
+      "path": "Documents/AI_Assistance/mobile-contribution-history.md",
+      "original": "mobile/AI_ASSISTANCE.md @ cfac5fcf4d9d (historical; replaced by root statement on main)",
+      "section": "8; Appendix H",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "8a060b0d3a977a024d53b1a373c3935166582be7b123714c568a10f865d5c6a8"
+    },
+    {
+      "id": "SRC-AI-03",
+      "path": "Documents/AI_Assistance/logo-provenance.md",
+      "original": "mobile/assets/brand/README.md @ 7f0fdf2cf5a5",
+      "section": "3.1; 8.1; 8.5",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "a8374aa2fb1a99fbcb88fc125f0731ca4c5c260527995530d3191151ddd431e6"
+    },
+    {
+      "id": "SRC-TEST-05",
+      "path": "Documents/Testing/verification-policy.md",
+      "original": "mobile/tmp/plans/VERIFICATION.md @ 7f0fdf2cf5a5",
+      "section": "5.1; 5.4; 5.8",
+      "type": "Original documentation",
+      "status": "Snapshot; historical assertions require reconciliation",
+      "category": "original",
+      "sha256": "ea9e95f5ad60f130a99d6cb2433511f92642db6996337bef478711b750c05478"
+    },
+    {
+      "id": "SRC-UX-01",
+      "path": "Usability Survey/survey.md",
+      "original": "Existing untracked report/Plan/Usability Survey/survey.md",
+      "section": "6.3; 7.1–7.2",
+      "type": "User feedback",
+      "status": "Four feedback records; participant count unknown",
+      "category": "preserved",
+      "sha256": "1bd7a4c2a1592b8d35b24b43064d49ca163387d34436f53c5dff116db39b9521"
+    },
+    {
+      "id": "SRC-PLAN-01",
+      "path": "Sections.md",
+      "original": "Existing report/Plan/Sections.md",
+      "section": "All",
+      "type": "Original documentation",
+      "status": "Owner-supplied outline; preserved",
+      "category": "preserved",
+      "sha256": "cab2dc28fdeeca73ff1cfe9e19e0d41cf0d15251e32639d660d16ef15d90d9f1"
+    },
+    {
+      "id": "SRC-TASK-01",
+      "path": "Task.md",
+      "original": "Existing report/Plan/Task.md",
+      "section": "Preparation scope",
+      "type": "Original documentation",
+      "status": "Owner instructions; preserved",
+      "category": "preserved",
+      "sha256": "9fd2da8411aeab7dc14399ba5b94acc4125c93b9f3f70ba304de90afa5a3af08"
+    },
+    {
+      "id": "CFG-01",
+      "path": "Evidence/Configuration/mobile__package.json",
+      "original": "mobile/package.json @ 7f0fdf2cf5a5",
+      "section": "2.2; 5.1; 5.6–5.8",
+      "type": "Configuration evidence",
+      "status": "Exact Git blob; not execution evidence",
+      "category": "configuration",
+      "sha256": "a075114e484af43c39ae28f64954a48e077b1806e8eab832ed89ce8c98cec4c7"
+    },
+    {
+      "id": "CFG-02",
+      "path": "Evidence/Configuration/backend__package.json",
+      "original": "backend/package.json @ 7f0fdf2cf5a5",
+      "section": "2.2; 5.1; 5.6–5.8",
+      "type": "Configuration evidence",
+      "status": "Exact Git blob; not execution evidence",
+      "category": "configuration",
+      "sha256": "fbb0bd780ed3717995fbfd07ec2a83c4f55f99bea11c0eff4e6344c8a7c1b679"
+    },
+    {
+      "id": "CFG-03",
+      "path": "Evidence/Configuration/mobile__app.config.js",
+      "original": "mobile/app.config.js @ 7f0fdf2cf5a5",
+      "section": "2.2; 5.1; 5.6–5.8",
+      "type": "Configuration evidence",
+      "status": "Exact Git blob; not execution evidence",
+      "category": "configuration",
+      "sha256": "508b015f5e4791a12e75c952f7934e3364be613e0f214c52500207c27beeee49"
+    },
+    {
+      "id": "CFG-04",
+      "path": "Evidence/Configuration/mobile__eas.json",
+      "original": "mobile/eas.json @ 7f0fdf2cf5a5",
+      "section": "2.2; 5.1; 5.6–5.8",
+      "type": "Configuration evidence",
+      "status": "Exact Git blob; not execution evidence",
+      "category": "configuration",
+      "sha256": "0e58ebff89496947baa96238dbf75309eca95c65561bb5e58971f416f8055df5"
+    },
+    {
+      "id": "CFG-05",
+      "path": "Evidence/Configuration/.github__workflows__android-ci.yml",
+      "original": ".github/workflows/android-ci.yml @ 7f0fdf2cf5a5",
+      "section": "2.2; 5.1; 5.6–5.8",
+      "type": "Configuration evidence",
+      "status": "Exact Git blob; not execution evidence",
+      "category": "configuration",
+      "sha256": "1ad231e7bfa6776b694d93907724a81b8fe594b2bbd1140b36de721ed6d236d5"
+    },
+    {
+      "id": "CFG-06",
+      "path": "Evidence/Configuration/.github__workflows__backend.yml",
+      "original": ".github/workflows/backend.yml @ 7f0fdf2cf5a5",
+      "section": "2.2; 5.1; 5.6–5.8",
+      "type": "Configuration evidence",
+      "status": "Exact Git blob; not execution evidence",
+      "category": "configuration",
+      "sha256": "56ac0bd944b1207241f9dae9c0ba15a3c1d98c2566a280c15c23a6b43c0d2dbb"
+    },
+    {
+      "id": "CFG-07",
+      "path": "Evidence/Configuration/backend__render.yaml",
+      "original": "backend/render.yaml @ 7f0fdf2cf5a5",
+      "section": "2.2; 5.1; 5.6–5.8",
+      "type": "Configuration evidence",
+      "status": "Exact Git blob; not execution evidence",
+      "category": "configuration",
+      "sha256": "b1eb45d6ef8f5d5012faba018b8b9deb52a47c03f3d4a15122e3361d2a748c11"
+    },
+    {
+      "id": "CFG-08",
+      "path": "Evidence/Configuration/mobile__jest.config.js",
+      "original": "mobile/jest.config.js @ 7f0fdf2cf5a5",
+      "section": "2.2; 5.1; 5.6–5.8",
+      "type": "Configuration evidence",
+      "status": "Exact Git blob; not execution evidence",
+      "category": "configuration",
+      "sha256": "c39c5c28f2de075a51515550726bba60c73758ba8bde55892f8a3e27a4ed7d61"
+    },
+    {
+      "id": "CFG-09",
+      "path": "Evidence/Configuration/backend__jest.config.js",
+      "original": "backend/jest.config.js @ 7f0fdf2cf5a5",
+      "section": "2.2; 5.1; 5.6–5.8",
+      "type": "Configuration evidence",
+      "status": "Exact Git blob; not execution evidence",
+      "category": "configuration",
+      "sha256": "c906c7e0856ce4cdf6febe89fa9f16692db3650ac457c5bfade3b109d7be8faa"
+    },
+    {
+      "id": "EVD-CODE-01",
+      "path": "Evidence/inspected-code.json",
+      "original": "Git blobs @ 7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+      "section": "2; 3; 5; 6",
+      "type": "Configuration evidence",
+      "status": "Hashed source/symbol ledger; summaries below supply portable content",
+      "category": "evidence",
+      "sha256": "df5e82da6027d95b860a6ec7ea09500a1b9c39acb232f2b3f25e65cb7d9394f3"
+    },
+    {
+      "id": "EVD-GIT-01",
+      "path": "Evidence/git-history.txt",
+      "original": "Local cached origin/main history",
+      "section": "4.2–4.4",
+      "type": "Configuration evidence",
+      "status": "Local history only; no live GitHub query",
+      "category": "evidence",
+      "sha256": "4192f92ee70f8b28a05bb58ded831ba1179d7546eccd66699be96e8d59be7cdc"
+    },
+    {
+      "id": "SRC-STATE-01",
+      "path": "Documents/Project_Management/repository-state.md",
+      "original": "Local Git refs/history; current checkout; current source blobs",
+      "section": "All",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "60e012a26b8fbc60113335fe7aa6ce6366c687761c850df5e68099efe34f9c6e"
+    },
+    {
+      "id": "SRC-ARCH-03",
+      "path": "Documents/Architecture/implemented-system.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "2.1–2.3; 2.10",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "b69539b50181de2959a948aaf8bfa3cceb26701ca6e81c6fe11df65ed0d3b469"
+    },
+    {
+      "id": "SRC-MOB-02",
+      "path": "Documents/Mobile/storage-state-and-search.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "2.5–2.6; 2.9; 3.4",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "281e9cf911d7860f5abc07fe3d14e1c04a8e6aa479785b92770b06f581df56ce"
+    },
+    {
+      "id": "SRC-MOB-03",
+      "path": "Documents/Mobile/ocr-integration.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "2.7; 5.5; 6.6",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "69a698b5f1f746c71a455d43f7697edb0960204bc41aa15a94772e99b6c9af7f"
+    },
+    {
+      "id": "SRC-MOB-04",
+      "path": "Documents/Mobile/flows-and-ui.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "3; 7",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "1522e8ea460a4c58e35350b6e53b8c955b2537691886b3e52cd36f20a2701bca"
+    },
+    {
+      "id": "SRC-BE-03",
+      "path": "Documents/Backend/implemented-api-and-catalog.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "2.4; 2.9; 5.7",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "f31c7f60de936dc18ebdb91b786fbbe6007579eb275d0fe91686b8dcf04ac2a6"
+    },
+    {
+      "id": "SRC-MON-03",
+      "path": "Documents/Monitoring/implemented-monitoring-and-results.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "2.9; 6.4–6.5",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "a2a15b5d90ead3c99b56da92982ecc8d484fd19131210696f5e973faa53157f9"
+    },
+    {
+      "id": "SRC-TEST-06",
+      "path": "Documents/Testing/evidence-summary.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "5; 6.7; 7.4",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "8b71b50a7e74e356f83bff2051d3fd7c76fe20b3fc61d681bd8df9f70051f510"
+    },
+    {
+      "id": "SRC-CI-01",
+      "path": "Documents/CI_CD/implemented-pipelines.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "5.6",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "b9f3f5d2d190556105bc54aedb42c635eecea324a31b68388b9929dd1407c576"
+    },
+    {
+      "id": "SRC-REL-03",
+      "path": "Documents/Release/artifact-and-distribution.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "5.8–5.10; Appendix A",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "d454bfc39cedb149f31b90b83adf597ef168cd1df03721029d167b500d3294ad"
+    },
+    {
+      "id": "SRC-UX-05",
+      "path": "Usability Survey/feedback-traceability.md",
+      "original": "Preserved survey; current Settings/Search/Capture code; post-m7-feedback and v10 validation",
+      "section": "6.2–6.7; 7",
+      "type": "User feedback",
+      "status": "Qualitative source mapped to code; no participant study",
+      "category": "generated",
+      "sha256": "38e0bae3fb3ae0923e34e497f4b5d11f9231eb84700d1753c589174de8adc571"
+    },
+    {
+      "id": "SRC-PM-04",
+      "path": "Documents/Project_Management/contributions-and-process.md",
+      "original": "Implementation inspected at 7f0fdf2cf5a5",
+      "section": "4; 8.3",
+      "type": "Implementation-derived documentation",
+      "status": "Static inspection; no fresh app execution",
+      "category": "generated",
+      "sha256": "a5d073883c305c5d5b3f6cba64acd0d6116fd8d1ef2bef78a2dcdf60a0f7ce3e"
+    },
+    {
+      "id": "SRC-AI-04",
+      "path": "Documents/AI_Assistance/report-preparation-disclosure.md",
+      "original": "Actual work in this preparation session",
+      "section": "8; Appendix H",
+      "type": "Original documentation",
+      "status": "AI-generated preparation; human review pending",
+      "category": "generated",
+      "sha256": "ce6415f912e362807042ab6f642cb893cd3d53d05e20ea91f1d572cbe3db1a8d"
+    },
+    {
+      "id": "SRC-ASG-01",
+      "path": "Assignment/requirements-and-gaps.md",
+      "original": "Repository source search; owner Task.md; secondary mobile documentation",
+      "section": "All",
+      "type": "Original documentation",
+      "status": "Official primary source missing; provisional checklist",
+      "category": "generated",
+      "sha256": "40c78ef093883495f093abd45dcfbaf0a8e663e093705b1a89535df880d77061"
+    },
+    {
+      "id": "IMG-01",
+      "path": "Images/Testing/m1-camera-ready.png",
+      "original": "mobile/docs/evidence/m1-camera-ready.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "01aef12126123f52e220db6cbc637df555f9eb0a22dbada1a36f7fa7565b7da4"
+    },
+    {
+      "id": "IMG-02",
+      "path": "Images/Testing/m1-large-library.png",
+      "original": "mobile/docs/evidence/m1-large-library.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "f5666b6c407ad76c16b2effaee148d64a51b49941f13df678496c12d24edc7d1"
+    },
+    {
+      "id": "IMG-03",
+      "path": "Images/Testing/m1-large-save-keyboard.png",
+      "original": "mobile/docs/evidence/m1-large-save-keyboard.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "3cc92049a8781736d7cfffd2341591596a328f0f9f01b26b9ef131ee667e1bd2"
+    },
+    {
+      "id": "IMG-04",
+      "path": "Images/Application/m1-normal-camera-preview.png",
+      "original": "mobile/docs/evidence/m1-normal-camera-preview.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical M1 normal app; Placeholder",
+      "category": "image",
+      "sha256": "1dbe3e8081c3b1f33660a86108dba1dc9fdf8b62c136bbc7d14c72156b867840"
+    },
+    {
+      "id": "IMG-05",
+      "path": "Images/Application/m1-normal-gallery-preview.png",
+      "original": "mobile/docs/evidence/m1-normal-gallery-preview.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical M1 normal app; Placeholder",
+      "category": "image",
+      "sha256": "d5240973bee197ac0580fb81393298de294e4ab0aee7fb8285b37c86c098f294"
+    },
+    {
+      "id": "IMG-06",
+      "path": "Images/Testing/m1-offline-restart-subject.png",
+      "original": "mobile/docs/evidence/m1-offline-restart-subject.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "f75e789600c4685be8fb31bb7de17f4aa358ffbd07a9866b5e69aa88509c6fd9"
+    },
+    {
+      "id": "IMG-07",
+      "path": "Images/Testing/m1-retained-sqlite-failure.png",
+      "original": "mobile/docs/evidence/m1-retained-sqlite-failure.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "e3de17da559e78c0ec2535968fddab1c0ca7db5cfbe23cf0c66c4b8c7b1c50d5"
+    },
+    {
+      "id": "IMG-08",
+      "path": "Images/Testing/m1-retry-events.png",
+      "original": "mobile/docs/evidence/m1-retry-events.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "b211d5a1cfb033fe56d505c7a2eeefc68d372ea214cd73047957ad76c0c6ff9b"
+    },
+    {
+      "id": "IMG-09",
+      "path": "Images/Testing/m1-transformed-preview.png",
+      "original": "mobile/docs/evidence/m1-transformed-preview.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "4f3b98ed8a1872eec2d220169b628bb6937d86ebe96cead5be5a679bd9f72244"
+    },
+    {
+      "id": "IMG-10",
+      "path": "Images/Testing/pr01-api34-startup.png",
+      "original": "mobile/docs/evidence/pr01-api34-startup.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "28dcc0c144f1bcc3b9e8f1ea2b86b6d136fcc1e4e38bcdb08cc8b6afc64e75bb"
+    },
+    {
+      "id": "IMG-11",
+      "path": "Images/Testing/pr03-api34-offline-pass.png",
+      "original": "mobile/docs/evidence/pr03-api34-offline-pass.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "8abb8b8415d4f7f8eaca99d12cb393e565c10d583ce91987e3649944acf0f04c"
+    },
+    {
+      "id": "IMG-12",
+      "path": "Images/Testing/pr04-api34-offline-ocr.png",
+      "original": "mobile/docs/evidence/pr04-api34-offline-ocr.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "125430b38341591a508a98953485905915b6fe2306284932714b9cddad6e35c6"
+    },
+    {
+      "id": "IMG-13",
+      "path": "Images/Testing/pr04-api34-release-startup.png",
+      "original": "mobile/docs/evidence/pr04-api34-release-startup.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "704a36e11b3c79ad2852d282fb64433730bde0b7e86103b616401337fac2ea66"
+    },
+    {
+      "id": "IMG-14",
+      "path": "Images/Testing/pr05-api34-restart.png",
+      "original": "mobile/docs/evidence/pr05-api34-restart.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "0572f4d482a75ef9acd17748f172c5a05055735aba0b1c02206d932a73c2738c"
+    },
+    {
+      "id": "IMG-15",
+      "path": "Images/Testing/pr05-api34-storage.png",
+      "original": "mobile/docs/evidence/pr05-api34-storage.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "5ac5ef138f3337f4357e9bea29875e65a87b8bcdb5b1881d038fb1a824623629"
+    },
+    {
+      "id": "IMG-16",
+      "path": "Images/Testing/pr06-api34-public-save.png",
+      "original": "mobile/docs/evidence/pr06-api34-public-save.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "ff503798b82504391ff8bd55a30eb0cbde53119e39615e48ba8940e90683a1fb"
+    },
+    {
+      "id": "IMG-17",
+      "path": "Images/Testing/pr06-api34-save-restart.png",
+      "original": "mobile/docs/evidence/pr06-api34-save-restart.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "77267a7bfc980daeb6b8aeef8a81ca9fa1c9eac91e74052a28a488a30334ade7"
+    },
+    {
+      "id": "IMG-18",
+      "path": "Images/Testing/pr07-large-text.png",
+      "original": "mobile/docs/evidence/pr07-large-text.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "62b99b250cae41910473651ed32147c1c408ecca1debb263ec4799f33015ff28"
+    },
+    {
+      "id": "IMG-19",
+      "path": "Images/Testing/pr07-library.png",
+      "original": "mobile/docs/evidence/pr07-library.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "1eadffd76c9e8c0751885876c88adde115478705602a06a06155fc735247fd36"
+    },
+    {
+      "id": "IMG-20",
+      "path": "Images/Testing/pr07-subjects.png",
+      "original": "mobile/docs/evidence/pr07-subjects.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "a242300ed88d6cd5ba14ccdaecb980c095e47d9d663892311e51f81721e1f343"
+    },
+    {
+      "id": "IMG-21",
+      "path": "Images/Testing/pr08-delete-confirmation.png",
+      "original": "mobile/docs/evidence/pr08-delete-confirmation.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "80a5ed085be3e19eabacb50c2d2be832ff2e102ba218c14c160be7d7c3d4695a"
+    },
+    {
+      "id": "IMG-22",
+      "path": "Images/Testing/pr08-duplicate.png",
+      "original": "mobile/docs/evidence/pr08-duplicate.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "27596ddde1101c7eba1dd92d7b6c9f91d1c35449b8d72384b06aee673fded0d6"
+    },
+    {
+      "id": "IMG-23",
+      "path": "Images/Testing/pr08-editor-keyboard.png",
+      "original": "mobile/docs/evidence/pr08-editor-keyboard.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "b77fff404c18a19dadc46fa2305bebf86073dac8528818a1b64c7a65a6185afe"
+    },
+    {
+      "id": "IMG-24",
+      "path": "Images/Testing/pr08-large-editor.png",
+      "original": "mobile/docs/evidence/pr08-large-editor.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "e4fe6e3c2b08b7f5f3f453ceec6b3a13089971a467dfd538762c2189e7485122"
+    },
+    {
+      "id": "IMG-25",
+      "path": "Images/Testing/pr08-large-subjects.png",
+      "original": "mobile/docs/evidence/pr08-large-subjects.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "481fd8569af4b138ffb9ac0fa58ec1f5f31dc0c35d4789c6c3160ccfee1939a6"
+    },
+    {
+      "id": "IMG-26",
+      "path": "Images/Testing/pr08-native-restart.png",
+      "original": "mobile/docs/evidence/pr08-native-restart.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "60cb51261579c820ccf7ea435d6167ba54acb4f243b1ad2652b11ad4f386d129"
+    },
+    {
+      "id": "IMG-27",
+      "path": "Images/Testing/pr08-native-subjects.png",
+      "original": "mobile/docs/evidence/pr08-native-subjects.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "223f3af19906e320d76a0091c692e021fd3c97a9fb3b8a116da1320a49d7e0d8"
+    },
+    {
+      "id": "IMG-28",
+      "path": "Images/Testing/pr08-subject-documents.png",
+      "original": "mobile/docs/evidence/pr08-subject-documents.png @ 7f0fdf2cf5a5",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical verification screenshot; identify host/engine from checkpoint",
+      "category": "image",
+      "sha256": "10b042429dc5f64099dc0cb3a36eb4c3cb9ecca6d8fef77cec1e23f8137df9f9"
+    },
+    {
+      "id": "IMG-29",
+      "path": "Images/Product_Showcase/app-logo-v10.png",
+      "original": "mobile/assets/brand/app-logo.png @ 7f0fdf2cf5a5",
+      "section": "3.1; 7.3; 8.1",
+      "type": "Visual evidence",
+      "status": "Current brand asset; AI-generated; not app screenshot",
+      "category": "image",
+      "sha256": "21d08bff0099a13f64a55d9b97de116ea5d72448ba2ca57039da31aa8a8b848c"
+    },
+    {
+      "id": "IMG-30",
+      "path": "Images/Application/m4-local-library.png",
+      "original": ".cache/m4-running.png (local build session)",
+      "section": "3.3; 5.3",
+      "type": "Visual evidence",
+      "status": "Historical M4 normal Placeholder; shows preserved synthetic M1 docs",
+      "category": "image",
+      "sha256": "fef56e71327673a2c6b66697d9245e9ca458daf83da0ae57ce9c12defb644f25"
+    },
+    {
+      "id": "EVD-BUILD-01",
+      "path": "Evidence/m4-build-summary.md",
+      "original": ".cache/m4-build-emulator.log",
+      "section": "5.8",
+      "type": "Testing evidence",
+      "status": "Existing log excerpt; no new build",
+      "category": "generated",
+      "sha256": "40e3741e888aa838aa6e6aabedb3bc2fab9135272b7d558eed531bda31265f72"
+    },
+    {
+      "id": "SRC-IMG-01",
+      "path": "Images/Inventory.md",
+      "original": "Collected repository assets and historical local screenshot",
+      "section": "3; 5; 6",
+      "type": "Visual evidence",
+      "status": "Inventory; version/engine limitations explicit",
+      "category": "generated",
+      "sha256": "2ebed5ca3685e41268f9443ce2ac8fa2668caf26024591164b6312a6506ab034"
+    },
+    {
+      "id": "SRC-REF-01",
+      "path": "Documents/Project_Management/links-and-reference-policy.md",
+      "original": "Root/product/API documents",
+      "section": "References; Appendix A",
+      "type": "External reference",
+      "status": "Recorded URLs; not accessed or validated live",
+      "category": "generated",
+      "sha256": "8490c37b5f2c87236e3e0dadf7e41b1c104948fbcbee84dd2dee9f13a6116e47"
+    },
+    {
+      "id": "EVD-GAPS-01",
+      "path": "Evidence/missing-evidence.json",
+      "original": "Cross-source gap analysis",
+      "section": "All",
+      "type": "Original documentation",
+      "status": "Explicit outstanding evidence; no fabricated completions",
+      "category": "evidence",
+      "sha256": "f254c85369d3cbd86f267071fba91f469c9241a865c621fe06da97ac1bf99aa7"
+    }
+  ]
+}

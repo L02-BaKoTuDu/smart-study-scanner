@@ -1,0 +1,47 @@
+# Render Blueprint — Smart Study Scanner API
+# Deploy 1-click: https://render.com/deploy?repo=https://github.com/L02-BaKoTuDu/smart-study-scanner
+
+services:
+  - type: web
+    name: smart-study-scanner-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    # ───────────────────────────────────────────────────────────────────────────
+    # BUILD COMMAND — 3 lớp bảo vệ (không phụ thuộc Dashboard của Render)
+    #
+    # Lý do gốc: Render set NODE_ENV=production → `npm ci` mặc định `omit=dev`
+    # → không cài `typescript` + `@types/*` → `tsc` fail hàng loạt lỗi giả:
+    #   TS7016 (no declaration file for 'express'/'cors'/'morgan'/...)
+    #   TS2591 (Cannot find name 'process'/'path'), TS2584 ('console')
+    #   TS2304 ('setTimeout'), TS2339 ('captureStackTrace'), TS2740 (mongoose options)
+    #
+    # Lớp 1 — `backend/.npmrc` có `include=dev`:
+    #   devDependencies LUÔN được cài kể cả khi NODE_ENV=production.
+    # Lớp 2 — `typescript` + `@types/*` nằm trong `dependencies` (không phải devDependencies):
+    #   kể cả khi ai đó đổi build command thành `npm ci --omit=dev`, `tsc` vẫn có mặt.
+    # Lớp 3 — `--include=dev` tường minh ngay trong build command.
+    #
+    # → Build thành công với MỌI biến thể: `npm ci`, `npm ci ; npm run build`,
+    #   `npm ci --omit=dev && npm run build`, ...
+    # ───────────────────────────────────────────────────────────────────────────
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: MONGODB_URI
+        sync: false
+      - key: API_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: SERVER_URL
+        sync: false
+      - key: LOG_LEVEL
+        value: prod

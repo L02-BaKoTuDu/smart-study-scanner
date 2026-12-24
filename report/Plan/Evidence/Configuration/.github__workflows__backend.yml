@@ -1,0 +1,114 @@
+
+name: Backend CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '!backend/docs/**'
+      - '!backend/**/*.md'
+      - '!backend/**/*.MD'
+      - '!backend/**/*.txt'
+
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '!backend/docs/**'
+      - '!backend/**/*.md'
+      - '!backend/**/*.MD'
+      - '!backend/**/*.txt'
+
+  schedule:
+    - cron: '*/10 * * * *'
+
+  workflow_dispatch:
+
+concurrency:
+  group: backend-${{ github.event_name == 'schedule' && 'keep-alive' || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test & Coverage
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Pin theo backend/.node-version, khớp với
+          # engines.node và Node mà Render sử dụng.
+          node-version-file: backend/.node-version
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        # Bao gồm devDependencies để đảm bảo
+        # TypeScript và các type definitions có sẵn.
+        run: npm ci --include=dev
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Run tests with coverage
+        run: npm test
+
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/coverage
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Render
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render Deploy Hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::warning::Chưa cấu hình secret RENDER_DEPLOY_HOOK_URL — bỏ qua deploy. Render vẫn auto-deploy nếu autoDeploy được bật."
+            exit 0
+          fi
+
+          echo "Đang gọi Render Deploy Hook..."
+          curl -fsSL -X POST "$RENDER_DEPLOY_HOOK_URL"
+          echo "Render Deploy Hook đã được gọi thành công."
+
+  keep-alive:
+    name: Keep Render service awake
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping health endpoint
+        env:
+          RENDER_HEALTH_URL: ${{ secrets.RENDER_HEALTH_URL }}
+
+        run: |
+          if [ -z "$RENDER_HEALTH_URL" ]; then
+            echo "::warning::Chưa cấu hình secret RENDER_HEALTH_URL — bỏ qua ping keep-alive."
+            exit 0
+          fi
+
+          curl -fsSL "$RENDER_HEALTH_URL" > /dev/null \
+            && echo "Ping OK" \
+            || echo "Ping failed (service có thể đang cold-start)"

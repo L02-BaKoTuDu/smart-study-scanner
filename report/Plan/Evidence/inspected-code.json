@@ -1,0 +1,598 @@
+[
+  {
+    "path": "mobile/src/bootstrap/createApplication.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "d60a2b9f5fdcebe713167dcb87c6c96cc8a4c69cc1731d9f240743464f5a6ee8",
+    "lines": 91,
+    "symbols": [
+      "LibraryModule",
+      "OcrRetry",
+      "ApplicationGraph",
+      "createApplication"
+    ]
+  },
+  {
+    "path": "mobile/src/bootstrap/disposeApplication.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "7b6cdadff50c816c9cd9980d88b16ccb1fe5b593d373ba65280a7b755bf039d6",
+    "lines": 12,
+    "symbols": [
+      "applicationDisposer"
+    ]
+  },
+  {
+    "path": "mobile/src/bootstrap/monitoring.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "99ba8202831271fd4c4dd9db397a695b5303731a035f03fc0242949fd6e9cb25",
+    "lines": 73,
+    "symbols": [
+      "audit",
+      "context",
+      "flushMonitoringAudit"
+    ]
+  },
+  {
+    "path": "mobile/src/bootstrap/ConsentMonitoring.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "dc7ba7d68c88fafda0cdf274191635c77fa275d2b2d0b436e504565f1513835a",
+    "lines": 34,
+    "symbols": [
+      "Port",
+      "ConsentState",
+      "ConsentMonitoring"
+    ]
+  },
+  {
+    "path": "mobile/src/bootstrap/integratedMonitoringTarget.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "147dac8a9fe3c460c2bf1c296b0ed39e003ecb523d141c0b1539458f30ac265a",
+    "lines": 11,
+    "symbols": [
+      "IntegratedMonitoringTarget",
+      "integratedMonitoringTarget"
+    ]
+  },
+  {
+    "path": "mobile/src/bootstrap/createEntryMonitoring.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "0456e83488467c84fa70c2b45a69d271022f9aeb86b7e40b79a755c96cfca314",
+    "lines": 50,
+    "symbols": [
+      "ManualLogger",
+      "Root",
+      "EntryMonitoring",
+      "EntrySdk",
+      "createEntryMonitoring"
+    ]
+  },
+  {
+    "path": "mobile/src/features/ocr/module.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "133d452aba39bc3fbd0d24796f1071f4cb6ab1ed54668a9b6eaacdd4cbf00c8e",
+    "lines": 2,
+    "symbols": []
+  },
+  {
+    "path": "mobile/src/features/ocr/production-module.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "8167ddcced111c92291fbeecc54a68eb1d61b2cf2317e0de58e1f3663d1b8063",
+    "lines": 14,
+    "symbols": [
+      "OcrImageReader",
+      "createMlKitOcrModule"
+    ]
+  },
+  {
+    "path": "mobile/src/features/ocr/data/GoogleMlKitOcrEngine.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "f341c11d567ebb2122cd60e52c7e863c556d8ad1f221c33fd88602133505db54",
+    "lines": 61,
+    "symbols": [
+      "StoredImageRef",
+      "Result",
+      "OcrImageReader",
+      "NativeTextRecognizer",
+      "failure",
+      "GoogleMlKitOcrEngine"
+    ]
+  },
+  {
+    "path": "mobile/src/features/ocr/domain/OcrEngine.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "3c6bc015c48f6964ac97788d92859c4284376e03c8e5c6b2d2ce7800b569c7c6",
+    "lines": 9,
+    "symbols": [
+      "OcrEngineError",
+      "OcrControl",
+      "OcrEngine"
+    ]
+  },
+  {
+    "path": "mobile/src/features/ocr/domain/ProcessOcr.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "dde1eb546093bf2cae42d668bf9f94ad7d1d8679b4332f5bb5b31c74791860b4",
+    "lines": 55,
+    "symbols": [
+      "ProcessOcrResult",
+      "ProcessOcr"
+    ]
+  },
+  {
+    "path": "mobile/src/features/ocr/application/ForegroundOcrRunner.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "87d9f884f1479419c9eb7f328ec1112287433e92d4305ae45e644292e820173e",
+    "lines": 79,
+    "symbols": [
+      "ForegroundOcrRunner"
+    ]
+  },
+  {
+    "path": "mobile/modules/scanner-ocr/android/src/main/java/expo/modules/scannerocr/ScannerOcrModule.kt",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "83ca89c9e3fae4a5b60454b15fd38a2a58a3856bf6531da700c49b9b45b7d04c",
+    "lines": 65,
+    "symbols": [
+      "ScannerOcrModule"
+    ]
+  },
+  {
+    "path": "mobile/modules/scanner-ocr/android/build.gradle",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "c8aa202148d989a9c29da74771e2882bfafba61c28a9ce1dd0a49ff7e8b3834a",
+    "lines": 13,
+    "symbols": []
+  },
+  {
+    "path": "mobile/src/features/library/data/SqliteOcrWork.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "49998e063d2b12745513eab4c0a8c9906ca6a1df4e5b35221307eaaf04db8a24",
+    "lines": 155,
+    "symbols": [
+      "IdGenerator",
+      "Result",
+      "OcrChange",
+      "OcrChangeFeed",
+      "OcrClaim",
+      "OcrFailureCode",
+      "OcrWorkPort",
+      "TextOutcome",
+      "ClaimRow",
+      "SqliteOcrWork"
+    ]
+  },
+  {
+    "path": "mobile/src/features/library/domain/SaveDocument.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "7db511f2bd3f631518cc8097e26dde9fe4bbc04e39dbcd542641594e1f451379",
+    "lines": 86,
+    "symbols": [
+      "Result",
+      "validateSave",
+      "saveIdentity",
+      "SaveExecution",
+      "SaveDocument"
+    ]
+  },
+  {
+    "path": "mobile/src/features/library/data/SqliteLibrary.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "a6f1586223a285a5208d97f536b241071fde088569bee57687cdb3539a468a2b",
+    "lines": 143,
+    "symbols": [
+      "Result",
+      "Row",
+      "map",
+      "safeDatabaseFailure",
+      "SqliteLibrary"
+    ]
+  },
+  {
+    "path": "mobile/src/features/library/data/SqliteDocumentManagement.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "f24137d1dc710dd1374e44dadc6712648bb8fef35815fd8034cb5bd35b67699f",
+    "lines": 104,
+    "symbols": [
+      "Result",
+      "DocumentEdit",
+      "DocumentManagement",
+      "DocumentVersion",
+      "SqliteLibrary",
+      "CollectImage",
+      "Current",
+      "SqliteDocumentManagement"
+    ]
+  },
+  {
+    "path": "mobile/src/features/library/data/SqliteSubjectImporter.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "e6b7bd5d2429dc48c44b3d64c4566944ea3051ae08a5633a5d39083d86297956",
+    "lines": 60,
+    "symbols": [
+      "IdGenerator",
+      "CatalogSubject",
+      "SubjectImporter",
+      "SqliteSubjectImporter"
+    ]
+  },
+  {
+    "path": "mobile/src/core/infrastructure/database/migrations/001-library.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "47901c40a026fc6c78255df050a63af1fc4d7855385af339ca880d1671d3e19e",
+    "lines": 76,
+    "symbols": []
+  },
+  {
+    "path": "mobile/src/core/infrastructure/database/migrations/002-batch.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "597a891cc8e6a479239ec7d70e8d643885358675e0fff370785a35eaab2f2b4a",
+    "lines": 7,
+    "symbols": []
+  },
+  {
+    "path": "mobile/src/core/infrastructure/files/PrivateImageFiles.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "88b510844b0d01f8b2be21188204be4f7e5cf65fa707c548a0c936764a6a7d69",
+    "lines": 179,
+    "symbols": [
+      "IdGenerator",
+      "DraftImageRef",
+      "ImageInfo",
+      "StoredImageRef",
+      "ImageFileFailure",
+      "safeFileFailure",
+      "ImageRef",
+      "ImageLease",
+      "PromotedImage",
+      "PrivateImageFiles"
+    ]
+  },
+  {
+    "path": "mobile/src/features/library/domain/subjects.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "28488b5799c2032740573886f20b43e379a9e12a6c76adbb7e4ac17deb0eac26",
+    "lines": 22,
+    "symbols": [
+      "Subject",
+      "SubjectCommands",
+      "SubjectQueries",
+      "subjectName"
+    ]
+  },
+  {
+    "path": "mobile/src/core/text/searchQuery.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "0d77e402e98a68be6563415f5380f070f9fdbb84117468781ffd167f6a0be925",
+    "lines": 27,
+    "symbols": [
+      "queryTerms",
+      "matchExpression"
+    ]
+  },
+  {
+    "path": "mobile/src/core/text/foldText.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "9d119fce48beb8e77ae7ec8108d4f9382c5b03b3ab8d4fd93eeec1d7807af669",
+    "lines": 47,
+    "symbols": [
+      "FoldedText",
+      "foldWithMap",
+      "foldText",
+      "originalRange"
+    ]
+  },
+  {
+    "path": "mobile/src/features/search/domain/SearchCriteria.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "1de89ce25da52759107f6dd8823c4959bb0ba4341a9169190b64dff3c7691801",
+    "lines": 72,
+    "symbols": [
+      "CalendarDay",
+      "SearchCriteria",
+      "dayStart",
+      "nextDayStart",
+      "localDay",
+      "sameDay",
+      "formatDay",
+      "dateBounds",
+      "validCriteria",
+      "toLibrarySearch"
+    ]
+  },
+  {
+    "path": "mobile/src/features/search/presentation/useSearchModel.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "fc51b99ef93db51021436c58604125de9854bedac2b3ae76ad400f31459c703c",
+    "lines": 159,
+    "symbols": [
+      "SearchToken",
+      "SearchCriteria",
+      "SearchState",
+      "SearchModel",
+      "useSearchModel"
+    ]
+  },
+  {
+    "path": "mobile/src/features/search/presentation/SearchScreen.tsx",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "eeef7c39aad5d38b452c1bb87530dd6af2f13ea12e698a69f88202ba0257711d",
+    "lines": 101,
+    "symbols": [
+      "SearchScreen",
+      "ResultRow"
+    ]
+  },
+  {
+    "path": "mobile/src/features/capture/domain/BatchImport.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "557c90b8d4e81a7ec28e4bedc1c19379b23e55cd3474bb0a2c7caa21279df9f7",
+    "lines": 253,
+    "symbols": [
+      "IdGenerator",
+      "BatchItem",
+      "BatchManifest",
+      "BatchMedia",
+      "BatchStore",
+      "BatchSnapshot",
+      "BatchImport"
+    ]
+  },
+  {
+    "path": "mobile/src/features/capture/data/ExpoCaptureMedia.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "76d25dab1e192123a8227cae1b13176abcc842a61d508a87b3ff999e1ce7e3f7",
+    "lines": 97,
+    "symbols": [
+      "ImageRef",
+      "ExpoCaptureMedia"
+    ]
+  },
+  {
+    "path": "mobile/src/features/capture/presentation/CameraPanel.tsx",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "bdc9047af438e9f9847e5c3efdceabf7f3c0faac8c0223e67e2a4a1c5c4835a9",
+    "lines": 51,
+    "symbols": [
+      "CameraPanel",
+      "cameraReady",
+      "request",
+      "capture"
+    ]
+  },
+  {
+    "path": "mobile/src/features/settings/presentation/SettingsScreen.tsx",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "a58776538227dd9b74c94a1f2c4da3ef90ebd6a3a65950fe8b01b73bfeb81ad7",
+    "lines": 37,
+    "symbols": [
+      "SettingsScreen"
+    ]
+  },
+  {
+    "path": "mobile/src/features/settings/presentation/InstructionsScreen.tsx",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "933b8b7d659d08ad090b15e2fad657399a7bd5fcd31bc102c88fd5b157ccbddb",
+    "lines": 23,
+    "symbols": [
+      "InstructionsScreen"
+    ]
+  },
+  {
+    "path": "mobile/src/features/remote-catalog/data/HttpCatalogSource.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "e70bbd83da6b27c2e411bdaa673dc736982bd91aee937a40ba41824ee7a746b9",
+    "lines": 46,
+    "symbols": [
+      "Result",
+      "CatalogSubject",
+      "parseCatalog",
+      "HttpCatalogSource"
+    ]
+  },
+  {
+    "path": "mobile/src/features/remote-catalog/module.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "a8db16ac89401a1db185ce8a0cdecc63f64bf1e41fea052ec53bbb7c43a1b299",
+    "lines": 8,
+    "symbols": [
+      "createCatalogModule"
+    ]
+  },
+  {
+    "path": "mobile/src/core/contracts/telemetry.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "e960461adf29ea36ed9ee223b4efbff6084c0b5eda61e9f73f2bfcfd98cf1121",
+    "lines": 21,
+    "symbols": [
+      "Engine",
+      "SaveErrorCode",
+      "OcrErrorCode",
+      "CatalogErrorCode",
+      "TelemetryEvent",
+      "Telemetry"
+    ]
+  },
+  {
+    "path": "mobile/src/core/infrastructure/monitoring/privateLogTransport.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "3fe78f94694fd813e9e0411c7518010471178ae636831deb9a4e500586ee5f89",
+    "lines": 65,
+    "symbols": [
+      "BaseTransportOptions",
+      "Envelope",
+      "Transport",
+      "LogContext",
+      "sanitizeLogEnvelope",
+      "makePrivateLogTransport"
+    ]
+  },
+  {
+    "path": "mobile/src/core/infrastructure/monitoring/validateTelemetryEvent.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "d21c2ab42dff82f7126097a483941f57466acb944e634fcb229bedc3674ee5be",
+    "lines": 50,
+    "symbols": [
+      "Scalar",
+      "Rule",
+      "plain",
+      "ValidatedEvent",
+      "validateTelemetryEvent"
+    ]
+  },
+  {
+    "path": "backend/src/app.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "2a55846c7a7daed202eea5a3e8080f9193aa260008316db8307367acb264d6ec",
+    "lines": 88,
+    "symbols": [
+      "createApp"
+    ]
+  },
+  {
+    "path": "backend/src/routes/index.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "41f401cc69a99c1d436f9ee03dee45c4866eb296af124abcf9f8a102d83044b6",
+    "lines": 18,
+    "symbols": []
+  },
+  {
+    "path": "backend/src/services/search.service.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "798077de3619865117b6089eacb6f42a2e8400f16c1fb8c848bdf3c529e92ac6",
+    "lines": 166,
+    "symbols": [
+      "SearchOptions",
+      "SearchHit",
+      "SearchResult",
+      "searchSlides",
+      "getStats"
+    ]
+  },
+  {
+    "path": "backend/src/services/subject.service.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "dcc49a748b78464575b85fc020c66ca7a2b1a9a0399152b5753f2201c6b32911",
+    "lines": 114,
+    "symbols": [
+      "SubjectInput",
+      "SubjectWithCount",
+      "toSubjectDTO",
+      "listSubjects",
+      "getSubjectById",
+      "createSubject",
+      "updateSubject",
+      "deleteSubject"
+    ]
+  },
+  {
+    "path": "backend/src/services/slide.service.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "05d1371355cb9f9b0d678277132aeb70e81b825e130bbd13a0604faf24d403fa",
+    "lines": 151,
+    "symbols": [
+      "SlideInput",
+      "SlideDTO",
+      "toSlideDTO",
+      "ListSlidesOptions",
+      "listSlides",
+      "getSlideById",
+      "createSlide",
+      "updateSlide",
+      "deleteSlide"
+    ]
+  },
+  {
+    "path": "backend/src/models/Subject.model.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "029c20e33320554441f431cdf68bc5f3d2f7b5e6f36fa14ec33763ca5d4b4faf",
+    "lines": 28,
+    "symbols": [
+      "Model",
+      "Types",
+      "ISubject",
+      "getSubjectModel"
+    ]
+  },
+  {
+    "path": "backend/src/models/Slide.model.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "0ab02741e293faaf855e38c27070a897d25e66630c379f43eb818f9277ddc658",
+    "lines": 41,
+    "symbols": [
+      "Model",
+      "Types",
+      "ISlide",
+      "getSlideModel"
+    ]
+  },
+  {
+    "path": "backend/src/models/Keyword.model.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "d483935807c912c08a4c72d58da3b9ae8943a64d4d0572c8b96d69571ac990b3",
+    "lines": 27,
+    "symbols": [
+      "Model",
+      "Types",
+      "IKeyword",
+      "getKeywordModel"
+    ]
+  },
+  {
+    "path": "backend/src/middlewares/requireApiKey.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "6f6de371ad4f5bdd235da57972331a8bda1a9c6fba4643dbf3d17009aaba601d",
+    "lines": 26,
+    "symbols": [
+      "requireApiKey"
+    ]
+  },
+  {
+    "path": "backend/src/middlewares/validate.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "42f941254d0830ccb2e733c6b24ccbd3754e3e27349917ff0726f4f6265108e9",
+    "lines": 24,
+    "symbols": [
+      "Source",
+      "validate"
+    ]
+  },
+  {
+    "path": "backend/src/middlewares/errorHandler.ts",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "320cd86a8d21835362fdc5d227ef610b9a478f9b3304bb5a0a6f81f422b2906f",
+    "lines": 54,
+    "symbols": [
+      "errorHandler"
+    ]
+  },
+  {
+    "path": "mobile/scripts/build-integrated.mjs",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "d5111f19ae5536c25bb2cc5308c880043c8e5bd87cbbad97652538563f44ea81",
+    "lines": 3,
+    "symbols": []
+  },
+  {
+    "path": "mobile/scripts/build-candidate.mjs",
+    "commit": "7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac",
+    "sha256": "30c79f4de30c3397f9a79ebe19b4da848914b450871e9beb8cd621545318267b",
+    "lines": 206,
+    "symbols": [
+      "validateCandidateEvidence",
+      "validateCandidateSources",
+      "buildInternalApk",
+      "exec",
+      "buildEnvironment",
+      "owned",
+      "shortAppPaths",
+      "prepare",
+      "collect",
+      "cloneNative",
+      "rewrite",
+      "sourceMap",
+      "tools",
+      "verify",
+      "main",
+      "metadata"
+    ]
+  }
+]

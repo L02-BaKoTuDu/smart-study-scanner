@@ -1,0 +1,8 @@
+[
+  {
+    "path": "report/main.tex",
+    "baseline_sha256": "82df1a3dfd0d6f48105cae483a1793582d44bce67b087d59b527fcc9d5dcff11",
+    "current_sha256": "ab289287172ee76ebbbcc017341814a58bea35df529a5bae4ea5423724fa8d70",
+    "observation": "Changed during preparation; detected student-ID edit; collection/validation tools never write this path. Preserved without reversal."
+  }
+]
