@@ -1,0 +1,35 @@
+7f0fdf2cf5a5e8f1cb890d206ed821d98ab069ac|2026-12-22T20:59:41+07:00|thanhcong10082005|Merge pull request #24
+8b1a89600e67cf8d65f1c6d4957a5454e134e55b|2026-12-22T20:56:48+07:00|thanhcong10082005|docs: add concise AI_ASSISTANCE statement at repo root
+56ede6a2387fe242ec890d656b09305894d05735|2026-12-22T20:42:00+07:00|thanhcong10082005|Merge pull request #23 from L02-BaKoTuDu/codex/mobile-v10-release
+95fa1a3baca591433888e6677716d71bfc298f95|2026-12-22T20:39:35+07:00|thanhcong10082005|feat(mobile): release v10 branding and settings
+b1b9fba298039dd65e0f6e531d661895cd6f37c8|2026-12-22T15:09:17+07:00|thanhcong10082005|Merge pull request #22 from L02-BaKoTuDu/mobile/m7-final-acceptance
+c0908abe31aa33f751518d0de20a110141767570|2026-12-22T15:06:52+07:00|thanhcong10082005|feat(mobile): integrate ML Kit and prepare M7 release acceptance
+4c3fb76a37d70d46bee7d2ebd70a384f341c16a5|2026-12-21T15:17:43+07:00|thanhcong10082005|Merge pull request #21 from L02-BaKoTuDu/mobile/m6-preintegration-apk
+4c9d896e67fc75552ddad8e4436a42530ac04a3a|2026-12-21T15:15:47+07:00|thanhcong10082005|feat(mobile): prepare M6 candidate and close verification gates
+2496c80bb55aeb5d64089e39f9489d6e195d7dab|2026-12-20T13:50:11+07:00|thanhcong10082005|Merge pull request #20 from L02-BaKoTuDu/mobile/m5-catalog-monitoring
+7e23d4cd920a16d87cb0b776576ca87cf580b305|2026-12-20T13:42:46+07:00|thanhcong10082005|feat(mobile): them Backend Catalog va kiem chung Sentry cho M5
+de2b7a2d09335e52e8a70850af58d1a475f36ce8|2026-12-18T23:17:21+07:00|thanhcong10082005|Merge pull request #19 from L02-BaKoTuDu/mobile/m4-batch-import
+85ce64d088f9208d6bec063bd7b74e6400e894c9|2026-12-18T23:05:18+07:00|thanhcong10082005|feat(mobile): hoan thien M4 batch import
+0db11d6036e0204aa7e81e5ae0356e9db71a78e1|2026-12-16T01:01:27+07:00|thanhcong10082005|Merge pull request #18 from L02-BaKoTuDu/mobile/m3-management-preview
+730cc850bb3aefe62100c54a2822d027ff688ed5|2026-12-16T00:55:23+07:00|thanhcong10082005|feat(mobile): hoan thien M2, benchmark OCR va M3
+039a0e788ee0409c46332d4f41441b3cb397cfb5|2026-12-15T15:07:57+07:00|thanhcong10082005|Merge pull request #17 from L02-BaKoTuDu/mobile/m2-ocr-search
+83ee44dd42c855a1045e79fda2a6841a9fd54c5c|2026-12-15T14:46:49+07:00|thanhcong10082005|feat(mobile): them OCR lifecycle, tim kiem offline va engine ML Kit
+a8e8e84d7cfe4950a31012eb7b752da321b0665b|2026-12-14T13:58:27+07:00|nguyen2966|Merge pull request #16 from L02-BaKoTuDu/mobile/dev
+8c3b740697eab4ee612d5194e83a89799ed1de17|2026-12-14T13:55:13+07:00|Nguyen|docs(mobile): package portable development handoff
+83fdd239168087a10ad570eb89aa345ce1e69c67|2026-12-14T11:23:36+07:00|Nguyen|docs(mobile): record M1 local integration and verification
+34d1bb1d7dd5108305b3b8a5de725091797f0108|2026-12-14T11:18:12+07:00|Nguyen|merge(mobile): integrate M1 capture and image review
+f11a5e59f75f29c7275c6d2e0cdc50fd66c3933f|2026-12-14T11:17:24+07:00|Nguyen|feat(mobile): complete M1 capture and image review
+1e147b63779509d151cfa4d14258218b37b1a0ec|2026-12-13T22:03:58+07:00|nguyen2966|Merge pull request #15 from L02-BaKoTuDu/mobile/application-shell
+c10da4614d2b9394330206ac6d52ad429457afeb|2026-12-13T20:46:03+07:00|nguyen2966|Merge pull request #14 from L02-BaKoTuDu/mobile/subject-management
+77b26f2db0f0ae090a9056f79c8fc490581db8e6|2026-12-13T20:45:44+07:00|nguyen2966|Merge pull request #13 from L02-BaKoTuDu/mobile/application-shell
+0d673417816b11c8ebd513f403806668b9c9e89f|2026-12-13T20:26:51+07:00|Nguyen|docs(mobile): record PR08 device interaction evidence
+d6e78e7c26b8e1c3412fb3c602cb547136099f63|2026-12-13T20:17:40+07:00|Nguyen|feat(mobile): add local subject management and browsing
+317314c2fe8ece73de9e062b1ddfe68e1b01860c|2026-12-13T20:09:37+07:00|Nguyen|docs(mobile): record PR07 native shell verification
+3a8419d7680f2044cfae530488196d32db3b5ece|2026-12-13T19:53:28+07:00|Nguyen|feat(mobile): compose application shell and navigation
+343a8dbbeff7a40cbe40c1fabe227c06cabbcade|2026-12-13T17:30:29+07:00|nguyen2966|Merge pull request #12 from L02-BaKoTuDu/mobile/library-persistence-core
+7104928b6290cf05500746457b81574f7cb93ef7|2026-12-13T16:10:28+07:00|nguyen2966|Merge pull request #10 from L02-BaKoTuDu/mobile/spike-native-ocr
+0ccc09d4557007060ad63f801ba12c6d5c7354d5|2026-12-13T16:09:16+07:00|Nguyen|feat(mobile): implement atomic local document persistence
+1fd9793e6ff1ceb9dd31c1a6068879d1e5aa4577|2026-12-13T15:58:02+07:00|Nguyen|feat(mobile): verify bundled native OCR adapter
+22f952f0923c3096af46aed8a7f52fcdde1f1f71|2026-12-13T15:03:49+07:00|nguyen2966|Merge pull request #9 from L02-BaKoTuDu/mobile/local-storage-foundation
+31e0869eb22cf6b7674db49120a15d0e741f8e78|2026-12-13T14:49:28+07:00|Nguyen|feat(mobile): add SQLite and private image storage foundation
+6f3aae2f6ee688eb1fa15bb2d41d5c61968820c9|2026-12-13T11:15:12+07:00|nguyen2966|Merge pull request #8 from L02-BaKoTuDu/mobile/ocr-contract-and-fakes
