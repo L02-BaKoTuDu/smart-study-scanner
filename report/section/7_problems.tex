@@ -1,32 +1,32 @@
 \clearpage
-\section{Product Improvement and Future Development}
+\section{Cải tiến sản phẩm và hướng phát triển}
 \label{sec:changes}
-\subsection{Identified Problems and Supporting Evidence}
-UF-01 describes repeated navigation when photographing consecutive slides. UF-02 identifies two separate obstacles. The student submits a typed query with the keyboard action, and the original Clear control appears only after submission. UF-03 requests access across devices and export. UF-04 asks for a recognizable app icon and accessible instructions \cite{feedback}.
+\subsection{Vấn đề đã ghi nhận}
+UF-01 mô tả việc phải quay lại màn hình trước nhiều lần khi chụp liên tiếp các trang chiếu. UF-02 nêu hai trở ngại khi tìm kiếm. Sinh viên phải gửi từ khóa bằng phím trên bàn phím và nút Clear ban đầu chỉ hiện sau khi gửi. UF-03 đề xuất truy cập trên nhiều thiết bị và xuất tài liệu. UF-04 đề xuất biểu trưng riêng và hướng dẫn dễ tìm \cite{feedback}.
 
-The camera defect came from a physical check. On Redmi, the default $4640 \times 3472$ image contained 16,110,080 pixels. Save and Preview succeeded, but the engine returned \texttt{unsupported\_image} because the image exceeded its 16,000,000-pixel limit \cite{audit}.
+Lỗi camera được phát hiện khi kiểm tra trên máy thật. Trên Redmi, ảnh mặc định $4640 \times 3472$ có 16\,110\,080 điểm ảnh. Save và Preview hoạt động bình thường nhưng bộ nhận dạng trả về \texttt{unsupported\_image} vì ảnh vượt giới hạn 16\,000\,000 điểm ảnh \cite{audit}.
 
-\subsection{Improvement Prioritization}
-The feedback backlog proposes high priority for repeat capture and search controls because these actions recur during ordinary use. It assigns medium priority to branding and help, and low priority to synchronization and export. The last two require decisions about accounts, permissions and data ownership. The ranking is provisional. Appendix~\ref{app:changes} records which changes actually reached a build \cite{feedback}.
+\subsection{Thứ tự ưu tiên cải tiến}
+Danh sách đề xuất ưu tiên cao cho chụp liên tiếp và điều khiển tìm kiếm vì đây là các thao tác thường xuyên. Biểu trưng và hướng dẫn có mức ưu tiên trung bình. Đồng bộ và xuất tài liệu có mức ưu tiên thấp vì cần giải quyết các vấn đề về tài khoản, quyền truy cập và quyền sở hữu dữ liệu. Nhóm chưa xác nhận thứ tự này. Phụ lục~\ref{app:changes} ghi nhận các thay đổi đã có trong từng bản dựng \cite{feedback}.
 
-\subsection{Implemented Improvements}
-The camera now chooses the largest supported size within the limit before taking a picture. This preserves the engine guard and leaves earlier saved photos intact. In v10, the logo in Figure~\ref{fig:logo} became part of the launcher and Settings. The fourth tab made instructions and privacy information accessible from a single location \cite{audit,vten,logo}.
+\subsection{Các cải tiến đã triển khai}
+Trước khi chụp, ứng dụng chọn kích thước lớn nhất mà camera hỗ trợ trong giới hạn OCR. Cách này giữ nguyên giới hạn nhận dạng và các ảnh đã lưu. Từ v10, biểu trưng trong Hình~\ref{fig:logo} xuất hiện ở biểu tượng khởi chạy và trong Settings. Sinh viên có thể xem hướng dẫn và thông tin về quyền riêng tư tại thẻ thứ tư này \cite{audit,vten,logo}.
 
-In v12, Library gained a search field with a Clear control tied to the draft query. The dedicated Search tab still tests the applied query. The shared model continues to require submission for keyword search. Thus the Library change addresses part of UF-02. The same update introduced a calendar filter, clearer recognition states and explicit subject-save feedback \cite{ui,events}.
+Ở v12, Library có thêm ô tìm kiếm. Nút Clear xuất hiện ngay khi người dùng nhập từ khóa. Trong thẻ Search, nút này vẫn phụ thuộc vào truy vấn đã áp dụng. Cả hai màn hình đều yêu cầu gửi từ khóa để tìm kiếm. Thay đổi trong Library giải quyết một phần UF-02. Bản cập nhật cũng bổ sung bộ lọc ngày, chỉ báo OCR dễ phân biệt hơn và thông báo khi lưu môn \cite{ui,events}.
 
-\subsection{Improvement Verification}
-The v8 Redmi retest completed recognition in bright light and in two dim captures with flash off and on. It also retained the earlier failed document. The test verified that the new size selection allowed processing under those conditions \cite{audit}.
+\subsection{Kiểm tra cải tiến}
+Khi thử lại trên Redmi với v8, OCR hoàn tất trong điều kiện đủ sáng và ở hai lần chụp thiếu sáng, một lần tắt và một lần bật đèn flash. Tài liệu từng nhận dạng thất bại vẫn còn trên máy. Ca này xác nhận ảnh chụp với kích thước mới có thể được xử lý trong các điều kiện trên \cite{audit}.
 
-Emulator runs and the owner’s v10 checklist covered branding and Settings. The v12 tests exercised Library query changes, date filters and stale responses. A visual check found that a seven-day calendar row wrapped after six columns. Explicit week rows corrected the layout in the subsequent check. The v12 signed upgrades confirmed the toolbar and Copy on both emulator APIs, with separate owner-reported Redmi acceptance \cite{vten,ui,qa}.
+Các lượt kiểm tra trên máy ảo và danh sách kiểm tra v10 của người phụ trách bao gồm biểu trưng và Settings. Ở v12, nhóm kiểm tra thay đổi truy vấn trong Library, bộ lọc ngày và phản hồi đến muộn. Khi xem giao diện, nhóm phát hiện hàng lịch bảy ngày bị xuống dòng sau cột thứ sáu. Việc chia hàng theo từng tuần khắc phục lỗi này trong lần thử lại. Bản v12 đã ký vượt qua các ca kiểm tra thanh công cụ và Copy trên cả hai máy ảo. Người phụ trách xác nhận riêng kết quả trên Redmi \cite{vten,ui,qa}.
 
 \clearpage
-\subsection{Remaining Issues}
-Camera capture still returns the student to the single-document workflow. In Search, the need to submit remains implicit and Clear can be absent during the first edit. The green completion indicator can accompany a transcription with incorrect diacritics. The external-user retest and per-case evidence for deletion during active OCR remain open \cite{feedback,ui,ocr,qa}.
+\subsection{Vấn đề còn tồn đọng}
+Camera vẫn yêu cầu lưu từng tài liệu. Thẻ Search chưa chỉ rõ cách gửi truy vấn và nút Clear có thể chưa xuất hiện khi nhập lần đầu. Dấu tích xanh vẫn có thể đi kèm văn bản nhận dạng sai dấu. Nhóm còn thiếu kết quả kiểm tra lại với người ngoài nhóm và minh chứng riêng cho ca xóa tài liệu khi OCR đang chạy \cite{feedback,ui,ocr,qa}.
 
-\subsection{Future Development Roadmap}
-A first change would add \emph{Save and capture next} while preserving the selected subject. Its acceptance case should interrupt a sequence after one successful save and check that resuming creates no duplicate. For Search, an explicit submit button and draft-based Clear would address the reported ambiguity while keeping query execution deliberate. A comparison with delayed automatic search could use the same retrieval tasks and record incorrect selections and elapsed time \cite{feedback,protocol}.
+\subsection{Hướng phát triển}
+Nhóm có thể bổ sung thao tác \emph{Lưu và chụp tiếp} để giữ môn đã chọn. Ca nghiệm thu cần ngắt chuỗi chụp sau khi lưu thành công một ảnh rồi kiểm tra việc tiếp tục có tạo bản sao hay không. Với Search, nút gửi truy vấn rõ ràng và nút Clear dựa trên nội dung đang nhập sẽ giúp người dùng chủ động tìm kiếm. Nhóm có thể so sánh cách này với tìm kiếm tự động sau một khoảng chờ bằng cùng nhiệm vụ, ghi nhận số lần chọn sai và thời gian thực hiện \cite{feedback,protocol}.
 
-The next recognition check should use labeled Vietnamese lecture photographs and report errors by image type. Export and synchronization would require separate decisions on authentication, destination consent, conflict resolution and deletion. The current Settings switches remain informational \cite{ocr,app}.
+Lần đánh giá OCR tiếp theo nên sử dụng ảnh bài giảng tiếng Việt đã gán nhãn và báo cáo lỗi theo loại ảnh. Xuất và đồng bộ tài liệu cần quy định riêng về xác thực, sự đồng ý khi gửi dữ liệu đến dịch vụ khác, xử lý xung đột và xóa dữ liệu. Các công tắc trong Settings hiện chỉ hiển thị thông tin \cite{ocr,app}.
 
-\subsection{Maintenance Considerations}
-A schema change should be tested on an existing library with pending OCR, saved receipts and a partially completed batch. An upgrade must preserve image references and search results. Changes to the Catalog contract need tests for duplicate origins, malformed data and repeat import. SDK updates require a fresh check of the native bridge and the final diagnostics payload. The custodian should retain the signing key and verify certificate continuity before each upgrade \cite{storage,api,monitor,qa}.
+\subsection{Bảo trì}
+Khi thay đổi lược đồ, nhóm nên kiểm thử trên thư viện có tác vụ OCR đang chờ, biên nhận đã lưu và đợt nhập ảnh chưa hoàn tất. Bản nâng cấp phải giữ nguyên tham chiếu ảnh và kết quả tìm kiếm. Khi đổi hợp đồng API của Catalog, nhóm cần kiểm tra định danh trùng, dữ liệu sai định dạng và thao tác nhập lại. Khi cập nhật SDK, nhóm cần kiểm tra lại phần kết nối với mã gốc và gói chẩn đoán cuối cùng. Người quản lý khóa ký cần bảo quản khóa và xác minh chứng thư trước mỗi lần nâng cấp \cite{storage,api,monitor,qa}.

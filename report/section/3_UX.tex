@@ -1,48 +1,48 @@
 \clearpage
-\section{User Experience}
+\section{Trải nghiệm người dùng}
 \label{sec:ux}
-\subsection{UI/UX Design Overview}
-The four tabs give students different ways to reach a saved page. Library groups the image grid by date, Subjects groups documents by course, and Search offers a dedicated view with scope and date filters. Settings contains privacy information and instructions. Shared colors, spacing and Inter typography keep the controls consistent across these views \cite{flows,ui}.
+\subsection{Tổng quan thiết kế giao diện}
+Ứng dụng có bốn thẻ. Library nhóm ảnh theo ngày, Subjects nhóm tài liệu theo môn học, còn Search cung cấp bộ lọc theo phạm vi và ngày. Settings chứa thông tin về quyền riêng tư và hướng dẫn sử dụng. Các màn hình dùng chung bảng màu, quy tắc khoảng cách và phông chữ Inter \cite{flows,ui}.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=25mm]{Plan/Images/Product_Showcase/app-logo-v10.png}
-\caption{Smart Study Scanner brand asset introduced in v10 and retained in v12. The team used OpenAI image generation for the book and scanning corners. Source: IMG-29, archived 24 December 2026. Original PNG asset \cite{logo}.}
+\caption{Biểu trưng Smart Study Scanner từ v10, tiếp tục dùng ở v12. Nhóm dùng công cụ tạo ảnh của OpenAI để thiết kế hình sách và các góc khung quét. Tệp PNG gốc IMG-29 được lưu ngày 24/12/2026 \cite{logo}.}
 \label{fig:logo}
 \end{figure}
 
-\subsection{Main User Flows}
-\paragraph{Save one page.}
-From Library, the student adds a document and chooses Camera or Gallery. Review allows cropping, rotation or a retake. The student enters a title, selects a subject if needed and saves. Preview opens the saved image. A storage error leaves the student a chance to retry, and a recognition failure leaves the saved photograph available \cite{flows,history}.
+\subsection{Các thao tác chính}
+\paragraph{Lưu một trang.}
+Từ Library, sinh viên thêm tài liệu và chọn Camera hoặc Gallery. Trong Review, sinh viên có thể cắt, xoay hoặc chụp lại ảnh. Sau khi nhập tiêu đề và chọn môn nếu cần, sinh viên nhấn Save. Preview mở ảnh đã lưu. Nếu gặp lỗi lưu trữ, sinh viên có thể thử lại. Nếu OCR thất bại, ảnh đã lưu vẫn xem được \cite{flows,history}.
 
-\paragraph{Import a sequence.}
-Gallery permits up to 20 images in one batch. The student can reorder or remove items before confirming a base title and subject. Confirmation fixes the sequence, identifiers and numbered titles. The progress view distinguishes saved items from those still waiting or requiring retry. Cancellation stops remaining work. A restarted session can resume from the stored manifest \cite{flows,history}.
+\paragraph{Nhập nhiều ảnh.}
+Gallery cho phép chọn tối đa 20 ảnh mỗi đợt. Sinh viên có thể đổi thứ tự hoặc bỏ ảnh trước khi xác nhận tiêu đề chung và môn học. Sau khi xác nhận, hệ thống cố định thứ tự, mã định danh và tiêu đề đánh số của từng ảnh. Màn hình tiến độ phân biệt ảnh đã lưu, ảnh đang chờ và ảnh cần thử lại. Thao tác hủy dừng phần việc còn lại. Sau khi khởi động lại, ứng dụng có thể tiếp tục từ danh sách đã lưu \cite{flows,history}.
 
-\paragraph{Organize and retrieve.}
-Subjects supports creation, renaming and deletion. Uncategorized collects unassigned documents. A student can open a subject and search within it, or use Library to filter by keyword and date. Search also supports global scope and chronological sorting. Preview offers zoom, pan, OCR expansion, Copy, title and subject editing, and deletion with confirmation \cite{flows,ui}.
+\paragraph{Sắp xếp và tìm lại.}
+Trong Subjects, sinh viên có thể tạo, đổi tên và xóa môn. Uncategorized tập hợp tài liệu chưa gán môn. Sinh viên có thể tìm trong một môn hoặc lọc theo từ khóa và ngày ngay tại Library. Search còn hỗ trợ tìm toàn thư viện và sắp xếp theo thời gian. Preview cho phép phóng to, kéo ảnh, mở rộng văn bản OCR, sao chép, sửa tiêu đề, chuyển môn và xác nhận xóa \cite{flows,ui}.
 
-\paragraph{Use shared subjects and help.}
-From Subjects, \emph{Import sample subjects} opens the Catalog. The student selects entries to import. An empty response, timeout or offline state leaves the local library accessible. Settings explains automatic diagnostics under \emph{Privacy information}. The instructions cover recognition errors and explain how to compare text with the photo \cite{api,app,diag}.
+\paragraph{Nhập môn mẫu và xem hướng dẫn.}
+Trong Subjects, sinh viên chọn \emph{Import sample subjects} để mở Catalog và chọn môn cần nhập. Nếu danh sách trống, hết thời gian chờ hoặc mất mạng, thư viện trên máy vẫn truy cập được. Mục \emph{Privacy information} trong Settings giải thích việc thu thập dữ liệu chẩn đoán tự động. Hướng dẫn sử dụng nêu các lỗi nhận dạng và cách đối chiếu văn bản với ảnh \cite{api,app,diag}.
 
 \clearpage
-\subsection{Implemented User Interfaces}
-Figure~\ref{fig:history} illustrates the earlier Review and Library screens. The v12 release record covers the Library search field, calendar and shared OCR status indicators \cite{ui,qa}.
+\subsection{Các màn hình đã triển khai}
+Hình~\ref{fig:history} minh họa màn hình xem ảnh và thư viện ở các bản trước. Hồ sơ v12 ghi nhận việc kiểm tra ô tìm kiếm, lịch trong Library và các chỉ báo trạng thái OCR dùng chung \cite{ui,qa}.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[height=85mm]{Plan/Images/Application/m1-normal-gallery-preview.png}
 \hspace{12mm}
 \includegraphics[height=85mm]{Plan/Images/Application/m4-local-library.png}
-\caption{Historical Android screenshots from the image inventory. Left: M1 Gallery preview, 14 December 2026, IMG-05. Right: M4 local Library, December 2026, IMG-30. Both normal builds used Placeholder OCR \cite{images,history}.}
+\caption{Ảnh chụp màn hình Android ở các mốc trước. Bên trái là Preview của ảnh từ Gallery ở M1, ngày 14/12/2026, IMG-05. Bên phải là Library ở M4, tháng 12/2026, IMG-30. Cả hai bản đều dùng Placeholder cho OCR \cite{images,history}.}
 \label{fig:history}
 \end{figure}
 
-\gap{LATEST-SCREENS}{Team to supply redacted v12 ML Kit captures for Library, Capture, Review, Batch, Subjects, Search, Preview, Catalog, Settings, Privacy and Instructions.}
+\gap{LATEST-SCREENS}{Nhóm bổ sung ảnh v12 dùng ML Kit đã che thông tin riêng tư cho Library, Capture, Review, Batch, Subjects, Search, Preview, Catalog, Settings, Privacy và Instructions.}
 
-\subsection{Interaction and UI State Handling}
-Library distinguishes an empty collection from a filter with no matches. Search retains loaded pages during refresh and exposes retry after a read error. Cancelling a filter sheet leaves the previous selection in effect. Returning from Preview preserves the query on the originating screen \cite{storage,ui}.
+\subsection{Tương tác và trạng thái giao diện}
+Library phân biệt thư viện trống với trường hợp bộ lọc không tìm thấy tài liệu. Search giữ các trang đã tải khi làm mới và cho phép thử lại sau lỗi đọc. Khi hủy bộ lọc, lựa chọn trước đó vẫn có hiệu lực. Quay lại từ Preview giữ nguyên truy vấn ở màn hình trước \cite{storage,ui}.
 
-The OCR indicator shows a spinner during processing, neutral icons for pending work and blank results, a warning for failure and a green check when processing finishes. In Preview, the separate Copy confirmation appears only after the clipboard operation succeeds. Subjects displays \emph{Subject saved} after a successful creation or rename and dismisses it on Back or \emph{View subjects} \cite{ui}.
+Chỉ báo OCR hiển thị vòng xoay khi xử lý, biểu tượng riêng cho trạng thái chờ và kết quả trống, cảnh báo khi thất bại và dấu tích xanh khi hoàn tất. Trong Preview, thông báo sao chép chỉ xuất hiện sau khi ghi thành công vào bộ nhớ tạm. Subjects hiển thị \emph{Subject saved} sau khi tạo hoặc đổi tên môn thành công. Người dùng đóng thông báo bằng Back hoặc \emph{View subjects} \cite{ui}.
 
-\subsection{Changes from Assignment 2}
-The recorded Figma references show three tabs. The app retains a fourth tab for Settings, uses project-authored icons and filters the Library grid in place. A full comparison requires the submitted prototype \cite{ui}.
+\subsection{Thay đổi so với Bài tập 2}
+Các màn hình Figma trong hồ sơ thiết kế có ba thẻ. Ứng dụng giữ thẻ thứ tư dành cho Settings, dùng bộ biểu tượng do nhóm tạo và lọc ảnh ngay trên lưới Library. Nhóm cần bản mẫu đã nộp để đối chiếu đầy đủ \cite{ui}.
