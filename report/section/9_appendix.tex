@@ -36,6 +36,13 @@
 \bibitem{prep} \texttt{Documents/AI\_Assistance/report-preparation-disclosure.md}, 24/12/2026.
 \bibitem{fts} SQLite, \href{https://sqlite.org/fts5.html}{SQLite FTS5 Extension}, mục 4.4.3--4.4.4, truy cập ngày 25/12/2026.
 \bibitem{mlkit} Google for Developers, \href{https://developers.google.com/ml-kit/vision/text-recognition/v2/android}{Recognize text in images with ML Kit on Android}, mô hình Latin đi kèm phiên bản 16.0.1, truy cập ngày 25/12/2026.
+\bibitem{allocation} Nhóm BaKoTuDu, \href{\repo/blob/2e71421/report/Plan/Documents/Project_Management/team-allocation.md}{Phân công ngày 25/12/2026} và \href{\repo/blob/2e71421/wiki/04-MVP-Scope-and-Implementation-Plan.md}{Wiki, mục Phân công 5 thành viên}.
+\bibitem{recruit} \href{\repo/blob/2e71421/report/Plan/Usability\%20Survey/recruitment-method.md}{Phương pháp mời người tham gia và thu thập phản hồi}, xác nhận ngày 25/12/2026.
+\bibitem{bench} \href{\repo/blob/2e71421/report/Plan/Evidence/Current_Mobile/runOcrBenchmark.ts}{Mã đo OCR trên KAN-7} và \href{\repo/blob/2e71421/report/Plan/Evidence/Current_Mobile/ocr-benchmark.test.ts}{kiểm thử cách chấm}, bản sao từ \texttt{ad94dd0}.
+\bibitem{sentry} \href{\repo/blob/2e71421/report/Plan/Documents/Monitoring/sentry-live-evidence-2026-12-24.md}{Bằng chứng Sentry ngày 24/12/2026}, SRC-MON-04, ảnh IMG-MON-01 và IMG-MON-02.
+\bibitem{mondata} \href{\repo/tree/2e71421/report/Plan/Evidence/Monitoring}{Hồ sơ giám sát}, EVD-MON-01--08. Bảng số lượng theo phiên bản, dữ liệu thời gian và thông tin nguồn của CSV.
+\bibitem{landing} \href{\repo/blob/2c0dd48/landing-page/src/lib/links.ts}{Cấu hình liên kết} và \href{\repo/tree/2c0dd48/landing-page/public/assets/screens}{hình minh họa giao diện} của trang giới thiệu, PR 29.
+\bibitem{landingai} \href{\repo/blob/2c0dd48/landing-page/AI_ASSISTANCE.md}{Khai báo sử dụng AI và đóng góp cho trang giới thiệu}, PR 29.
 \end{thebibliography}
 
 \clearpage
@@ -47,8 +54,8 @@
 Mã nguồn & \href{\repo}{Kho mã}, \href{\repo/tree/90c73d4}{mã nguồn v12}, \href{\repo/wiki}{Wiki} và \href{https://github.com/orgs/L02-BaKoTuDu/projects/1}{GitHub Project}. Chưa xác nhận quyền truy cập và trạng thái hiện tại của bảng công việc.\\
 APK & \href{\repo/releases/tag/v1.0.0-build.12}{Bản phát hành và mã kiểm tra}, \href{\repo/releases/download/v1.0.0-build.12/Smart-Study-Scanner-1.0.0-12.apk}{tải APK trực tiếp} và \href{\repo/blob/90c73d4/mobile/README.md}{hướng dẫn cài đặt}. Thông tin phát hành đã được đối chiếu với Bảng~\ref{tab:artifact}.\\
 Máy chủ & \href{\api/api/health}{Trạng thái dịch vụ} và \href{\api/api/subjects}{Catalog} trả về HTTP 200. README còn có \href{\api/api-docs}{Swagger UI} và \href{\api/api-docs.json}{OpenAPI JSON}.\\
-Giới thiệu & \href{https://smart-scanner-landing-page.vercel.app/}{Trang giới thiệu} trả về HTTP 200 và dẫn đến v11. README có liên kết \href{https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/bakotudu-smart-study-scanner?node-id=219-6926}{Figma}, \href{https://www.behance.net/gallery/258626553/Smart-Scanner}{Behance} và \href{\repo/issues}{báo lỗi}. Chưa có áp phích A0 hoàn chỉnh.\\
-Báo cáo & \href{\repo/blob/main/report/L02_BaKoTuDu_report.pdf}{PDF trong thư mục report trên nhánh main}. Nhóm cần xác nhận tình trạng nộp bài.\\
+Giới thiệu & \href{https://smart-scanner-landing-page.vercel.app/}{Trang giới thiệu} trả về HTTP 200 và dẫn đến v11. README có liên kết \href{https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/bakotudu-smart-study-scanner?node-id=219-6926}{Figma}, \href{https://www.behance.net/gallery/258626553/Smart-Scanner}{Behance} và \href{\repo/issues}{báo lỗi}. Nhóm chờ xác nhận liên kết bàn giao và áp phích A0.\\
+Báo cáo & \href{\repo/blob/report/report/L02_BaKoTuDu_report.pdf}{PDF trong thư mục report trên nhánh report}. Nhóm cần xác nhận tình trạng nộp bài.\\
 }
 
 \section{Tài liệu API}
@@ -101,7 +108,7 @@ T6 & Mở lại ứng dụng khi ngoại tuyến và tìm một trang đã lưu.
 T7 & Khi có mạng, nhập môn từ Catalog rồi nhập lại mà không tạo bản sao.\\
 }
 
-Biểu mẫu dự kiến ghi mã người tham gia, nhiệm vụ, phương pháp, phiên bản bộ ảnh, thứ tự, thời điểm bắt đầu, thời lượng tính bằng giây, kết quả, trợ giúp, loại lỗi và mã lượt kiểm tra lại. Hiện chưa có bản ghi hoàn chỉnh của người tham gia \cite{protocol}.
+Biểu mẫu dự kiến ghi mã người tham gia, nhiệm vụ, phương pháp, phiên bản bộ ảnh, thứ tự, thời điểm bắt đầu, thời lượng tính bằng giây, kết quả, trợ giúp, loại lỗi và mã lượt kiểm tra lại. Chưa có bản ghi hoàn chỉnh của người tham gia. Các mã P01--P05 trong tệp \texttt{participant-profiles.synthetic.md} minh họa cách điền biểu mẫu. Nhóm không dùng chúng để đếm người tham gia hoặc gán phản hồi \cite{protocol,recruit}.
 
 \clearpage
 \section{Bảng hỏi và phản hồi người dùng}
@@ -115,21 +122,40 @@ UF-03 & Lưu trữ cục bộ hữu ích. Người dùng muốn truy cập trên
 UF-04 & Thao tác chụp ảnh dễ làm quen. Biểu trưng riêng, Settings và hướng dẫn sẽ giúp nhận diện và sử dụng ứng dụng dễ hơn (IMP-04/05/06).\\
 }
 
+\clearpage
 \section{Minh chứng giám sát ứng dụng}
 \label{app:audit}
-Đợt kiểm tra nội bộ dùng bản \texttt{com.smartstudyscanner.mobile@1.0.0-m7.7+7} trên Redmi chạy Android 14 với ML Kit \cite{audit}. Mã SHA-256 của APK
+Ngày 24/12/2026, nhóm chọn bộ lọc \texttt{7D} và \texttt{All Envs} trong Sentry Logs. Hình~\ref{fig:sentryall} ghi nhận 223 bản ghi. Nhóm xuất đủ 223 dòng với tùy chọn \texttt{All} và đối chiếu 32 dòng thuộc v12 bằng hai điều kiện sau \cite{sentry,mondata}.
+
+\noindent\texttt{release:com.smartstudyscanner.mobile@1.0.0+12}\\
+\texttt{environment:evaluation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,trim=83bp 157bp 5bp 15bp,clip]{Plan/Images/Monitoring/sentry-7d-overview.png}
+\caption{Tổng số bản ghi Sentry trong bảy ngày, trích ảnh IMG-MON-01 ngày 24/12/2026 \cite{sentry}.}
+\label{fig:sentryall}
+\end{figure}
+
+Mốc sớm nhất và muộn nhất trong dữ liệu lần lượt là 19/12/2026 lúc 15:42:56,608 và 24/12/2026 lúc 02:12:26,338 theo UTC. Hai mốc này cho biết khoảng thời gian thực tế có sự kiện trong tệp. Bản JSONL gốc được lưu riêng. Bảng~\ref{tab:counts} và Bảng~\ref{tab:durations} dựa trên \href{\repo/blob/2e71421/report/Plan/Evidence/Monitoring/received-events.sanitized.csv}{CSV đã lọc} và \href{\repo/blob/2e71421/report/Plan/Evidence/Monitoring/projection-provenance.json}{hồ sơ nguồn}. CSV giữ thời gian, phiên bản, môi trường và các trường kỹ thuật được phép. Mã định danh bản ghi và trường \texttt{trace} đã được loại bỏ \cite{mondata}.
+
+\noindent SHA-256 của CSV sau khi lọc\par
+\noindent\texttt{b2d6730432fd650c73c4348d574c10346170f55144bb76438dc12026783c214d}
+
+\paragraph{Kiểm tra trên thiết bị.}
+Đợt kiểm tra v7 dùng Redmi chạy Android 14 với ML Kit \cite{audit}.\par\noindent\texttt{com.smartstudyscanner.mobile@1.0.0-m7.7+7}\par\noindent Mã SHA-256 của APK
 \par\noindent\texttt{9d393c74be56ef8a3db63b46a5fdfc6535d7e578b02ba42ab33f7555b1b1162c}.
-\reporttable{Đối chiếu dữ liệu kiểm tra kỹ thuật ngày 22/12/2026 \cite{audit,diag}}{tab:audit}{
+\reporttable{Kiểm tra chẩn đoán theo từng bản dựng \cite{audit,diag,qa}}{tab:audit}{
 \textbf{Điều kiện} & \textbf{Số liệu ghi nhận}\\ \hline
 v7 mặc định tắt & Không có gói tin nào được gửi thử.\\
 v7 cho phép, có mạng & Hai gói tin trả về HTTP 200. Ba bản ghi khớp với dữ liệu xuất từ bảng điều khiển về nội dung và thời điểm.\\
 v7 ngoại tuyến & Một bản ghi gửi thử bị mất. Search vẫn hoạt động.\\
 v7 rút lại đồng ý & Truy vấn trực tuyến tiếp theo không phát sinh lượt gửi mới.\\
 v11 API 34 & Một bản ghi khớp bộ lọc đánh giá v11 sau khi tìm kiếm trực tuyến.\\
-Nâng cấp v12 & Kiểm tra dữ liệu thử ngoại tuyến. Chưa xác minh việc nhận nhật ký trên bảng điều khiển.\\
+Nâng cấp v12 & Hai ca nâng cấp máy ảo dùng dữ liệu ngoại tuyến. Đợt xuất ngày 24/12 xác nhận Sentry nhận sự kiện v12 ở các lượt có mạng.\\
 }
 
-Ba sự kiện ở v7 là \texttt{ocr.started}, \texttt{ocr.failed} và \texttt{search.performed}. Hồ sơ phân biệt số gói gửi và số bản ghi nhận được. Việc SDK báo gửi xong không cung cấp số bản ghi đã nhận. Bảng sử dụng bản tóm tắt đã loại thông tin riêng tư \cite{audit}.
+Ở v7, hai gói tin chứa ba sự kiện \texttt{ocr.started}, \texttt{ocr.failed} và \texttt{search.performed}. Nhóm đối chiếu nội dung và thời điểm trên bảng điều khiển để xác nhận đã nhận đủ ba bản ghi \cite{audit}.
 
 \clearpage
 \section{Minh chứng cải tiến sản phẩm}
@@ -154,6 +180,7 @@ Mã ứng dụng & L3 cho kiến trúc và mã do AI tạo. Nhóm quyết địn
 Máy chủ & L2. Công phụ trách hiện thực, tích hợp và kiểm tra bằng Swagger.\\
 Kiểm thử & L3 cho ca kiểm thử và tập lệnh do AI tạo, L1 cho hướng dẫn kiểm tra thiết bị. Công nghiệm thu trên máy thật.\\
 Tài liệu & L2 cho README đã biên tập, L3 cho bản nháp và biểu trưng do AI tạo.\\
+Trang giới thiệu & Antigravity - Neon hỗ trợ dựng khung và cập nhật nội dung (L2), giao diện và hiệu ứng (L3), kiểm tra và tối ưu (L1) \cite{landingai}.\\
 Chuẩn bị báo cáo & L3 cho danh mục nguồn, kế hoạch và ghi chú minh chứng ngày 24/12.\\
-Soạn báo cáo & L3 cho phần soạn thảo, dịch và rà soát PDF bằng Codex ngày 25/12. Nhóm cần xác nhận việc rà soát và quy định chính thức của môn học.\\
+Soạn báo cáo & L3 cho phần soạn thảo, dịch, cập nhật và rà soát PDF bằng Codex ngày 25/12. Nhóm cần xác nhận việc rà soát và quy định chính thức của môn học.\\
 }

@@ -35,15 +35,15 @@ Hai lượt nâng cấp máy ảo trong Bảng~\ref{tab:upgrade} dùng APK có m
 \subsection{Kết quả kiểm thử và lỗi phát hiện}
 \label{sec:defects}
 \paragraph{Chất lượng nhận dạng.}
-Trong phép đo riêng trên máy ảo API 34 x86\_64, ML Kit xử lý 110 ảnh. Sau khi sửa cách tính điểm và loại một mẫu đối chiếu trống, nhóm chấm 109 ảnh. Hai ảnh cho kết quả trống và không trang nào trong số được chấm khớp hoàn toàn. Tỷ lệ lỗi ký tự trung bình là 0,448, tỷ lệ lỗi từ trung bình là 0,607 và độ thu hồi từ khóa là 0,593. Phép so sánh dùng khoảng cách chỉnh sửa đã chuẩn hóa sau khi gộp khoảng trắng và bỏ các ký hiệu chỉ phần văn bản không rõ. Độ thu hồi tính trên các từ khác nhau có ít nhất bốn ký tự trong văn bản đối chiếu \cite{history,ocr}.
+Trong phép đo riêng trên máy ảo API 34 x86\_64, ML Kit xử lý 110 ảnh. Sau khi sửa cách tính điểm và loại một mẫu đối chiếu trống, nhóm chấm 109 ảnh. Hai ảnh cho kết quả trống và không trang nào trong số được chấm khớp hoàn toàn. Tỷ lệ lỗi ký tự trung bình là 0,448, tỷ lệ lỗi từ trung bình là 0,607 và độ thu hồi từ khóa là 0,593. Bộ đo KAN-7 chuẩn hóa Unicode NFC, bỏ dấu \texttt{[UNCLEAR]} và gộp khoảng trắng. Với mỗi trang, bộ đo chia khoảng cách chỉnh sửa cho số điểm mã hoặc số từ của văn bản đối chiếu, rồi lấy trung bình trên 109 trang. Độ thu hồi tính trên các từ khác nhau dài ít nhất bốn ký tự trong từng trang. Bộ đo cộng số từ tìm thấy trong kết quả OCR rồi chia cho tổng số từ khóa đối chiếu \cite{history,bench}.
 
 Phép đo dùng toàn trang và nhãn do bên thứ ba cung cấp. Kết quả chưa đủ để đánh giá mục tiêu 80\% đối với văn bản thông thường. Hồ sơ không kèm bộ dữ liệu gốc. Khi kiểm tra lại camera ở v8, ứng dụng nhận dạng \emph{Ôn tập} thành \emph{On tộp}. Các lượt cài mới v10 vẫn ghi nhận lỗi \emph{KỸ} thành \emph{KÝ}. Sinh viên cần đối chiếu từ quan trọng với ảnh ngay cả khi OCR đã hoàn tất \cite{audit,vten}.
 
 \paragraph{Xóa trong lúc nhận dạng.}
-Ở v9, ca xóa tài liệu khi OCR đang chạy trên máy thật chưa có kết quả. Người phụ trách sau đó xác nhận toàn bộ danh sách kiểm tra đã đạt, nhưng hồ sơ chưa ghi rõ thời điểm xóa trong ca R19 trên bản đã ký. Kết quả phụ thuộc vào việc tiến trình OCR còn giữ quyền đọc ảnh khi xóa hay không \cite{audit,vten,qa}.
+Ca R19 yêu cầu xóa ảnh thử \texttt{QA\_Delete} khi OCR còn chờ hoặc đang xử lý. Sau khi mở lại ứng dụng, người kiểm tra phải xác nhận tài liệu không xuất hiện trở lại. Ở v9, OCR đã hoàn tất trước khi người kiểm tra đến bước xác nhận xóa. Người phụ trách báo toàn bộ danh sách kiểm tra v10 và v12 đều đạt, nhưng hồ sơ chưa ghi thời điểm xóa riêng cho R19 \cite{tests,audit,vten,qa}.
 
-\gap{PHYSICAL-TIMING}{Người kiểm thử bổ sung phiên bản và thời điểm thao tác của ca R19.}
-\gap{OCR-QUALITY}{Nhóm bổ sung bộ dữ liệu có nhãn và cách chấm theo mục tiêu.}
+\gap{PHYSICAL-TIMING}{Người kiểm thử bổ sung trạng thái OCR lúc xóa và kết quả sau khi mở lại ở ca R19.}
+\gap{OCR-QUALITY}{Nhóm bổ sung ảnh và nhãn gốc để kiểm tra riêng nhóm văn bản thông thường.}
 
 \subsection{CI/CD và tự động hóa bản dựng}
 \label{sec:ci}
@@ -79,9 +79,9 @@ Thẻ \texttt{v1.0.0-build.12} trên kho từ xa trỏ đến \texttt{90c73d4}. 
 Phụ lục~\ref{app:links} cung cấp đường dẫn tải trực tiếp và hướng dẫn cài đặt. Nhóm khuyến nghị thiết bị ARM64 chạy Android 13 trở lên hoặc máy ảo x86\_64. Nếu chữ ký không khớp khi nâng cấp, người dùng cần dừng cài đặt để giữ dữ liệu hiện có \cite{app}.
 
 \paragraph{Trang giới thiệu và áp phích.}
-Ngày 25/12/2026, trang giới thiệu trả về HTTP 200 và dẫn đến v11, Figma và Behance. README dẫn đến v12. Người dùng có thể phản hồi qua Issues. Hồ sơ chưa có PDF áp phích A0 hoàn chỉnh hoặc biểu mẫu khảo sát riêng \cite{live,app}.
+Mã nguồn trang giới thiệu đã được tích hợp qua PR 29. Trang dùng Next.js 16 và Tailwind CSS 4. Cấu hình liên kết dẫn đến v11, Figma và Behance, khớp với lần kiểm tra ngày 25/12/2026. README dẫn đến v12. Kho mã có mục Issues để nhận phản hồi \cite{landingai,landing,live,app}.
 
-\gap{PROMOTION}{Nhóm cập nhật liên kết tải và xác nhận nơi đăng áp phích, nhận phản hồi.}
+\gap{PROMOTION}{Nhóm xác nhận liên kết bàn giao, cập nhật đường dẫn APK và bổ sung áp phích A0 cùng biểu mẫu phản hồi.}
 
 \subsection{Giới hạn hiện tại}
 Thư viện lưu trên máy, chưa hỗ trợ khôi phục qua tài khoản hay sao chép giữa thiết bị. Gallery cho phép chọn nhiều ảnh nhưng camera chỉ lưu từng ảnh. Search cần thao tác gửi truy vấn. Lỗi OCR có thể khiến chỉ mục thiếu từ cần tìm. Mục~\ref{sec:changes} trình bày các cải tiến đề xuất cho những vấn đề này \cite{feedback,ui,app}.
