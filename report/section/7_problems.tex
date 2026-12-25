@@ -1,2 +1,32 @@
-\newpage
-\section{Các vấn đề tồn đọng và định hướng phát triển}
+\clearpage
+\section{Product Improvement and Future Development}
+\label{sec:changes}
+\subsection{Identified Problems and Supporting Evidence}
+UF-01 describes repeated navigation when photographing consecutive slides. UF-02 identifies two separate obstacles. The student submits a typed query with the keyboard action, and the original Clear control appears only after submission. UF-03 requests access across devices and export. UF-04 asks for a recognizable app icon and accessible instructions \cite{feedback}.
+
+The camera defect came from a physical check. On Redmi, the default $4640 \times 3472$ image contained 16,110,080 pixels. Save and Preview succeeded, but the engine returned \texttt{unsupported\_image} because the image exceeded its 16,000,000-pixel limit \cite{audit}.
+
+\subsection{Improvement Prioritization}
+The feedback backlog proposes high priority for repeat capture and search controls because these actions recur during ordinary use. It assigns medium priority to branding and help, and low priority to synchronization and export. The last two require decisions about accounts, permissions and data ownership. The ranking is provisional. Appendix~\ref{app:changes} records which changes actually reached a build \cite{feedback}.
+
+\subsection{Implemented Improvements}
+The camera now chooses the largest supported size within the limit before taking a picture. This preserves the engine guard and leaves earlier saved photos intact. In v10, the logo in Figure~\ref{fig:logo} became part of the launcher and Settings. The fourth tab made instructions and privacy information accessible from a single location \cite{audit,vten,logo}.
+
+In v12, Library gained a search field with a Clear control tied to the draft query. The dedicated Search tab still tests the applied query. The shared model continues to require submission for keyword search. Thus the Library change addresses part of UF-02. The same update introduced a calendar filter, clearer recognition states and explicit subject-save feedback \cite{ui,events}.
+
+\subsection{Improvement Verification}
+The v8 Redmi retest completed recognition in bright light and in two dim captures with flash off and on. It also retained the earlier failed document. The test verified that the new size selection allowed processing under those conditions \cite{audit}.
+
+Emulator runs and the owner’s v10 checklist covered branding and Settings. The v12 tests exercised Library query changes, date filters and stale responses. A visual check found that a seven-day calendar row wrapped after six columns. Explicit week rows corrected the layout in the subsequent check. The v12 signed upgrades confirmed the toolbar and Copy on both emulator APIs, with separate owner-reported Redmi acceptance \cite{vten,ui,qa}.
+
+\clearpage
+\subsection{Remaining Issues}
+Camera capture still returns the student to the single-document workflow. In Search, the need to submit remains implicit and Clear can be absent during the first edit. The green completion indicator can accompany a transcription with incorrect diacritics. The external-user retest and per-case evidence for deletion during active OCR remain open \cite{feedback,ui,ocr,qa}.
+
+\subsection{Future Development Roadmap}
+A first change would add \emph{Save and capture next} while preserving the selected subject. Its acceptance case should interrupt a sequence after one successful save and check that resuming creates no duplicate. For Search, an explicit submit button and draft-based Clear would address the reported ambiguity while keeping query execution deliberate. A comparison with delayed automatic search could use the same retrieval tasks and record incorrect selections and elapsed time \cite{feedback,protocol}.
+
+The next recognition check should use labeled Vietnamese lecture photographs and report errors by image type. Export and synchronization would require separate decisions on authentication, destination consent, conflict resolution and deletion. The current Settings switches remain informational \cite{ocr,app}.
+
+\subsection{Maintenance Considerations}
+A schema change should be tested on an existing library with pending OCR, saved receipts and a partially completed batch. An upgrade must preserve image references and search results. Changes to the Catalog contract need tests for duplicate origins, malformed data and repeat import. SDK updates require a fresh check of the native bridge and the final diagnostics payload. The custodian should retain the signing key and verify certificate continuity before each upgrade \cite{storage,api,monitor,qa}.

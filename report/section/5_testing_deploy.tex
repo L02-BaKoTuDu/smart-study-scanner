@@ -1,2 +1,87 @@
-\newpage
-\section{Kiểm thử, triển khai và phát hành}
+\clearpage
+\section{Testing, Deployment and Release}
+\label{sec:test}
+\subsection{Testing Strategy}
+The project used different test environments for different failure modes. Deterministic engines let the team force particular OCR outcomes and exercise recovery. A native Android package exposed permissions, file access and the bundled recognizer. Emulator upgrades tested persistence across installation, while Redmi checks covered physical camera behavior and the owner’s use of the signed app. Appendix~\ref{app:tests} identifies the checkpoints \cite{tests,qa}.
+
+Application results come from project records. Public links and release metadata were checked on 25 December 2026.
+
+\subsection{Automated Testing}
+\paragraph{Unit and presentation tests.}
+The mobile suite uses Jest, jest-expo and React Native Testing Library. Tests cover input rules, the five OCR states, subject feedback after successful and unsuccessful writes, and the effects of submitting, clearing or changing a query. The architecture and production checks cover dependency boundaries and isolation of Fake code. Transport tests validate the permitted event fields \cite{tests,ui,diag}.
+
+\paragraph{Integration tests.}
+Host tests use SQLite through \texttt{NodeSqlDatabase}. A v12 regression test checks that Library finds a match beyond the first 30 rows. The backend uses Jest, Supertest and an in-memory MongoDB instance for API and Swagger contract tests. Configured coverage thresholds are 50\% for branches, 60\% for functions and 70\% for lines and statements. No current coverage report accompanies the results \cite{tests,ui}.
+
+The v12 record reports 412 of 412 tests passing in 54 suites. Type checking, lint and the production guard passed. The architecture check covered 134 source files. Lint excluded two existing scratch files. Appendix~\ref{app:tests} lists earlier counts \cite{vten,diag,ui,qa}.
+
+\subsection{Manual and End-to-End Testing}
+In M4 the Android picker returned four synthetic photographs on API 34. The operator reordered them, removed one and confirmed three. A test fault interrupted the second file promotion. After a forced stop, the first document remained saved, and retry stored just the two remaining items. The database showed three distinct receipts. This run used native files and SQLite with Fake OCR \cite{history}.
+
+The later signed v12 run on API 34 imported a synthetic Vietnamese photograph through Gallery, ran real ML Kit offline and copied the resulting text. The API 33 check used a retained document. On both devices the pasted text matched the OCR output after whitespace normalization \cite{qa}.
+
+\subsection{Mobile Compatibility Testing}
+The v10 checkpoint used one APK for four emulator installations. Clean installs on API 33 and 34 started with empty libraries and processed new images offline. The two upgrades retained v9 fixtures. The subsequent releases reused the upgrade devices without clearing data \cite{vten,diag,qa}.
+
+\reporttable{Recorded v11 to v12 upgrades with the same signed APK and ML Kit}{tab:upgrade}{
+\textbf{Environment} & \textbf{Observed result}\\ \hline
+API 33, x86\_64 & The Vietnamese OCR text and image in \texttt{M7Api33Upgrade} survived. Search, Preview, Back, offline restart and Copy passed.\\
+API 34, x86\_64 & The camera image in \texttt{M7Api34UpgradeCamera} retained its \texttt{no\_text} state. Title retrieval, offline restart, Gallery OCR and Copy passed.\\
+Redmi, ARM64 & Nguyễn Thành Công reported passing the v12 checklist on Android 14, including upgrade, Library filters, subject feedback, Copy and 200\% font scale.\\
+}
+
+Both emulator upgrades in Table~\ref{tab:upgrade} used the SHA-256 in Section~\ref{sec:release}. The v12 emulator evidence covers upgrades only \cite{qa,vten}.
+
+\subsection{Testing Results and Identified Defects}
+\label{sec:defects}
+\paragraph{Recognition quality.}
+The corrected isolated ML Kit benchmark on an API 34 x86\_64 emulator processed 110 images. It scored 109 after excluding a blank reference. Two images produced no text and none of the scored pages matched exactly. Mean character error rate was 0.448, mean word error rate was 0.607 and keyword recall was 0.593. The comparison used normalized edit distance after whitespace normalization and removal of unclear markers. Keyword recall counted distinct reference tokens of at least four characters \cite{history,ocr}.
+
+The benchmark used whole pages and a third-party labeling pass. Its results leave the proposed 80\% ordinary-text target unassessed. The raw reference set is unavailable here. The v8 camera retest also recorded \emph{Ôn tập} as \emph{On tộp}. The v10 clean runs retained the error \emph{KỸ} to \emph{KÝ}. A completed state therefore still requires the student to check important words \cite{audit,vten}.
+
+\paragraph{Deletion during recognition.}
+The v9 record left physical deletion during recognition open. Later owner reports cover the full checklist, but the supplied results do not identify the precise timing of R19 on the signed artifact. This case depends on whether a reader still holds the image at deletion \cite{audit,vten,qa}.
+
+\gap{PHYSICAL-TIMING}{Owner to provide the build and timing record for R19.}
+\gap{OCR-QUALITY}{Team to supply the labeled corpus and target-specific scoring procedure.}
+
+\subsection{CI/CD and Build Automation}
+\label{sec:ci}
+The Android GitHub Actions workflow runs on relevant mobile pull requests to main or manual dispatch. It filters documentation-only changes. On Ubuntu 24.04 with Node 22 and JDK 17, it installs dependencies, runs type checking, lint, Expo Doctor and tests, prepares the native project and builds a standalone APK. It checks the minimum SDK and signature metadata. The verification build uses debug signing, disables Sentry uploads and leaves monitoring credentials empty \cite{ci}.
+
+The backend workflow checks types, builds and runs tests. It retains coverage for seven days. A successful main push can invoke the deployment hook. A scheduled check pings the health URL every ten minutes. Each optional step requires its configured secret \cite{ci}.
+
+\subsection{Backend Deployment}
+Render configures a free Node service in Singapore with automatic deployment from \texttt{backend}. It runs \texttt{npm ci --include=dev}, \texttt{npm run build} and \texttt{npm start}, with \texttt{/api/health} as the health check \cite{config}.
+
+On 25 December 2026 both public GET requests returned HTTP 200. Health reported a connected database. Catalog returned four subjects, matching the M5 count \cite{api,live}.
+
+\gap{BACKEND-CI}{Team to attach the deployed revision and CI runs.}
+
+\clearpage
+\subsection{Android Application Build and Release}
+\label{sec:release}
+The build helper creates a compatible native seed, checks its fingerprint and packages the main application from a source snapshot. The internal profile uses a debug key. The release profile requires the custodian’s signing configuration outside the repository. The v12 record reports a 17-minute 8-second build with signature, alignment, bundled assets and source-map checks. The APK is standalone and non-debuggable \cite{app,qa}.
+
+\reporttable{Signed release identity from the v12 acceptance record}{tab:artifact}{
+\textbf{Field} & \textbf{Recorded value}\\ \hline
+Package & \texttt{com.smartstudyscanner.mobile}\\
+Version & 1.0.0, versionCode 12, 100,631,909 bytes\\
+Platform & Minimum SDK 24, target SDK 36, \texttt{arm64-v8a} and \texttt{x86\_64}\\
+APK SHA-256 & \texttt{3778ecb6fffad43816d1fc0086d90c85}\newline\texttt{48f138d34dd016ec9a0b3f6e80a45bc1}\\
+Certificate SHA-256 & \texttt{5ec5c6ad17d3f19cb90e514a9b762f46}\newline\texttt{ddc70aa3d46baabb4254cc5d450eb924}\\
+}
+
+The remote tag \texttt{v1.0.0-build.12} resolved to \texttt{90c73d4}. GitHub reported the same APK byte count and digest as the acceptance record. This check used the release metadata. Verification of a local download requires hashing the downloaded file \cite{release,qa}.
+
+\subsection{Product Distribution and Promotion}
+\paragraph{APK distribution.}
+Appendix~\ref{app:links} gives the direct download and installation guide. The recommended device is Android 13 or later with ARM64, or an x86\_64 emulator. For an upgrade, a signature mismatch calls for stopping the installation and preserving the existing app data \cite{app}.
+
+\paragraph{Landing page and poster.}
+The landing page returned HTTP 200 on 25 December 2026. Its release link pointed to v11, while the repository README linked v12. The page linked Figma and Behance. The repository provides an issue tracker for feedback. The available materials do not include a final A0 poster PDF or a dedicated study form \cite{live,app}.
+
+\gap{PROMOTION}{Team to update the landing link and confirm the poster and feedback destinations.}
+
+\subsection{Known Limitations}
+The current library depends on local storage. There is no account recovery or cross-device copy. Batch capture supports Gallery selection, and the camera still saves one image at a time. Search requires submission, and recognition errors can remove a relevant word from the index. Section~\ref{sec:changes} relates these constraints to the proposed work \cite{feedback,ui,app}.

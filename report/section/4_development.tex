@@ -1,2 +1,45 @@
-\newpage
-\section{Qúa trình phát triển và đóng góp của các thành vê}
+\clearpage
+\section{Development Process and Team Contributions}
+\subsection{Development Methodology}
+The team first defined the interfaces for storage and recognition. It then implemented each feature against those interfaces, checked it locally and integrated the branch after authorization. The early OCR contract allowed Save and Search to be exercised with predictable outputs while the native bridge was still under development. M7 connected ML Kit to the main application after earlier builds used Placeholder \cite{history,decision,arch}.
+
+\subsection{Project Management}
+Table~\ref{tab:milestones} relates the internal work packages to the Git history. The original PR labels identified planned scope. Several packages were integrated through a single GitHub pull request, and the OCR adapter was delivered before the main application selected it \cite{history,state}.
+
+\reporttable{Mobile milestones and integration history through v12}{tab:milestones}{
+\textbf{Milestone} & \textbf{Work package and integration record}\\ \hline
+M0 & PR-01--08 covered the shell, tests, OCR contract, storage and subjects. The final shell and subject work went through GitHub PRs 13--15.\\
+M1 & PR-09/10 added capture, review and Save. Local merge \texttt{34d1bb1} reached main in PR 16.\\
+M2 & PR-11/12 introduced the OCR worker and Search in PR 17, with follow-up in PR 18.\\
+M3 & PR-13/14 added editing, deletion, zoom and Copy in PR 18.\\
+M4 & PR-15 added batch import in PR 19.\\
+OCR adapter & PR-16 delivered the ML Kit factory in PR 17 and corrected benchmark scoring in PR 18.\\
+M5 & PR-17/18 added Catalog and monitoring in PR 20.\\
+M6 & PR-19--21 preparation produced the pre-integration candidate in PR 21.\\
+M7 & PR-19--21 integration selected ML Kit and introduced signed release checks in PR 22.\\
+v10--v12 & PR 23 introduced Settings and branding. PR 26 changed diagnostics. PR 27 integrated the Library and Subjects updates.\\
+}
+
+A historical planning record lists 17 draft cards, with 9 Done, 1 In review, 5 Ready and 2 Backlog. These counts describe that checkpoint. The current board requires a separate snapshot \cite{process}.
+
+\subsection{GitHub Collaboration and Development Workflow}
+The team used feature branches such as \texttt{mobile/m4-batch-import} and an integration branch for earlier work. The merge history identifies the integrated revisions. The root statement attributes review and merge decisions to the students. The configured checks appear in Section~\ref{sec:ci}. Individual approvals and run results require the corresponding GitHub records \cite{state,process,ai,ci}.
+
+\clearpage
+\subsection{Team Responsibilities and Individual Contributions}
+The team declaration credits Nguyễn Lê Nguyên with the initial application. Nguyễn Thành Công handled the backend, Swagger and integration coordination, configured Sentry, managed the signing key and performed the Redmi checks. The team collectively selected the offline MVP, defined the integration contracts, reviewed changes and selected feedback for implementation \cite{ai,process,qa}.
+
+The roster also includes Lữ Quốc Pháp, Đặng Thành Duy Đan and Trần Trọng Nghĩa. Individual task assignments and review records for these members await confirmation. The team declaration is the basis for the roles above. Section~\ref{sec:ai} records AI assistance separately.
+
+\subsection{Development Challenges and Solutions}
+\paragraph{Native compilation.}
+A Windows CMake object path exceeded the available path length during the gesture-handler build. The verification helper moved native staging to a shorter isolated directory and checked a 254-character budget. The v12 build retained the short staging strategy \cite{history,app}.
+
+\paragraph{Idle recognition.}
+A Save could leave work waiting after the worker had become idle. The service now signals the worker after commit and retains a work hint arriving during a drain. Terminal status changes do not trigger another cycle. The M2 check saved a photo with an idle worker and retrieved it by OCR after relaunch \cite{history}.
+
+\paragraph{Clipboard support.}
+An earlier native package lacked the clipboard module. The interface gained a safe failure state. A later debug shell failed to resolve a lazy import through Metro. The signed v12 build was checked separately by copying and pasting actual OCR text on both emulator APIs \cite{history,ui,qa}.
+
+\paragraph{Scoring and camera input.}
+A blank reference had counted as an exact match in the isolated OCR benchmark. The corrected scoring excluded it while retaining the processing record. A different failure on Redmi involved a camera image above the engine limit. The team changed picture-size selection before capture. Sections~\ref{sec:defects} and~\ref{sec:changes} give the results for each case \cite{history,audit}.

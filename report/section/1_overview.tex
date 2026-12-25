@@ -1,2 +1,28 @@
-\newpage
-\section{Tổng quan sản phẩm}
+\clearpage
+\section{Product Overview}
+\subsection{Product Introduction}
+Smart Study Scanner is an Android library for photographs of lecture slides, whiteboards and printed notes. Each saved document combines a private image, a title, an optional subject and the result of on-device OCR. Preview lets students check the transcription against the image \cite{app,flows}.
+
+\subsection{Problem Statement}
+A student reviewing operating systems may remember the word \emph{deadlock} but forget when the lecturer displayed the slide. The initial proposal addressed this problem by indexing the words on the slide \cite{product}.
+
+\subsection{Target Users}
+The app targets students who photograph material in class and revisit it across several courses. In class they need to save the page while it is visible. During revision they may recall only a topic, a subject or an approximate date \cite{product,feedback}.
+
+\subsection{Value Proposition}
+The app saves the image before recognition. If OCR fails, a student can still find the page by title or subject. Both the image and the index remain available offline \cite{storage,ocr}.
+
+\subsection{Final MVP Scope}
+Table~\ref{tab:scope} summarizes the minimum viable product (MVP) at v12 \cite{app,ui,qa,feedback}.
+\reporttable{Scope of the Android application at v12}{tab:scope}{
+\textbf{Status} & \textbf{Function or constraint}\\ \hline
+Implemented & Camera and Gallery capture, crop and rotation, ordered Gallery batches, subject management, offline OCR, title and text search, Preview, Copy and local editing.\\
+Optional services & Import of selected sample subjects over HTTPS. The approved release starts technical diagnostics automatically.\\
+Partially assessed & Recognition quality on ordinary lecture text, retrieval time for students and deletion during active recognition on physical hardware.\\
+Deferred & Continuous camera capture, accounts, synchronization and document export. The Notion and Google Docs switches display a notice and stay Off.\\
+}
+
+\subsection{Changes from Assignment 1}
+The early proposal narrowed general note taking to retrieval of scanned material. It suggested Room and a side drawer. The app uses Expo SQLite, explicit factories and a separate Preview screen. Section~\ref{sec:performance} examines the proposed one-second query target \cite{product,arch,storage,m6}.
+
+\gap{ASSIGNMENT-BASELINES}{Team to supply the submitted Assignment 1 and 2 files.}

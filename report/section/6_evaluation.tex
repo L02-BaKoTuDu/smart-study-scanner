@@ -1,2 +1,60 @@
-\newpage
-\section{Đánh giá dự án}
+\clearpage
+\section{Product Evaluation}
+\label{sec:eval}
+\subsection{Evaluation Objectives}
+The main question is whether a student can retrieve the intended photograph from a remembered word. A correct result requires opening the right image. A second question concerns the effort needed to save a sequence of pages and find one again. Technical checks address persistence, recognition and query execution. The prepared study would measure the student's task outcome and elapsed time \cite{protocol,tests}.
+
+\subsection{Usability Testing Methodology}
+The protocol proposes recruiting 5--10 people outside the team for voluntary sessions of approximately 20--30 minutes. Công and Nguyên would obtain consent, assign participant codes and record the device, Android version, APK digest, OCR engine and diagnostics configuration. An internal pilot would be excluded. For v12, the briefing must explain automatic technical logging before the participant starts \cite{protocol,diag}.
+
+The facilitator would state the goal of each task without prescribing taps, record assistance and stop at success, withdrawal or a predefined time limit. Appendix~\ref{app:study} gives the tasks. For retrieval, each participant would use the app and their usual method on equivalent sets of photographs. Alternating method order would reduce the effect of practice \cite{protocol}.
+
+Completion is the number of successful attempts divided by valid assigned attempts. The planned time reduction for a paired task is
+\[
+\frac{t_{\mathrm{usual}}-t_{\mathrm{app}}}{t_{\mathrm{usual}}}.
+\]
+The protocol calls for reporting the number of pairs, median and range, with failures and timeouts listed separately. It proposes 80\% retrieval success and a 50\% time reduction without a decline in success. The System Usability Scale (SUS) would use ten items on a five-point scale, with a reference score of 70 out of 100. These values are targets \cite{protocol}.
+
+\subsection{Usability Testing Results}
+The available survey contains four qualitative records. Its positive themes concern the usefulness of local storage (PF-01), the short capture and save sequence (PF-02) and the convenience of offline search (PF-03). The records also describe repeated camera steps and uncertainty about how to submit a search. Appendix~\ref{app:feedback} gives the translated summaries \cite{feedback}.
+
+The records contain no participant count, timed attempts, task outcomes or questionnaire responses. They support a description of perceived usefulness and specific interaction problems. Completion rate, elapsed time, SUS and satisfaction scores remain unknown.
+
+\gap{UX-STUDY}{Team to supply anonymized external sessions, consent records and questionnaire results.}
+
+\clearpage
+\subsection{Application Monitoring}
+\label{sec:monitor}
+The v9 and v10 releases started with diagnostics off and permitted session-level consent and withdrawal. From v11, the approved evaluation build starts the Sentry client automatically. In v12 the Privacy page explains collection and displays client status. The application emits manually defined JavaScript events. Opening the app alone produces no app-start event \cite{diag,app}.
+
+\reporttable{Allowed diagnostic events and their interpretation in v12}{tab:events}{
+\textbf{Operation} & \textbf{Event names and scope}\\ \hline
+Save & \texttt{document.saved} after commit and \texttt{document.save\_failed} with an error category.\\
+OCR & \texttt{ocr.started}, \texttt{ocr.completed}, \texttt{ocr.failed} and \texttt{ocr.retried}. Completion distinguishes recognized text from a blank result.\\
+Search & \texttt{search.performed} for a successful, current, nonempty user query. The result count covers the returned page.\\
+Catalog & \texttt{catalog.import\_completed} counts newly created subjects. \texttt{catalog.import\_failed} records a bounded error category.\\
+}
+
+The transport validates event names and fields and reconstructs the final envelope after SDK processing. It excludes photos, OCR text, titles, queries, personal paths, document identifiers and user context. The app does not enable automatic session tracking, native crash capture or replay in this transport. Test builds have no approved target. Offline delivery can fail without a persistent retry queue, and delivery errors do not block document operations \cite{monitor,diag,events}.
+
+\subsection{Monitoring Results and Analysis}\label{sec:performance}
+\paragraph{Interaction.}
+The 22 December audit used a signed v7 build and a Redmi device. After opt-in, two online envelopes carried three logs. The dashboard export matched the messages and timestamps. A separate offline attempt was dropped. Appendix~\ref{app:audit} reconciles the counts. The v11 API 34 check then found one matching \texttt{search.performed} event after an online query. The v12 emulator tests used offline fixtures \cite{audit,diag,qa}.
+
+\paragraph{Reliability.}
+A received search event indicates a successful query execution. It cannot establish that a student found the intended page. The observer excludes empty browsing, automatic refresh, pagination, failed requests and superseded results. Offline drops also remove observations. The logs lack a denominator for estimating user success \cite{events,monitor}.
+
+\paragraph{Performance.}
+The M6 engineering probe used a debug host on API 34 x86\_64 with 1,000 documents of 10,486 ASCII bytes each. The first query with snippets took 629.2\,ms. Across 30 warm queries returning 30 hits each, the median was 263.6\,ms and the 95th percentile was 349.5\,ms. Reopening the database connection yielded 263.2\,ms. The measured queries met the one-second target in that run. An earlier run during a concurrent build recorded a warm 95th percentile of 22,441.7\,ms \cite{m6}.
+
+The corrected OCR benchmark in Section~\ref{sec:defects} reported a median of 6,386\,ms and a 95th percentile of 25,083\,ms under concurrent host load. These timings describe separate engineering workloads. Neither measures the time a student spends choosing a document \cite{history,m6}.
+
+\clearpage
+\subsection{Overall Product Effectiveness}
+The upgrade checks support a specific retrieval claim. On API 33, the app recovered a Vietnamese document through its stored OCR. On API 34, title search recovered an image whose OCR state was \texttt{no\_text}. The title supplied a retrieval path when recognition produced no words. Feedback favored local storage and offline search. The time advantage remains a study question \cite{qa,feedback}.
+
+\subsection{Evaluation Limitations}
+The feedback summaries lack a sampling frame and may reflect selective reporting. The emulator fixtures and owner checks cover a limited set of devices. The audit generated internal traffic under a different collection policy from v12. Without participant-level task outcomes and a release-specific aggregate, the team cannot estimate real-user reliability, latency distributions or the effect of the interface changes \cite{protocol,monitor,qa}.
+
+\gap{EVAL-METRICS}{Team to collect versioned task outcomes, denominators and retest results.}
+\gap{MONITORING-EXPORT}{Owner to prepare a privacy-reviewed aggregate for the evaluation release.}

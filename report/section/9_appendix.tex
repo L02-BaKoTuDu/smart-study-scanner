@@ -1,2 +1,158 @@
-\newpage
-\section{Phụ lục}
+\clearpage
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{state} BaKoTuDu, \emph{Repository snapshot and source authority}, 24 December 2026. Project notes below are relative to \texttt{report/Plan/} in the \href{\repo/tree/9a6e44f/report/Plan}{report checkout at 9a6e44f}. The original implementation notes cover 7f0fdf2. Later mobile references use the v12 tag.
+\bibitem{app} BaKoTuDu, \href{\repo/blob/90c73d4/README.md}{Project README} and \href{\repo/blob/90c73d4/mobile/README.md}{Mobile setup and release instructions}, 90c73d4.
+\bibitem{product} \texttt{Documents/Product/}, \emph{Assignment 1 direction} and \emph{MVP specification}, product scope and retrieval goals.
+\bibitem{arch} \texttt{Documents/Architecture/implemented-system.md} and \href{\repo/blob/90c73d4/mobile/src/bootstrap/createApplication.ts}{application factory at v12}.
+\bibitem{storage} \texttt{Documents/Mobile/storage-state-and-search.md}, local migrations, receipt handling, search and state.
+\bibitem{sql} BaKoTuDu, \href{\repo/blob/90c73d4/mobile/src/features/library/data/SqliteOcrWork.ts}{SQLite OCR claim and settlement} and \href{\repo/blob/90c73d4/mobile/src/features/library/presentation/DocumentPreviewScreen.tsx}{Preview retry actions}, 90c73d4.
+\bibitem{ocr} \texttt{Documents/Mobile/ocr-integration.md}, engine contract and verification limits.
+\bibitem{decision} \texttt{Documents/Architecture/implementation-decisions.md}, H-DATA, H-TEST and H-NATIVE, 13 December 2026.
+\bibitem{api} \texttt{Documents/Backend/implemented-api-and-catalog.md} and \texttt{api-documentation.md}, route definitions and client integration.
+\bibitem{config} \href{\repo/blob/90c73d4/backend/render.yaml}{Render blueprint} and \href{\repo/blob/90c73d4/mobile/plugins/withPrivateDataBackup.js}{Android backup plugin}, 90c73d4.
+\bibitem{flows} \texttt{Documents/Mobile/flows-and-ui.md}, screen inventory through v10.
+\bibitem{ui} \href{\repo/blob/90c73d4/mobile/docs/ui-icon-update.md}{UI icons, Library search and Subjects feedback} and \href{\repo/blob/90c73d4/mobile/src/bootstrap/presentation/LibrarySearchRoute.tsx}{Library composition}, v12.
+\bibitem{images} \texttt{Images/Inventory.md}, IMG-05, IMG-29 and IMG-30.
+\bibitem{logo} \texttt{Documents/AI\_Assistance/logo-provenance.md}, brand asset and generation request.
+\bibitem{history} \texttt{Documents/Project\_Management/progress-history.md}, M0--M7 checkpoints, including the corrected 15 December OCR benchmark.
+\bibitem{process} \emph{Contributions and process}, \texttt{Documents/Project\_Management/}, and \texttt{Evidence/git-history.txt}, team declarations and historical project records.
+\bibitem{tests} \texttt{Documents/Testing/evidence-summary.md} and \texttt{redmi-checklist.md}, test boundaries and physical cases.
+\bibitem{m6} \texttt{Documents/Testing/m6-verification.md}, M6 candidate and Search measurements.
+\bibitem{ci} \texttt{Documents/CI\_CD/implemented-pipelines.md}, \href{\repo/blob/90c73d4/.github/workflows/android-ci.yml}{Android workflow} and \href{\repo/blob/90c73d4/.github/workflows/backend.yml}{backend workflow}.
+\bibitem{audit} \texttt{Documents/Monitoring/m7-monitoring-release.md}, 22 December 2026 audit and Redmi retests.
+\bibitem{monitor} \texttt{Documents/Monitoring/implemented-monitoring-and-results.md}, event limits and historical audit through v10.
+\bibitem{vten} \texttt{Documents/Release/v10-validation.md}, v10 artifact and compatibility checks.
+\bibitem{diag} \href{\repo/blob/90c73d4/mobile/docs/v11-diagnostics-release.md}{v11 automatic diagnostics} and \href{\repo/blob/90c73d4/mobile/src/bootstrap/monitoring.ts}{v12 startup policy}.
+\bibitem{events} \href{\repo/blob/90c73d4/mobile/src/core/infrastructure/monitoring/validateTelemetryEvent.ts}{Event validation}, \href{\repo/blob/90c73d4/mobile/src/features/search/application/acceptedSearchTelemetry.ts}{Search observer} and \href{\repo/blob/90c73d4/mobile/src/features/search/presentation/SearchScreen.tsx}{Search controls}, 90c73d4.
+\bibitem{qa} \href{\repo/blob/90c73d4/mobile/docs/v12-ui-release-qa.md}{v12 UI P0/P1 signed APK acceptance}, 23 December 2026.
+\bibitem{release} GitHub, \href{https://api.github.com/repos/L02-BaKoTuDu/smart-study-scanner/releases/tags/v1.0.0-build.12}{Release metadata for v1.0.0-build.12} and remote tag lookup, 25 December 2026.
+\bibitem{live} Public GET checks on 25 December 2026. \href{\api/api/health}{Health}, \href{\api/api/subjects}{subjects} and \href{https://smart-scanner-landing-page.vercel.app/}{landing page}.
+\bibitem{feedback} \texttt{Usability Survey/survey.md} and \texttt{feedback-traceability.md}, qualitative records and proposed backlog.
+\bibitem{protocol} \texttt{Usability Survey/participant-protocol.md}, proposed external evaluation.
+\bibitem{ai} BaKoTuDu, \href{\repo/blob/90c73d4/AI_ASSISTANCE.md}{AI Usage and Contribution Statement}, through v10.
+\bibitem{historyai} \texttt{Documents/AI\_Assistance/mobile-contribution-history.md}, historical mobile disclosures.
+\bibitem{prep} \texttt{Documents/AI\_Assistance/report-preparation-disclosure.md}, 24 December 2026.
+\bibitem{fts} SQLite, \href{https://sqlite.org/fts5.html}{SQLite FTS5 Extension}, sections 4.4.3--4.4.4, accessed 25 December 2026.
+\bibitem{mlkit} Google for Developers, \href{https://developers.google.com/ml-kit/vision/text-recognition/v2/android}{Recognize text in images with ML Kit on Android}, bundled Latin dependency 16.0.1, accessed 25 December 2026.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Submission Deliverable Links}
+\label{app:links}
+\reporttable{Project resources and access status on 25 December 2026}{tab:links}{
+\textbf{Resource} & \textbf{Destination and evidence}\\ \hline
+Source & \href{\repo}{Repository}, \href{\repo/tree/90c73d4}{v12 source}, \href{\repo/wiki}{Wiki} and \href{https://github.com/orgs/L02-BaKoTuDu/projects/1}{GitHub Project}. Board access and current status are unconfirmed.\\
+APK & \href{\repo/releases/tag/v1.0.0-build.12}{Release and checksum}, \href{\repo/releases/download/v1.0.0-build.12/Smart-Study-Scanner-1.0.0-12.apk}{direct APK download} and \href{\repo/blob/90c73d4/mobile/README.md}{setup guide}. Metadata checked against Table~\ref{tab:artifact}.\\
+Backend & \href{\api/api/health}{Health} and \href{\api/api/subjects}{Catalog} returned HTTP 200. The README also lists \href{\api/api-docs}{Swagger UI} and \href{\api/api-docs.json}{OpenAPI JSON}.\\
+Promotion & \href{https://smart-scanner-landing-page.vercel.app/}{Landing page} returned HTTP 200 with a v11 release link. The README lists \href{https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/bakotudu-smart-study-scanner?node-id=219-6926}{Figma}, \href{https://www.behance.net/gallery/258626553/Smart-Scanner}{Behance} and \href{\repo/issues}{issue reporting}. Final A0 poster pending.\\
+Report & \href{\repo/blob/main/report/L02_BaKoTuDu_report.pdf}{PDF in the report directory on main}. Course submission status requires team confirmation.\\
+}
+
+\section{API Documentation}
+\label{app:api}
+The backend exposes 16 operations across nine paths. Table~\ref{tab:api} uses Express path parameters. Requests use JSON and validated identifiers. The shared key rule for writes is described in Section~2.9 \cite{api}.
+
+\reporttable{Backend routes and mobile use}{tab:api}{
+\textbf{Path} & \textbf{Methods and purpose}\\ \hline
+\texttt{/api/health} & GET service and database status.\\
+\texttt{/api/subjects} & GET list for mobile Catalog. POST creates a server subject.\\
+\texttt{/api/subjects/:id} & GET, PUT, DELETE subject. Deletion cascades to dependent records.\\
+\texttt{/api/slides} & GET list, POST new slide metadata and text.\\
+\texttt{/api/slides/:id} & GET, PUT, DELETE a server slide.\\
+\texttt{/api/search} & GET server matches over titles, OCR and keywords.\\
+\texttt{/api/subjects/:id/keywords} & GET rules, POST a keyword for a subject.\\
+\texttt{/api/keywords/:id} & DELETE a keyword rule.\\
+\texttt{/api/stats} & GET counts and estimated index size.\\
+}
+
+\clearpage
+\section{Software Testing Records}
+\label{app:tests}
+\reporttable{Checkpoint index for the reported mobile checks}{tab:tests}{
+\textbf{Checkpoint} & \textbf{Environment, engine and evidence}\\ \hline
+M1, 14 Dec & API 34 normal app with Placeholder. Gallery and camera flows, Save and restart. IMG-05 in Figure~\ref{fig:history} \cite{history,images}.\\
+M2/M3, 15 Dec & Isolated API 34 ML Kit benchmark. Corrected 109 scored pages. See Section~\ref{sec:defects} \cite{history}.\\
+M4, 18 Dec & API 34 verification host, Fake OCR. Batch storage fault and retry. 296 tests in 35 suites. IMG-30 shows the separate normal Placeholder build \cite{tests,history}.\\
+M5 & API 34 Catalog import, offline and retry checks. The public endpoint returned four subjects. The monitoring audit used a separate profile \cite{tests,api}.\\
+M6 & API 33 and 34 pre-integration candidate with Placeholder. Redmi capture and a separate debug Search probe. 371 tests in 44 suites \cite{m6,tests}.\\
+M7, v7--v9 & Integrated ML Kit. Redmi audit and camera retest. v9 clean and upgrade checks on both emulator APIs. 387 tests in 51 suites at v9 \cite{audit,tests}.\\
+v10 & Signed ML Kit build, two clean installs and two upgrades. Owner-reported Redmi acceptance. 393 tests in 52 suites \cite{vten}.\\
+v11 & Signed ML Kit build, v10 upgrades on API 33 and 34. One API 34 dashboard event. 396 tests in 52 suites \cite{diag}.\\
+v12 & Signed ML Kit build, v11 upgrades and Copy checks on both APIs. Owner-reported Redmi acceptance. 412 tests in 54 suites \cite{qa}.\\
+}
+
+The v10 APK SHA-256 is
+\par\noindent\texttt{57b297a65d1b425e996b020843c83ecdbee31849114d55f79c3f31d2b90c6025}.\par
+Table~\ref{tab:artifact} identifies v12. The project records summarize the checks without raw installation logs \cite{tests,vten,qa}.
+
+\section{Usability Testing Scenarios and Records}
+\label{app:study}
+\reporttable{Prepared tasks and observable completion criteria \cite{protocol}}{tab:tasks}{
+\textbf{Task} & \textbf{Completion criterion}\\ \hline
+T1 & Create a subject, save one page, open the correct photo and observe the actual OCR outcome.\\
+T2 & Reorder and remove Gallery selections, then verify each saved image and the final count.\\
+T3 & Find a document by a word in its content and open the intended Preview.\\
+T4 & Apply a subject filter and verify that Back retains the search context.\\
+T5 & Rename and move a document, then reopen it to verify both changes.\\
+T6 & Reopen the app offline and retrieve a previously stored page.\\
+T7 & With network access, import a Catalog subject and repeat without duplication.\\
+}
+
+The planned record contains participant code, task, method, corpus version, order, start time, duration in seconds, success, assistance, failure category and retest reference. The available protocol contains no completed participant rows \cite{protocol}.
+
+\clearpage
+\section{User Feedback Questionnaire and Responses}
+\label{app:feedback}
+The following English paraphrases preserve the four issue identifiers. The records contain no accompanying questionnaire or respondent-level answer sheet \cite{feedback}.
+\reporttable{Qualitative feedback and associated backlog items}{tab:feedback}{
+\textbf{Record} & \textbf{Reported experience and request}\\ \hline
+UF-01 & Capturing several slides requires repeated review, saving and navigation. A continuous camera flow would reduce repetition (IMP-01).\\
+UF-02 & Results update after keyboard submission. The request is for live results or a visible Search action and a Clear control while typing (IMP-02/03).\\
+UF-03 & Local storage is useful. Access across devices and export to Notion or Google Docs would extend it (IMP-07/08).\\
+UF-04 & The capture flow is easy to learn. A distinct logo, Settings and a guide would make the app easier to recognize and navigate (IMP-04/05/06).\\
+}
+
+\section{Application Monitoring Evidence}
+\label{app:audit}
+The internal audit used release \texttt{com.smartstudyscanner.mobile@1.0.0-m7.7+7} on Redmi, Android 14, with real ML Kit \cite{audit}. APK SHA-256
+\par\noindent\texttt{9d393c74be56ef8a3db63b46a5fdfc6535d7e578b02ba42ab33f7555b1b1162c}.
+\reporttable{Technical audit reconciliation, 22 December 2026 \cite{audit,diag}}{tab:audit}{
+\textbf{Condition} & \textbf{Evidence and unit}\\ \hline
+v7 default Off & Zero attempted envelopes.\\
+v7 online opt-in & Two envelopes returned HTTP 200. Three log messages matched the dashboard export by message and timestamp.\\
+v7 offline & One attempted log was dropped. Search remained usable.\\
+v7 withdrawal & A subsequent online query caused no additional send.\\
+v11 API 34 & One matching dashboard log after an online search under the v11 evaluation filter.\\
+v12 upgrades & Offline fixture checks. Dashboard receipt remains unverified.\\
+}
+
+The three v7 messages were \texttt{ocr.started}, \texttt{ocr.failed} and \texttt{search.performed}. The record distinguishes payloads from received messages. A successful SDK flush alone gives no receipt count. The table uses the sanitized checkpoint narrative \cite{audit}.
+
+\clearpage
+\section{Product Improvement Evidence}
+\label{app:changes}
+\reporttable{Implementation and verification by issue \cite{feedback,audit,vten,ui,qa}}{tab:changes}{
+\textbf{Source} & \textbf{Decision and recorded check}\\ \hline
+UF-01 & IMP-01 remains proposed. The Gallery batch check covers a different workflow.\\
+UF-02 & IMP-02 remains open. IMP-03 is partial. v12 Library shows Clear on draft input, with automated query tests. Search still checks the applied query.\\
+UF-03 & IMP-07/08 deferred. Settings displays inactive integration controls.\\
+UF-04 & IMP-04/05/06 delivered with v10 branding, Settings and instructions. Emulator checks and owner-reported Redmi acceptance.\\
+Redmi v7 & Camera size limited before capture. v8 bright and dim recognition completed.\\
+UI review & v12 explicit calendar weeks corrected the wrapping defect. Standalone toolbar and Copy checks passed on API 33 and 34.\\
+}
+
+No external before-and-after task records accompany these changes. The proposed priorities in Section~7.2 remain subject to team confirmation.
+
+\section{Additional AI Contribution Records}
+\label{app:ai}
+\reporttable{Declared activities and review boundaries \cite{ai,historyai,prep,logo}}{tab:ai}{
+\textbf{Activity} & \textbf{Classification and verification record}\\ \hline
+Mobile code & L3 for generated architecture and code. Team reports contract decisions and diff review.\\
+Backend & L2. Công reports implementation, integration and Swagger checks.\\
+Testing & L3 for generated tests and scripts, L1 for device guidance. Physical acceptance is attributed to Công.\\
+Documentation & L2 for the edited README, L3 for generated drafts and logo.\\
+Report preparation & L3 for the 24 December source inventory, plan and evidence notes.\\
+Report drafting & L3 for the 25 December Codex writing and PDF review. Member review and official policy confirmation remain pending.\\
+}

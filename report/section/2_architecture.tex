@@ -1,2 +1,97 @@
-\newpage
-\section{Kiến trúc hệ thống và hiện thực}
+\clearpage
+\section{System Architecture and Implementation}
+\label{sec:arch}
+\subsection{System Architecture Overview}
+Saving a photograph must work even when a lecture room has no network coverage. The Android process therefore owns the document, the recognition job and the search index. The Catalog provides optional subject names, and the diagnostics client reports selected operations. Neither service is a prerequisite for opening the library \cite{arch,api,diag}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center},box/.style={draw,rounded corners,minimum height=9mm,minimum width=29mm},>=stealth]
+\node[box] (ui) at (0,0) {Capture / Review};
+\node[box] (save) at (0,-1.55) {SaveDocument};
+\node[box] (file) at (-4.85,-1.55) {Private images};
+\node[box] (worker) at (-4.85,-3.3) {OCR worker\\ML Kit};
+\node[box] (db) at (0,-3.3) {SQLite / FTS5};
+\node[box] (search) at (0,-5.05) {Search / Preview};
+\node[box] (cat) at (4.85,-3.3) {Catalog import};
+\node[box] (obs) at (4.85,-1.55) {Diagnostics};
+\node[box] (server) at (4.85,-6.9) {Express / MongoDB};
+\node[box] (sentry) at (4.85,1.5) {Sentry};
+\draw[dashed] (-6.85,0.65) rectangle (6.85,-5.85);
+\node at (-4.85,0) {Android device};
+\draw[->] (ui) -- (save);
+\draw[->] (save) -- node[above,font=\scriptsize]{promote} (file);
+\draw[->] (save) -- node[right]{commit} (db);
+\draw[->] (file) -- node[left]{lease} (worker);
+\draw[<->] (worker) -- node[above,font=\scriptsize]{claim / settle} (db);
+\draw[->] (db) -- node[right]{hits} (search);
+\draw[->] (file.west) -- ++(-.2,0) |- node[pos=.75,above]{image} (search.west);
+\draw[->] (server) -- node[right]{subject list} (cat);
+\draw[->] (cat) -- node[above,font=\scriptsize]{selection} (db);
+\draw[->] (save) -- node[above,font=\scriptsize]{event} (obs);
+\draw[->] (obs) -- node[right]{filtered logs} (sentry);
+\end{tikzpicture}
+\caption{Data movement derived from the v12 application graph and storage contracts, 23 December 2026. The dashed boundary encloses the device. The event arrow shows a Save notification \cite{arch,storage,diag,qa}.}
+\label{fig:graph}
+\end{figure}
+
+\subsection{Technology Stack}
+The mobile project uses Expo SDK 58 (lockfile version 58.1.3), React Native 0.88.2, React 19.3.0 and strict TypeScript. Expo Router hosts the screens. Camera, ImagePicker and ImageManipulator handle acquisition and editing. Expo SQLite provides full-text search through FTS5. A Kotlin Expo module wraps ML Kit Latin 16.0.1. The native camera and OCR modules require a native build. Sentry React Native 8.28.1 and core 10.75.2 support the JavaScript log client \cite{app}.
+
+The backend uses Node.js 22, Express 4, TypeScript, Zod and Mongoose 9 with MongoDB. Its OpenAPI description drives Swagger UI. Appendix~\ref{app:api} lists the exposed operations \cite{api}.
+
+\subsection{Mobile Application Architecture}
+\paragraph{Presentation.}
+Router files select screens and obtain dependencies from application bindings. A screen invokes a public feature contract and renders the result. For example, the Library toolbar uses the Search model through \texttt{LibrarySearchRoute}. This composition point lets Library and Search retain independent feature imports \cite{ui}.
+
+\paragraph{Domain and data.}
+Domain code defines rules such as valid search criteria and the outcomes of an OCR request. Data adapters implement the corresponding interfaces with SQLite, private files, HTTP or native code. The architecture check rejects prohibited dependencies and cycles. A test can supply an isolated engine through the OCR interface while the application factory selects ML Kit \cite{arch,ocr}.
+
+\paragraph{Dependency lifetime.}
+\texttt{createApplication} opens one database and supplies a shared write coordinator and image service to the feature factories. On shutdown, the disposer unsubscribes lifecycle observers, stops the worker, disposes the engine and Capture, runs file cleanup, waits for writers and closes the database. This order allows native readers to finish before their files become eligible for removal \cite{arch}.
+
+\subsection{Backend Architecture and Web Services}
+Express applies request parsing, a 2\,MB JSON limit and input validation before the route handlers access the Subject, Slide and Keyword models. Server search combines escaped, case-insensitive terms over titles, OCR text and keywords. Deleting a server subject also removes its slides and keywords. On the phone, deleting a subject only unassigns its documents \cite{api,storage}.
+
+The mobile client calls only \texttt{GET /api/subjects}. It expects a successful envelope with a list of at most 100 distinct origins. It checks identifiers and subject fields, rejects redirects, uses a 15-second deadline and limits the decoded response string to 256,000 code units after reading the body. The app omits cookies and sends no local document data to this endpoint \cite{api}.
+
+On import, a transaction maps the remote origin to a local identifier. A matching normalized name can link an existing local subject. Repeating the import preserves local edits and avoids duplicate subjects. Counts reflect local assignments, so the student sees the number of documents on the device \cite{api,storage}.
+
+\subsection{Data Flow and State Management}
+\label{sec:flow}
+Figure~\ref{fig:graph} follows one image. Review holds a draft until Save validates the title and subject. The image service promotes the draft to private storage. The database transaction records the document, pending recognition, the search projection and a receipt. A committed Save notifies the worker even if it was idle \cite{storage,history}.
+
+The worker claims the oldest pending record for a current image revision. It stores the process owner and a new attempt identifier, then reads the image under a lease. On completion, a compare-and-set (CAS) update requires the document to be in \texttt{processing} with the same attempt and current image revision. A stale completion updates no rows. The same transaction updates the search projection, and a library notification prompts the screen to refresh \cite{ocr,storage,sql}.
+
+\texttt{useSearchModel} keeps draft input separate from applied criteria. Submitting a query or applying a filter runs the search. Each request has a generation number, so a delayed response cannot replace newer results. Preview opens by document identifier and the mounted search screen retains the applied criteria on Back \cite{ui,storage}.
+
+\clearpage
+\subsection{Local Storage and Offline-first Strategy}
+The first SQLite migration creates subjects, documents, OCR records, the search projection, the FTS5 index, save receipts, a file cleanup queue and Catalog origins. The second adds a singleton \texttt{capture\_batch} manifest. Image bytes reside in private files. Database rows hold opaque keys that the image service resolves for readers \cite{storage}.
+
+File promotion and database commit can fail independently. If the caller loses the acknowledgement of a successful commit, a retry can recover the saved document from its receipt. Reconciliation handles uncertain outcomes. Deletion queues the image for garbage collection, which waits until active readers release their leases. The write coordinator serializes competing mutations \cite{storage}.
+
+The FTS5 table \texttt{document\_search} uses \texttt{search\_projection} as external content. Insert, update and delete triggers keep the index aligned with the projection. This matters when OCR arrives after the title has already become searchable. SQLite documents the need to maintain this correspondence explicitly \cite{storage,fts}.
+
+Search folds case and accents, maps Vietnamese đ to d and extracts up to ten word or number terms. It quotes each term as a prefix and combines the terms with AND. For example, \texttt{dead lock} matches a page containing both \emph{deadlock} and \emph{locking}. Punctuation alone produces a browse request. Subject and date filters restrict the result set. An exclusive upper bound at the next local midnight includes the entire last day. Cursor pagination preserves the selected chronological order \cite{storage}.
+
+\subsection{OCR Engine Design and Integration}
+The production factory binds \texttt{createMlKitOcrModule(files)}. The adapter checks the private image reference and the 16-million-pixel limit, then allows one active request. The Kotlin bridge processes the image off the UI thread and closes the recognizer. The lease lasts until native processing settles, including when cancellation is requested \cite{ocr,decision}.
+
+The bundled Latin model is available without a model download at first use \cite{mlkit}. The runner moves work from \texttt{pending} to \texttt{processing} and then to \texttt{completed}, \texttt{no\_text} or \texttt{failed}. For blank results and failures, Preview offers another recognition attempt. Earlier Placeholder builds reported unavailability, and Fake supplied deterministic test results \cite{ocr}.
+
+\clearpage
+\subsection{Mobile-Specific Considerations}
+Camera access requires permission. Gallery remains available if the student declines. The camera selects the largest supported size within the OCR limit and offers Gallery when no size qualifies. The runner pauses new claims in the background and recovers interrupted work on restart. This leaves recognition progress dependent on foreground use \cite{ocr,audit,flows}.
+
+The v12 package contains ARM64 and x86\_64 binaries. The documented installation path targets Android 13 or later, with runtime checks on API 33 and 34. Large fonts cause the Library toolbar to stack and the grid to reduce its column count. The calendar uses explicit week rows to retain seven columns \cite{app,ui,qa}.
+
+\subsection{Security and Privacy}
+The app uses private file references and disables Android backup. Its configuration plugin supplies exclusion rules for cloud backup and device transfer. Titles accept 1--200 Unicode code points after trimming. Subject names accept 1--120 after Unicode NFC normalization and whitespace folding. Duplicate comparison ignores case and preserves accents \cite{storage,config}.
+
+The Catalog is public. The server checks the \texttt{x-api-key} header for writes only when \texttt{API\_KEY} is configured. An unset key leaves writes open. This shared secret cannot identify individual students. The app's diagnostics transport excludes document content and identifiers. Section~\ref{sec:monitor} describes the v12 collection policy \cite{api,diag,monitor}.
+
+\subsection{Technical Decisions and Architectural Trade-offs}
+The native wrapper examined during development referenced an unavailable Expo script and left recognizers open. The team chose a small local Expo module to control recognizer lifetime and bundle the model. This tied deployment to a native build and gave the team responsibility for bridge maintenance \cite{decision}.
+
+Local ownership avoids a network dependency during Save and Search. It also leaves recovery after device loss outside the MVP. The receipt and cleanup protocol adds persistent bookkeeping to handle failures across the file system and database. The foreground worker limits simultaneous native work at the cost of delayed recognition when the app is closed. Explicit factories make these lifetimes visible and require wiring each new adapter at startup \cite{arch,storage,ocr}.

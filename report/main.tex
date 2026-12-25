@@ -8,6 +8,7 @@
 % TRANG BÌA
 % =========================
 \setlength{\parindent}{0.8cm}
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \begin{center}
 \textbf{\Large{
@@ -23,16 +24,16 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}
 \end{figure}
 
 \begin{center}
-\begin{tabular}{c}
+\noindent\begin{tabular}{@{}c@{}}
 {\centering \textbf{\LARGE BÁO CÁO BÀI TẬP LỚN}}\\
 \\
-\multicolumn{1}{l}{\textbf{{\LARGE \centerline{PHÁT TRIỂN ỨNG DỤNG TRÊN THIẾT BỊ DI ĐỘNG}}}}\\
+\textbf{\Large PHÁT TRIỂN ỨNG DỤNG TRÊN THIẾT BỊ DI ĐỘNG}\\
 ~~\\
 \hline
 \\
 \\
-\LARGE \textit{\textbf{Smart Study Scanner: ứng dụng quản lí tài nguyên}}\\[0.25cm]
-\LARGE \textit{\textbf{ ảnh trong học tập tích hợp OCR}}
+\LARGE \textit{\textbf{Smart Study Scanner}}\\[0.25cm]
+\LARGE \textit{\textbf{Ứng dụng quản lý ảnh học tập tích hợp OCR}}
 \vspace{0.5cm}
 \\
 \\
@@ -43,15 +44,15 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}
 \vspace{0.5cm}
 
 \begin{table}[h]
+\centering
 \begin{tabular}{rll}
-\hspace{4cm}
-& \large \textbf{Giảng viên:} & \large ThS.Hoàng Lê Hải Thanh \\[6pt]
+& \large \textbf{Giảng viên:} & \large ThS. Hoàng Lê Hải Thanh \\[6pt]
 & \large \textbf{Nhóm báo cáo:} & \large \textbf{BaKoTuDu} - L02 \\[6pt]
-& \large \textbf{Thành viên:} & \large Trần Trọng Nghĩa - 2312285 \\[2pt]
-&& \large Nguyễn Lê Nguyên - 2312365 \\[2pt]
-&& \large Lữ Quốc Pháp - 2312365 \\[2pt]
-&& \large Nguyễn Thành Công - 2310373 \\[2pt]
-&& \large Đặng Thành Duy Đan - 2312365 \\[2pt]
+& \large \textbf{Thành viên:} & \large Trần Trọng Nghĩa \\[2pt]
+&& \large Nguyễn Lê Nguyên \\[2pt]
+&& \large Lữ Quốc Pháp \\[2pt]
+&& \large Nguyễn Thành Công \\[2pt]
+&& \large Đặng Thành Duy Đan \\[2pt]
 \end{tabular}
 \end{table}
 
@@ -60,27 +61,48 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}
 {\large Thành phố Hồ Chí Minh, 12/2026}
 \end{center}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
-\newpage
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\renewcommand{\refname}{References}
 \setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\newcommand{\gap}[2]{\par\smallskip\noindent\textit{TODO(#1: #2)}\par}
+\newcommand{\repo}{https://github.com/L02-BaKoTuDu/smart-study-scanner}
+\newcommand{\api}{https://smart-study-scanner.onrender.com}
+\newcommand{\reporttable}[3]{%
+  \begin{table}[htbp]
+  \centering
+  \caption{#1}\label{#2}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+  \hline
+  #3
+  \hline
+  \end{tabularx}
+  \end{table}}
+
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+Smart Study Scanner lets a student save a photograph of a lecture slide, assign it to a subject and retrieve it by a word printed on the slide. The Android application stores the image privately, runs optical character recognition (OCR) with bundled Google ML Kit and indexes the title and recognized text in SQLite. The only backend operation used by the app is an optional download of sample subjects. Release v12 also sends limited technical events automatically when the diagnostics client is available \cite{app,api,diag}.
+
+The v12 release record reports 412 passing tests across 54 suites. On Android API 33 and 34, emulator upgrades from v11 preserved existing images and OCR states. Both runs verified offline retrieval after a forced stop and checked pasted clipboard text against the OCR output. Nguyễn Thành Công separately reported passing the Redmi checklist \cite{qa}. These checks establish that the tested documents remained accessible. Recognition errors in Vietnamese and the absence of timed external-user sessions leave transcription quality and retrieval time savings open \cite{ocr,feedback}.
+
+\subsection*{Report scope}
+This report covers CO3043, group L02\_BaKoTuDu, in December 2026. The implementation baseline is the v12 tag at \texttt{90c73d4}, merged into main in PR~27. The earlier notes in \texttt{Plan/} describe \texttt{7f0fdf2} through v10. The later records document the changes to diagnostics and the Library interface \cite{state,ui,diag,qa}.
+
+\gap{CONTRIBUTIONS}{Members to confirm student IDs and individual roles.}
+\gap{ASG-PRIMARY}{Team to verify the official brief, deadline and AI policy.}
+
+\clearpage
 \tableofcontents
-
-% \newpage
-\renewcommand{\listfigurename}{Danh mục hình ảnh}
+\clearpage
 \listoffigures
-
-% \newpage
-\renewcommand{\listtablename}{Danh mục bảng}
 \listoftables
-
-
-
-
-
-% =====================================================
-% NỘI DUNG CHÍNH
-% Uncomment từng file khi bắt đầu viết chương tương ứng.
-% =====================================================
 
 \input{section/1_overview}
 \input{section/2_architecture}
@@ -92,9 +114,6 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}
 \input{section/8_AI_usage}
 
 
-% =========================
-% PHỤ LỤC
-% =========================
 \input{section/9_appendix}
 
 \end{document}
