@@ -1,0 +1,32 @@
+\clearpage
+\section{Cải tiến sản phẩm và hướng phát triển}
+\label{sec:changes}
+\subsection{Vấn đề đã ghi nhận}
+UF-01 mô tả việc phải quay lại màn hình trước nhiều lần khi chụp liên tiếp các trang chiếu. UF-02 nêu hai trở ngại khi tìm kiếm. Sinh viên phải gửi từ khóa bằng phím trên bàn phím và nút Clear ban đầu chỉ hiện sau khi gửi. UF-03 đề xuất truy cập trên nhiều thiết bị và xuất tài liệu. UF-04 đề xuất biểu trưng riêng và hướng dẫn dễ tìm \cite{feedback}.
+
+Lỗi camera được phát hiện khi kiểm tra trên máy thật. Trên Redmi, ảnh mặc định $4640 \times 3472$ có 16\,110\,080 điểm ảnh. Save và Preview hoạt động bình thường nhưng bộ nhận dạng trả về \texttt{unsupported\_image} vì ảnh vượt giới hạn 16\,000\,000 điểm ảnh \cite{audit}.
+
+\subsection{Thứ tự ưu tiên cải tiến}
+Danh sách đề xuất ưu tiên cao cho chụp liên tiếp và điều khiển tìm kiếm vì đây là các thao tác thường xuyên. Biểu trưng và hướng dẫn có mức ưu tiên trung bình. Đồng bộ và xuất tài liệu có mức ưu tiên thấp vì cần giải quyết các vấn đề về tài khoản, quyền truy cập và quyền sở hữu dữ liệu. Nhóm chưa xác nhận thứ tự này. Phụ lục~\ref{app:changes} ghi nhận các thay đổi đã có trong từng bản dựng \cite{feedback}.
+
+\subsection{Các cải tiến đã triển khai}
+Trước khi chụp, ứng dụng chọn kích thước lớn nhất mà camera hỗ trợ trong giới hạn OCR. Cách này giữ nguyên giới hạn nhận dạng và các ảnh đã lưu. Từ v10, biểu trưng trong Hình~\ref{fig:logo} xuất hiện ở biểu tượng khởi chạy và trong Settings. Sinh viên có thể xem hướng dẫn và thông tin về quyền riêng tư tại thẻ thứ tư này \cite{audit,vten,logo}.
+
+Ở v12, Library có thêm ô tìm kiếm. Nút Clear xuất hiện ngay khi người dùng nhập từ khóa. Trong thẻ Search, nút này vẫn phụ thuộc vào truy vấn đã áp dụng. Cả hai màn hình đều yêu cầu gửi từ khóa để tìm kiếm. Thay đổi trong Library giải quyết một phần UF-02. Bản cập nhật cũng bổ sung bộ lọc ngày, chỉ báo OCR dễ phân biệt hơn và thông báo khi lưu môn \cite{ui,events}.
+
+\subsection{Kiểm tra cải tiến}
+Khi thử lại trên Redmi với v8, OCR hoàn tất trong điều kiện đủ sáng và ở hai lần chụp thiếu sáng, một lần tắt và một lần bật đèn flash. Tài liệu từng nhận dạng thất bại vẫn còn trên máy. Ca này xác nhận ảnh chụp với kích thước mới có thể được xử lý trong các điều kiện trên \cite{audit}.
+
+Các lượt kiểm tra trên máy ảo và danh sách kiểm tra v10 của người phụ trách bao gồm biểu trưng và Settings. Ở v12, nhóm kiểm tra thay đổi truy vấn trong Library, bộ lọc ngày và phản hồi đến muộn. Khi xem giao diện, nhóm phát hiện hàng lịch bảy ngày bị xuống dòng sau cột thứ sáu. Việc chia hàng theo từng tuần khắc phục lỗi này trong lần thử lại. Bản v12 đã ký vượt qua các ca kiểm tra thanh công cụ và Copy trên cả hai máy ảo. Người phụ trách xác nhận riêng kết quả trên Redmi \cite{vten,ui,qa}.
+
+\clearpage
+\subsection{Vấn đề còn tồn đọng}
+Camera vẫn yêu cầu lưu từng tài liệu. Thẻ Search chưa chỉ rõ cách gửi truy vấn và nút Clear có thể chưa xuất hiện khi nhập lần đầu. Dấu tích xanh vẫn có thể đi kèm văn bản nhận dạng sai dấu. Nhóm còn thiếu kết quả kiểm tra lại với người ngoài nhóm và minh chứng riêng cho ca xóa tài liệu khi OCR đang chạy \cite{feedback,ui,ocr,qa}.
+
+\subsection{Hướng phát triển}
+Nhóm có thể bổ sung thao tác \emph{Lưu và chụp tiếp} để giữ môn đã chọn. Ca nghiệm thu cần ngắt chuỗi chụp sau khi lưu thành công một ảnh rồi kiểm tra việc tiếp tục có tạo bản sao hay không. Với Search, nút gửi truy vấn rõ ràng và nút Clear dựa trên nội dung đang nhập sẽ giúp người dùng chủ động tìm kiếm. Nhóm có thể so sánh cách này với tìm kiếm tự động sau một khoảng chờ bằng cùng nhiệm vụ, ghi nhận số lần chọn sai và thời gian thực hiện \cite{feedback,protocol}.
+
+Lần đánh giá OCR tiếp theo nên sử dụng ảnh bài giảng tiếng Việt đã gán nhãn và báo cáo lỗi theo loại ảnh. Xuất và đồng bộ tài liệu cần quy định riêng về xác thực, sự đồng ý khi gửi dữ liệu đến dịch vụ khác, xử lý xung đột và xóa dữ liệu. Các công tắc trong Settings hiện chỉ hiển thị thông tin \cite{ocr,app}.
+
+\subsection{Bảo trì}
+Khi thay đổi lược đồ, nhóm nên kiểm thử trên thư viện có tác vụ OCR đang chờ, biên nhận đã lưu và đợt nhập ảnh chưa hoàn tất. Bản nâng cấp phải giữ nguyên tham chiếu ảnh và kết quả tìm kiếm. Khi đổi hợp đồng API của Catalog, nhóm cần kiểm tra định danh trùng, dữ liệu sai định dạng và thao tác nhập lại. Khi cập nhật SDK, nhóm cần kiểm tra lại phần kết nối với mã gốc và gói chẩn đoán cuối cùng. Người quản lý khóa ký cần bảo quản khóa và xác minh chứng thư trước mỗi lần nâng cấp \cite{storage,api,monitor,qa}.

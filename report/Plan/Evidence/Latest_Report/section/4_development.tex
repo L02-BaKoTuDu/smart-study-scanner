@@ -1,0 +1,45 @@
+\clearpage
+\section{Quá trình phát triển và đóng góp của nhóm}
+\subsection{Phương pháp phát triển}
+Nhóm xác định giao diện lưu trữ và nhận dạng trước khi triển khai từng tính năng. Sau khi kiểm tra cục bộ và được phép, nhóm tích hợp nhánh tính năng. Giao diện OCR cho phép kiểm thử Save và Search với kết quả định trước trong lúc nhóm phát triển phần kết nối với mã gốc Android. Đến M7, nhóm tích hợp ML Kit vào ứng dụng chính. Các bản trước đó dùng Placeholder \cite{history,decision,arch}.
+
+\subsection{Quản lý dự án}
+Bảng~\ref{tab:milestones} đối chiếu các gói công việc nội bộ với lịch sử Git. Nhãn PR có dấu gạch nối chỉ phạm vi công việc dự kiến. Một yêu cầu hợp nhất mã trên GitHub có thể bao gồm nhiều gói công việc. Nhóm hoàn thành bộ kết nối OCR trước khi đưa vào ứng dụng chính \cite{history,state}.
+
+\reporttable{Các mốc phát triển và tích hợp ứng dụng đến v12}{tab:milestones}{
+\textbf{Mốc} & \textbf{Gói công việc và lần tích hợp}\\ \hline
+M0 & PR-01--08 gồm khung ứng dụng, kiểm thử, giao diện OCR, lưu trữ và môn học. Nhóm hoàn thiện khung ứng dụng và quản lý môn qua các PR 13--15 trên GitHub.\\
+M1 & PR-09/10 bổ sung chụp, duyệt và lưu ảnh. Bản hợp nhất cục bộ \texttt{34d1bb1} vào nhánh chính qua PR 16.\\
+M2 & PR-11/12 bổ sung tiến trình OCR và Search qua PR 17, sau đó hoàn thiện ở PR 18.\\
+M3 & PR-13/14 bổ sung chỉnh sửa, xóa, phóng to và Copy qua PR 18.\\
+M4 & PR-15 bổ sung nhập nhiều ảnh qua PR 19.\\
+Kết nối OCR & PR-16 đưa hàm khởi tạo ML Kit vào PR 17 và sửa cách chấm kết quả OCR trong PR 18.\\
+M5 & PR-17/18 bổ sung Catalog và giám sát qua PR 20.\\
+M6 & Giai đoạn chuẩn bị PR-19--21 tạo bản ứng viên trước tích hợp qua PR 21.\\
+M7 & Giai đoạn tích hợp PR-19--21 chọn ML Kit và kiểm tra bản phát hành đã ký qua PR 22.\\
+v10--v12 & PR 23 bổ sung Settings và biểu trưng. PR 26 thay đổi cách chẩn đoán. PR 27 cập nhật Library và Subjects.\\
+}
+
+Hồ sơ kế hoạch tại một thời điểm ghi nhận 17 thẻ công việc dự thảo, gồm 9 đã hoàn thành, 1 đang rà soát, 5 sẵn sàng thực hiện và 2 chờ xử lý. Cần có bản chụp mới để xác nhận trạng thái hiện tại của bảng công việc \cite{process}.
+
+\subsection{Phối hợp trên GitHub}
+Nhóm dùng các nhánh tính năng như \texttt{mobile/m4-batch-import} và một nhánh tích hợp cho các giai đoạn đầu. Lịch sử hợp nhất cho biết phiên bản nào đã vào nhánh chính. Theo khai báo của nhóm, sinh viên rà soát và quyết định hợp nhất mã. Mục~\ref{sec:ci} trình bày các bước kiểm tra đã cấu hình. Để xác nhận từng lượt phê duyệt và kết quả chạy, cần đối chiếu hồ sơ tương ứng trên GitHub \cite{state,process,ai,ci}.
+
+\clearpage
+\subsection{Phân công và đóng góp cá nhân}
+Theo khai báo của nhóm, Nguyễn Lê Nguyên bàn giao bản ứng dụng ban đầu. Nguyễn Thành Công phụ trách máy chủ, Swagger và điều phối tích hợp, cấu hình Sentry, quản lý khóa ký và kiểm tra trên Redmi. Cả nhóm thống nhất phạm vi MVP ngoại tuyến, xác định giao diện tích hợp, rà soát thay đổi và chọn phản hồi để cải tiến \cite{ai,process,qa}.
+
+Nhóm còn có Lữ Quốc Pháp, Đặng Thành Duy Đan và Trần Trọng Nghĩa. Phân công cụ thể và hồ sơ rà soát của ba thành viên này đang chờ xác nhận. Mục~\ref{sec:ai} trình bày phần hỗ trợ của AI.
+
+\subsection{Khó khăn và cách xử lý}
+\paragraph{Biên dịch mã gốc.}
+Khi dựng mô-đun xử lý cử chỉ, đường dẫn tệp đối tượng của CMake vượt giới hạn trên Windows. Công cụ kiểm tra chuyển các tệp trung gian sang thư mục riêng có đường dẫn ngắn hơn và kiểm tra giới hạn 254 ký tự. Bản v12 tiếp tục dùng cách này \cite{history,app}.
+
+\paragraph{Tác vụ OCR bị chờ.}
+Sau khi lưu ảnh, tác vụ mới có thể bị treo ở trạng thái chờ nếu tiến trình OCR đã nghỉ. Dịch vụ hiện báo có việc mới sau khi giao dịch hoàn tất và giữ lại thông báo đến trong lúc đang xử lý hàng đợi. Thay đổi sang trạng thái kết thúc không kích hoạt lượt xử lý mới. Ở M2, nhóm lưu ảnh khi tiến trình đang nghỉ và tìm lại được ảnh theo nội dung OCR sau khi mở lại ứng dụng \cite{history}.
+
+\paragraph{Bộ nhớ tạm.}
+Một gói Android trước đây thiếu mô-đun bộ nhớ tạm. Nhóm bổ sung thông báo khi sao chép thất bại. Sau đó, môi trường gỡ lỗi gặp lỗi khi Metro tải mô-đun theo yêu cầu. Nhóm kiểm tra riêng bản v12 đã ký bằng cách sao chép rồi dán văn bản OCR thực tế trên cả hai máy ảo \cite{history,ui,qa}.
+
+\paragraph{Chấm điểm OCR và kích thước ảnh.}
+Lần đo OCR độc lập ban đầu tính một mẫu đối chiếu trống là khớp hoàn toàn. Nhóm loại mẫu đó khỏi phép tính điểm nhưng vẫn ghi nhận lượt xử lý. Trên Redmi, ảnh camera vượt giới hạn của bộ nhận dạng nên nhóm thay đổi cách chọn kích thước trước khi chụp. Mục~\ref{sec:defects} và~\ref{sec:changes} trình bày kết quả của hai trường hợp \cite{history,audit}.

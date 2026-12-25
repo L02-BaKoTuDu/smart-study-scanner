@@ -36,3 +36,14 @@ Exact files copied; no fabricated diagrams/dashboard/modern UI. Historical verif
 | IMG-30 | [m4-local-library.png](Application/m4-local-library.png) | Historical M4 normal Placeholder, not v10 UI; m4 local library | `.cache/m4-running.png` | 3.3 / 5.3; logo3.1/7.3 |
 
 Missing: latest v10 Settings/Instructions/Camera/Batch/Search/Preview/Catalog screenshots; current architecture diagram; privacy-reviewed Sentry dashboard; CI/deployment screenshots; actual landing page/poster. Logo provenance is SRC-AI-03. Do not substitute PR03/PR04 isolated OCR screenshots for real normal-app v10 OCR. Historical m1-normal-camera-preview/m1-normal-gallery-preview use Placeholder.
+
+## Live monitoring addition — 2026-12-24
+
+| Source ID | File | Observed content and limits | Recommended section |
+| --- | --- | --- | --- |
+| IMG-MON-01 | [sentry-7d-overview.png](Monitoring/sentry-7d-overview.png) | Actual fullscreen Sentry UI, project smart-study-scanner, 7D, 223 received logs; mixed audit/QA/unattributed sources | 6.4–6.5; Appendix F |
+| IMG-MON-02 | [sentry-v12-received-ocr.png](Monitoring/sentry-v12-received-ocr.png) | v12/evaluation 32 of 223 matches; real OCR log attributes including duration 833.384 ms; fixed trace sentinel is not a user/session ID | 6.4–6.5; Appendix F |
+
+Both captures were visually inspected; no OCR/photo content, token/DSN, personal
+email or browser bookmark/profile chrome is shown. No image content was fabricated.
+See [analysis and privacy boundary](../Documents/Monitoring/sentry-live-evidence-2026-12-24.md).

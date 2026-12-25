@@ -1,0 +1,119 @@
+\documentclass[a4paper,13pt]{article}
+\input{preamble}
+
+% CONTENT OF DOCUMENT %
+\begin{document}
+
+% =========================
+% TRANG BÌA
+% =========================
+\setlength{\parindent}{0.8cm}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\begin{center}
+\textbf{\Large{
+ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH \\
+TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}
+\end{center}
+
+\vspace{0.5cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.0cm,height=4.0cm]{hcmut.png}
+\end{figure}
+
+\begin{center}
+\noindent\begin{tabular}{@{}c@{}}
+{\centering \textbf{\LARGE BÁO CÁO BÀI TẬP LỚN}}\\
+\\
+\textbf{\Large PHÁT TRIỂN ỨNG DỤNG TRÊN THIẾT BỊ DI ĐỘNG}\\
+~~\\
+\hline
+\\
+\\
+\LARGE \textit{\textbf{Smart Study Scanner}}\\[0.25cm]
+\LARGE \textit{\textbf{Ứng dụng quản lý ảnh học tập tích hợp OCR}}
+\vspace{0.5cm}
+\\
+\\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rll}
+& \large \textbf{Giảng viên:} & \large ThS. Hoàng Lê Hải Thanh \\[6pt]
+& \large \textbf{Nhóm báo cáo:} & \large \textbf{BaKoTuDu} - L02 \\[6pt]
+& \large \textbf{Thành viên:} & \large Trần Trọng Nghĩa \\[2pt]
+&& \large Nguyễn Lê Nguyên \\[2pt]
+&& \large Lữ Quốc Pháp \\[2pt]
+&& \large Nguyễn Thành Công \\[2pt]
+&& \large Đặng Thành Duy Đan \\[2pt]
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\begin{center}
+{\large Thành phố Hồ Chí Minh, 12/2026}
+\end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\listtablename}{Danh mục bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\newcommand{\gap}[2]{\par\smallskip\noindent\textit{TODO(#1) #2}\par}
+\newcommand{\repo}{https://github.com/L02-BaKoTuDu/smart-study-scanner}
+\newcommand{\api}{https://smart-study-scanner.onrender.com}
+\newcommand{\reporttable}[3]{%
+  \begin{table}[htbp]
+  \centering
+  \caption{#1}\label{#2}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+  \hline
+  #3
+  \hline
+  \end{tabularx}
+  \end{table}}
+
+\section*{Tóm tắt}
+\addcontentsline{toc}{section}{Tóm tắt}
+Smart Study Scanner giúp sinh viên lưu ảnh bài giảng theo môn học và tìm lại ảnh bằng từ khóa xuất hiện trên trang chiếu. Ứng dụng Android lưu ảnh trong vùng riêng, nhận dạng ký tự quang học (OCR) bằng Google ML Kit tích hợp sẵn và lập chỉ mục cho tiêu đề cùng văn bản nhận dạng trong SQLite. Ứng dụng chỉ gọi API của máy chủ khi người dùng muốn tải danh sách môn mẫu. Bản v12 tự động gửi một số sự kiện kỹ thuật khi bộ thu thập dữ liệu chẩn đoán hoạt động \cite{app,api,diag}.
+
+Hồ sơ phát hành v12 ghi nhận 412 ca kiểm thử đạt yêu cầu trong 54 bộ kiểm thử. Trên hai máy ảo Android API 33 và 34, khi nâng cấp từ v11, ứng dụng giữ lại ảnh và trạng thái OCR. Sau khi buộc dừng ứng dụng, người kiểm tra vẫn tìm được tài liệu khi ngoại tuyến trên cả hai máy ảo. Văn bản dán từ bộ nhớ tạm khớp với kết quả OCR. Nguyễn Thành Công xác nhận đã kiểm tra toàn bộ danh sách tác vụ trên Redmi và các ca đều đạt \cite{qa}. Ứng dụng vẫn nhận dạng sai một số dấu tiếng Việt. Nhóm chưa có dữ liệu đo thời gian thực hiện nhiệm vụ của người ngoài nhóm để đánh giá mức tiết kiệm thời gian tìm kiếm \cite{ocr,feedback}.
+
+\subsection*{Phạm vi báo cáo}
+Báo cáo bài tập lớn môn CO3043 của nhóm L02\_BaKoTuDu, tháng 12/2026, mô tả phiên bản v12 tại commit \texttt{90c73d4}, đã tích hợp vào nhánh \texttt{main} qua PR~27. Tài liệu trong \texttt{Plan/} mô tả mã nguồn đến v10 tại \texttt{7f0fdf2}. Hồ sơ v11 và v12 ghi nhận các thay đổi về chẩn đoán và giao diện Library \cite{state,ui,diag,qa}.
+
+\gap{CONTRIBUTIONS}{Các thành viên xác nhận MSSV và nhiệm vụ cá nhân.}
+\gap{ASG-PRIMARY}{Nhóm đối chiếu đề bài, hạn nộp và quy định sử dụng AI.}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+
+\input{section/1_overview}
+\input{section/2_architecture}
+\input{section/3_UX}
+\input{section/4_development}
+\input{section/5_testing_deploy}
+\input{section/6_evaluation}
+\input{section/7_problems}
+\input{section/8_AI_usage}
+
+
+\input{section/9_appendix}
+
+\end{document}

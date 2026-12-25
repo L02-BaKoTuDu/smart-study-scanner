@@ -1,0 +1,110 @@
+[
+  {
+    "source": "mobile/__tests__/unit/ocr-benchmark.test.ts",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Current_Mobile/ocr-benchmark.test.ts",
+    "sha256": "cebc6358d319664f99de88fa4de5222e3e2c2a7d212b8320ac00f9c9b84c73e6"
+  },
+  {
+    "source": "mobile/docs/architecture.md",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Current_Mobile/architecture.md",
+    "sha256": "5706bb83fceaca1d93179b540251cd12a111964dd07902810085eebc632aa319"
+  },
+  {
+    "source": "mobile/docs/ui-icon-update.md",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Current_Mobile/ui-icon-update.md",
+    "sha256": "1081c938de0e07c1c34760aa2cdb2706be19dec99db7d41bc39670ec59ea8fc5"
+  },
+  {
+    "source": "mobile/docs/v11-diagnostics-release.md",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Current_Mobile/v11-diagnostics-release.md",
+    "sha256": "517beaece64937c5f32adee8bc34232c6d79104834d11937fec1e21ef88f66ae"
+  },
+  {
+    "source": "mobile/docs/v12-ui-release-qa.md",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Current_Mobile/v12-ui-release-qa.md",
+    "sha256": "ed8f7a0ffb94b988e47d0d783d1a566ccab1d440dd8c994b1313b6f494b287e6"
+  },
+  {
+    "source": "mobile/test-support/native/runOcrBenchmark.ts",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Current_Mobile/runOcrBenchmark.ts",
+    "sha256": "3ca082c27840e380354f2ea40a2acb8ab1e44b618b3f174c06b2fa30b270e9d0"
+  },
+  {
+    "source": "report/L02_BaKoTuDu_report.pdf",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/L02_BaKoTuDu_report.pdf",
+    "sha256": "9da3d61a5be8122ce1507b7a39057f4b1473a4d0beef200ae2428ecb1a7b79a0"
+  },
+  {
+    "source": "report/main.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/main.tex",
+    "sha256": "36371479e56c5eb1955e12bb4ffd38b022d20e174998976ca6c941383d3837ff"
+  },
+  {
+    "source": "report/preamble.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/preamble.tex",
+    "sha256": "3e8fea3753f4896f123e9c4c5b3423f78d407fb95f16121457d7f59001968d78"
+  },
+  {
+    "source": "report/section/1_overview.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/section/1_overview.tex",
+    "sha256": "dcdd92a5399553a80824ae8337bf0a0f6eb80c815ea6dc9903fff48941caa10f"
+  },
+  {
+    "source": "report/section/2_architecture.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/section/2_architecture.tex",
+    "sha256": "4ed2c486ea2aac5a18d74d1e9c7d21fe277c40f93cffc602cd660ebc8f728626"
+  },
+  {
+    "source": "report/section/3_UX.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/section/3_UX.tex",
+    "sha256": "5fe76cde80a4d384a248829639d6f06d9915e2953869d41767ac5756b9db111a"
+  },
+  {
+    "source": "report/section/4_development.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/section/4_development.tex",
+    "sha256": "16ea1eb446a1225b987c51dc4acd0ea39c5c480605ab5909418791b1f81fad42"
+  },
+  {
+    "source": "report/section/5_testing_deploy.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/section/5_testing_deploy.tex",
+    "sha256": "a1e8c96714521ea54580c47ac0ead80f1b810bf45614454c6988226f110ed92e"
+  },
+  {
+    "source": "report/section/6_evaluation.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/section/6_evaluation.tex",
+    "sha256": "7cef2df372d106887347dd6b9770a369887a681d31611c1370a501dac57b57f2"
+  },
+  {
+    "source": "report/section/7_problems.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/section/7_problems.tex",
+    "sha256": "f60dc7c95ac9296eda1696c62ffe055376eaf041fe898dc39c193d39740b1c66"
+  },
+  {
+    "source": "report/section/8_AI_usage.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/section/8_AI_usage.tex",
+    "sha256": "bae04aba848189571ffbd867fea7dd037f359df4c732957d2386d5886ab36bcd"
+  },
+  {
+    "source": "report/section/9_appendix.tex",
+    "ref": "ad94dd0ea311b288c4c44e9da6d20ae6c907c7a1",
+    "local": "Evidence/Latest_Report/section/9_appendix.tex",
+    "sha256": "dd07834d333e69c51deebb268d24ed2d8c00ca18ce73317b4b80fa4f51bc2399"
+  }
+]
