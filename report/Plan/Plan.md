@@ -1,3 +1,11 @@
+# Completion update — 2026-12-25
+
+Integrated owner-supplied AI policy excerpt from tmp.md. Filled obsolete TODOs with evidence-scoped narrative; retained submission links placeholder. Wiki allocation remains the member-responsibility source; no new individual contribution table was present in tmp.md. Retain accurate L3 disclosure and do not treat illustrative participants or policy examples as actual results.
+
+# Report writing checkpoint — 2026-12-25
+
+Completed Vietnamese report sources in report/main.tex and section/, reusing the collected latest report. Integrated Sentry223-log snapshot/two real screenshots, owner-selected Wiki allocation and shared User survey/convenience recruitment. Illustrative participant profiles are excluded from actual results. Submission/backend links remain deferred for owner completion; other unavailable measurements remain explicitly qualified. PDF built with pdflatex; no application code changed.
+
 # Confirmed allocation policy ? 2026-12-25
 
 Owner selects the detailed Wiki allocation as the report authority. Use [team-allocation.md](Documents/Project_Management/team-allocation.md) for section4.4 and cross-reference it in6.2. **User survey is a shared task of all five members**, with direct friend recruitment/feedback collection and team consolidation. Do not assign the survey exclusively to one member or invent individual respondent counts.

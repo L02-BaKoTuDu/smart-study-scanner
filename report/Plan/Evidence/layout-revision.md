@@ -1,0 +1,3 @@
+# Layout revision
+
+All figure/table environments use [H], including shared reporttable macro. Added layer/dataflow/OCR lifecycle/userflow diagrams; enlarged historical UI and labelled versions; added historical Subjects evidence panel; enlarged/cropped Sentry via LaTeX viewport with original image bytes unchanged. Reduced intra-chapter forced page breaks. Reviewed rendered pages7/10/23 during revision; corrected Data-to-Domain arrow and removed redundant Sentry figure afterward. Final compilation twice passes without undefined references, Overfull or oversized-float warnings. No new app screenshots/behavior evidence fabricated.

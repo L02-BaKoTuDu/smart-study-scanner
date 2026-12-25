@@ -43,7 +43,7 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}
 
 \vspace{0.5cm}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabular}{rll}
 & \large \textbf{Giảng viên:} & \large ThS. Hoàng Lê Hải Thanh \\[6pt]
@@ -74,7 +74,7 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}
 \newcommand{\repo}{https://github.com/L02-BaKoTuDu/smart-study-scanner}
 \newcommand{\api}{https://smart-study-scanner.onrender.com}
 \newcommand{\reporttable}[3]{%
-  \begin{table}[htbp]
+  \begin{table}[H]
   \centering
   \caption{#1}\label{#2}
   \renewcommand{\arraystretch}{1.12}
@@ -85,26 +85,54 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}
   \end{tabularx}
   \end{table}}
 
+
+\section*{Deliverable Links}
+\addcontentsline{toc}{section}{Deliverable Links}
+\label{sec:deliverables}
+\reporttable{Deliverable Links}{tab:deliverable-front}{
+\textbf{Item} & \textbf{Link}\\ \hline
+GitHub Organization & \href{https://github.com/L02-BaKoTuDu}{L02-BaKoTuDu}\\[5pt]
+Source code & \href{https://github.com/L02-BaKoTuDu/smart-study-scanner}{Smart Study Scanner Repository}\\[5pt]
+Jira Project & \href{https://docs.google.com/document/d/1EQffnyw8YthTwAaxmsdpEKsptfRau8LWx2ria5OQUTk/edit?usp=sharing}{Jira Project and Task Tracking}\\[5pt]
+Android APK & \href{https://drive.google.com/file/d/1vpG1gXw2iniBpGOmqySpdKJxG-O0U10-/view?usp=sharing}{Download Android App}\\[5pt]
+Product landing page & \href{https://smart-scanner-landing-page.vercel.app/}{Smart Study Scanner Website}\\[5pt]
+Product showcase poster & \href{https://drive.google.com/file/d/1q-juIer0LzkJ6dv76VfGIsAgnpdI00e5/view?usp=sharing}{View A0 Poster}\\[5pt]
+Figma & \href{https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/bakotudu-smart-study-scanner?node-id=428-7068\&p=f\&t=Q4lD5G16L5yJKI1T-0}{UI Design and Prototype}\\[5pt]
+Behance & \href{https://www.behance.net/gallery/258626553/Smart-Scanner}{Product Design Showcase}\\[5pt]
+Testing evidence & \href{https://github.com/L02-BaKoTuDu/smart-study-scanner/blob/main/mobile/docs/v12-ui-release-qa.md}{Release QA and Test Results}; \href{https://github.com/L02-BaKoTuDu/smart-study-scanner/actions/workflows/android-ci.yml}{Android CI Runs}\\[5pt]
+User evaluation evidence & \href{https://github.com/L02-BaKoTuDu/smart-study-scanner/blob/report/docs/usability-survey.md}{User Feedback and Evaluation}\\[5pt]
+Application monitoring & \href{https://github.com/L02-BaKoTuDu/smart-study-scanner/blob/main/mobile/docs/m7-monitoring-release.md}{Monitoring Audit and Results}\\[5pt]
+AI contribution documentation & \href{https://github.com/L02-BaKoTuDu/smart-study-scanner/blob/main/AI_ASSISTANCE.md}{AI Usage and Contribution Statement}\\
+}
+\clearpage
+
 \section*{Tóm tắt}
 \addcontentsline{toc}{section}{Tóm tắt}
 Smart Study Scanner giúp sinh viên lưu ảnh bài giảng theo môn học và tìm lại ảnh bằng từ khóa xuất hiện trên trang chiếu. Ứng dụng Android lưu ảnh trong vùng riêng, nhận dạng ký tự quang học (OCR) bằng Google ML Kit tích hợp sẵn và lập chỉ mục cho tiêu đề cùng văn bản nhận dạng trong SQLite. Ứng dụng chỉ gọi API của máy chủ khi người dùng muốn tải danh sách môn mẫu. Bản v12 tự động gửi một số sự kiện kỹ thuật khi bộ thu thập dữ liệu chẩn đoán hoạt động \cite{app,api,diag}.
 
 Hồ sơ phát hành v12 ghi nhận 412 ca kiểm thử đạt yêu cầu trong 54 bộ kiểm thử. Trên hai máy ảo Android API 33 và 34, khi nâng cấp từ v11, ứng dụng giữ lại ảnh và trạng thái OCR. Sau khi buộc dừng ứng dụng, người kiểm tra vẫn tìm được tài liệu khi ngoại tuyến trên cả hai máy ảo. Văn bản dán từ bộ nhớ tạm khớp với kết quả OCR. Nguyễn Thành Công xác nhận đã kiểm tra toàn bộ danh sách tác vụ trên Redmi và các ca đều đạt \cite{qa}. Ứng dụng vẫn nhận dạng sai một số dấu tiếng Việt. Nhóm chưa có dữ liệu đo thời gian thực hiện nhiệm vụ của người ngoài nhóm để đánh giá mức tiết kiệm thời gian tìm kiếm \cite{ocr,feedback}.
 
-Ngày 24/12/2026, nhóm đối chiếu 223 bản ghi Sentry trong cửa sổ bảy ngày. Trong đó có 32 bản ghi của v12 ở môi trường \texttt{evaluation}. Dữ liệu xác nhận Sentry đã nhận sự kiện kỹ thuật từ bản này. Nhóm chưa xác định được số người tham gia từ các bản ghi đó \cite{sentry}.
-
-\subsection*{Phạm vi báo cáo}
-Báo cáo bài tập lớn môn CO3043 của nhóm L02\_BaKoTuDu, tháng 12/2026, mô tả phiên bản v12 tại commit \texttt{90c73d4}, đã tích hợp vào nhánh \texttt{main} qua PR~27. Hồ sơ bổ sung trong \texttt{Plan/} gồm phân công, cách thu thập phản hồi và dữ liệu Sentry ngày 24/12/2026 \cite{allocation,recruit,sentry}.
-
-Mục~\ref{sec:roles} trình bày phân công của năm thành viên. Bản bìa trước đây ghi trùng mã số sinh viên, nên bìa này chỉ ghi họ tên theo danh sách nhóm \cite{process,allocation}.
-
-Theo tài liệu kỹ thuật của nhóm, Mục 4.2 của Bài tập 3 yêu cầu đánh giá với ít nhất năm người ngoài nhóm. Mục 4.3 yêu cầu phân tích tương tác, độ tin cậy và giới hạn của dữ liệu thu thập. Chương~\ref{sec:eval} trình bày kết quả hiện có theo hai yêu cầu này. Kho dự án chưa có đề bài chính thức để đối chiếu hạn nộp và quy định sử dụng AI \cite{req,brief}.
-
 \clearpage
 \tableofcontents
 \clearpage
 \listoffigures
 \listoftables
+
+
+\clearpage
+\section*{Phân công và đóng góp thành viên}
+\addcontentsline{toc}{section}{Phân công và đóng góp thành viên}
+\begin{table}[H]\centering
+\caption{Phân công công việc và tỷ lệ đóng góp}\label{tab:members}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}p{3.5cm}p{2cm}Xc@{}}\hline
+\textbf{Thành viên} & \textbf{MSSV} & \textbf{Nhiệm vụ} & \textbf{Đóng góp}\\ \hline
+Nguyễn Thành Công & 2310373 & Trưởng nhóm, tài liệu, QA, nộp bài và khảo sát người dùng. & 20\%\\
+Lữ Quốc Pháp & 2313562 & Capture, Frontend và khảo sát người dùng. & 20\%\\
+Nguyễn Lê Nguyên & 2312365 & Design System, lớp dữ liệu, kiểm thử và khảo sát người dùng. & 20\%\\
+Đặng Thành Duy Đan & 2310615 & Search UX, Landing Page và khảo sát người dùng. & 20\%\\
+Trần Trọng Nghĩa & 2312285 & Backend, Analytics, tài liệu và khảo sát người dùng. & 20\%\\ \hline
+\end{tabularx}\end{table}
 
 \input{section/1_overview}
 \input{section/2_architecture}

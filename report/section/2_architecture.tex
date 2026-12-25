@@ -4,7 +4,7 @@
 \subsection{Tổng quan kiến trúc}
 Sinh viên cần lưu ảnh ngay cả khi giảng đường mất mạng. Ứng dụng Android quản lý tài liệu, tác vụ nhận dạng và chỉ mục tìm kiếm ngay trên thiết bị. Catalog cung cấp danh sách môn mẫu khi người dùng yêu cầu. Bộ chẩn đoán ghi nhận một số thao tác kỹ thuật. Thư viện vẫn mở được khi cả hai dịch vụ đều không khả dụng \cite{arch,api,diag}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[every node/.style={font=\small,align=center},box/.style={draw,rounded corners,minimum height=9mm,minimum width=29mm},>=stealth]
 \node[box] (ui) at (0,0) {Chụp / Duyệt ảnh};
@@ -35,6 +35,18 @@ Sinh viên cần lưu ảnh ngay cả khi giảng đường mất mạng. Ứng 
 \label{fig:graph}
 \end{figure}
 
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\small,minimum width=27mm,minimum height=9mm},>=stealth]
+\node (n0) at (0.0,0.0) {Presentation\\Màn hình / hook};
+\node (n1) at (4.3,0.0) {Domain\\Quy tắc / port};
+\draw[->] (n0) -- (n1);
+\node (n2) at (8.6,0.0) {Data\\SQLite / HTTP / native};
+\draw[<-] (n1) -- (n2);
+\end{tikzpicture}
+\caption{Phân lớp theo mã nguồn: màn hình dùng hợp đồng nghiệp vụ; lớp dữ liệu hiện thực các port. Manual DI nối các thành phần tại bootstrap. Sơ đồ được dựng từ hiện thực, không phải ảnh thiết kế gốc.}\label{fig:layers}
+\end{figure}
 \subsection{Công nghệ sử dụng}
 Ứng dụng dùng Expo SDK 58 (phiên bản 58.1.3 trong tệp khóa), React Native 0.88.2, React 19.3.0 và TypeScript ở chế độ kiểm tra nghiêm ngặt. Expo Router điều hướng giữa các màn hình. Camera, ImagePicker và ImageManipulator hỗ trợ chụp, chọn và chỉnh sửa ảnh. Expo SQLite dùng FTS5 để tìm kiếm toàn văn. Mô-đun Expo viết bằng Kotlin kết nối với ML Kit Latin 16.0.1. Camera và OCR cần bản dựng có mã gốc Android. Sentry React Native 8.28.1 và Sentry Core 10.75.2 hỗ trợ ghi nhật ký JavaScript \cite{app}.
 
@@ -65,7 +77,6 @@ Tiến trình OCR chọn tác vụ chờ lâu nhất ứng với phiên bản �
 
 \texttt{useSearchModel} lưu riêng nội dung đang nhập và tiêu chí đã áp dụng. Truy vấn chạy khi sinh viên gửi từ khóa hoặc áp dụng bộ lọc. Mỗi yêu cầu có số thứ tự riêng để phản hồi đến muộn không ghi đè kết quả mới. Preview mở theo mã tài liệu. Khi quay lại, màn hình tìm kiếm vẫn giữ tiêu chí đã áp dụng \cite{ui,storage}.
 
-\clearpage
 \subsection{Lưu trữ cục bộ và hoạt động ngoại tuyến}
 Lược đồ SQLite v1 gồm các bảng môn học, tài liệu, kết quả OCR, dữ liệu tìm kiếm, biên nhận lưu, hàng đợi dọn tệp và nguồn gốc môn mẫu, cùng chỉ mục FTS5. Lược đồ v2 bổ sung bảng \texttt{capture\_batch} để lưu thông tin của một đợt nhập ảnh. Dữ liệu ảnh nằm trong tệp riêng. Cơ sở dữ liệu chỉ giữ khóa để dịch vụ ảnh tra cứu tệp khi có yêu cầu đọc \cite{storage}.
 
@@ -75,12 +86,39 @@ Bảng FTS5 \texttt{document\_search} lấy nội dung từ bảng \texttt{searc
 
 Chức năng tìm kiếm chuyển chữ về dạng thường, bỏ dấu, chuyển đ thành d và lấy tối đa mười từ hoặc chuỗi số. Ứng dụng đặt từng từ trong dấu ngoặc kép, tìm theo tiền tố và kết hợp bằng AND. Ví dụ, truy vấn \texttt{dead lock} khớp với trang chứa cả \emph{deadlock} và \emph{locking}. Nếu chỉ nhập dấu câu, ứng dụng chuyển sang duyệt tài liệu. Bộ lọc giới hạn kết quả theo môn và ngày. Mốc kết thúc là 0 giờ ngày kế tiếp theo giờ địa phương, không tính chính mốc đó. Phân trang bằng con trỏ giữ thứ tự thời gian đã chọn \cite{storage}.
 
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\small,minimum width=27mm,minimum height=9mm},>=stealth]
+\node (n0) at (0.0,0.0) {Ảnh riêng\\draft / lease};
+\node (n1) at (4.3,0.0) {Save + receipt\\SQLite transaction};
+\draw[->] (n0) -- (n1);
+\node (n2) at (8.6,0.0) {OCR pending};
+\draw[->] (n1) -- (n2);
+\node (n3) at (0.0,-1.7) {Worker + ML Kit};
+\draw[->] (n2.south) -- ++(0,-.35) -| (n3.north);
+\node (n4) at (4.3,-1.7) {CAS + OCR text\\FTS5};
+\draw[->] (n3) -- (n4);
+\node (n5) at (8.6,-1.7) {Search / Preview};
+\draw[->] (n4) -- (n5);
+\end{tikzpicture}
+\caption{Luồng từ ảnh đến kết quả tìm kiếm. Receipt hỗ trợ retry không nhân đôi; kết quả OCR chỉ cập nhật nếu còn hợp lệ theo revision.}\label{fig:saveflow}
+\end{figure}
 \subsection{Thiết kế và tích hợp OCR}
 Bản phát hành sử dụng \texttt{createMlKitOcrModule(files)}. Bộ chuyển tiếp kiểm tra tham chiếu ảnh riêng và giới hạn 16 triệu điểm ảnh, sau đó chỉ cho phép một yêu cầu hoạt động tại mỗi thời điểm. Mã Kotlin xử lý ảnh ngoài luồng giao diện và đóng bộ nhận dạng khi hoàn tất. Quyền đọc ảnh được giữ đến khi mã gốc xử lý xong, kể cả khi có yêu cầu hủy \cite{ocr,decision}.
 
 Mô hình Latin đi kèm ứng dụng nên lần đầu sử dụng không cần tải thêm \cite{mlkit}. Tác vụ chuyển từ \texttt{pending} sang \texttt{processing} rồi kết thúc ở \texttt{completed}, \texttt{no\_text} hoặc \texttt{failed}. Preview cho phép thử lại khi kết quả trống hoặc nhận dạng thất bại. Các bản cũ dùng Placeholder báo OCR chưa khả dụng. Bộ Fake cung cấp kết quả định trước cho kiểm thử \cite{ocr}.
 
-\clearpage
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\small,minimum height=9mm},>=stealth]
+\node (p) at (0,0) {Pending};\node (w) at (4,0) {Processing};
+\node (c) at (8,1) {Completed};\node (n) at (8,-.4) {No text};\node (f) at (4,-2) {Failed};
+\draw[->] (p)--(w);\draw[->] (w)--(c);\draw[->] (w)--(n);\draw[->] (w)--(f);
+\draw[->] (f.west) -| node[pos=.25,below,draw=none]{Retry tường minh} (p.south);
+\end{tikzpicture}
+\caption{Vòng đời OCR: các nhánh kết thúc tách biệt; Retry tạo lượt xử lý mới từ trạng thái failed.}\label{fig:ocrstates}
+\end{figure}
 \subsection{Các yêu cầu riêng của thiết bị di động}
 Người dùng phải cấp quyền để chụp ảnh. Nếu từ chối, họ vẫn có thể chọn ảnh từ Gallery. Ứng dụng chọn kích thước lớn nhất mà camera hỗ trợ trong giới hạn OCR và đề xuất Gallery nếu không có kích thước phù hợp. Khi ứng dụng chạy nền, tiến trình OCR tạm ngừng nhận việc mới. Khi khởi động lại, hệ thống khôi phục tác vụ bị gián đoạn. Sinh viên cần mở ứng dụng để tiếp tục xử lý các ảnh đang chờ \cite{ocr,audit,flows}.
 

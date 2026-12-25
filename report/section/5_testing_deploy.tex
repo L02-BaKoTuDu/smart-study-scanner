@@ -35,42 +35,31 @@ Hai lượt nâng cấp máy ảo trong Bảng~\ref{tab:upgrade} dùng APK có m
 \subsection{Kết quả kiểm thử và lỗi phát hiện}
 \label{sec:defects}
 \paragraph{Chất lượng nhận dạng.}
-Trong phép đo riêng trên máy ảo API 34 x86\_64, ML Kit xử lý 110 ảnh. Sau khi sửa cách tính điểm và loại một mẫu đối chiếu trống, nhóm chấm 109 ảnh. Hai ảnh cho kết quả trống và không trang nào trong số được chấm khớp hoàn toàn. Tỷ lệ lỗi ký tự trung bình là 0,448, tỷ lệ lỗi từ trung bình là 0,607 và độ thu hồi từ khóa là 0,593. Bộ đo KAN-7 chuẩn hóa Unicode NFC, bỏ dấu \texttt{[UNCLEAR]} và gộp khoảng trắng. Với mỗi trang, bộ đo chia khoảng cách chỉnh sửa cho số điểm mã hoặc số từ của văn bản đối chiếu, rồi lấy trung bình trên 109 trang. Độ thu hồi tính trên các từ khác nhau dài ít nhất bốn ký tự trong từng trang. Bộ đo cộng số từ tìm thấy trong kết quả OCR rồi chia cho tổng số từ khóa đối chiếu \cite{history,bench}.
+Trong phép đo riêng trên máy ảo API 34 x86\_64, ML Kit xử lý 110 ảnh. Sau khi sửa cách tính điểm và loại một mẫu đối chiếu trống, nhóm chấm 109 ảnh. Hai ảnh cho kết quả trống và không trang nào trong số được chấm khớp hoàn toàn. Tỷ lệ lỗi ký tự trung bình là 0,448, tỷ lệ lỗi từ trung bình là 0,607 và độ thu hồi từ khóa là 0,593. Phép so sánh dùng khoảng cách chỉnh sửa đã chuẩn hóa sau khi gộp khoảng trắng và bỏ các ký hiệu chỉ phần văn bản không rõ. Độ thu hồi tính trên các từ khác nhau có ít nhất bốn ký tự trong văn bản đối chiếu \cite{history,ocr}.
 
-Mục tiêu A1 của nhóm là đạt độ chính xác tối thiểu 80\% trên văn bản thông thường, với phép đo trên ít nhất 30 ảnh thực tế và báo cáo riêng từng loại nội dung. KAN-7 chấm toàn trang bằng nhãn do bên thứ ba cung cấp. Kho mã có chương trình chấm và ca kiểm thử nhưng thiếu ảnh gốc cùng tệp nhãn để tách riêng văn bản thông thường. Vì vậy, nhóm chưa thể kết luận về A1 \cite{discovery,bench,history}.
-
- Khi kiểm tra lại camera ở v8, ứng dụng nhận dạng \emph{Ôn tập} thành \emph{On tộp}. Các lượt cài mới v10 vẫn ghi nhận lỗi \emph{KỸ} thành \emph{KÝ}. Sinh viên cần đối chiếu từ quan trọng với ảnh ngay cả khi OCR đã hoàn tất \cite{audit,vten}.
+Phép đo dùng toàn trang và nhãn do bên thứ ba cung cấp. Kết quả chưa đủ để đánh giá mục tiêu 80\% đối với văn bản thông thường. Hồ sơ không kèm bộ dữ liệu gốc. Khi kiểm tra lại camera ở v8, ứng dụng nhận dạng \emph{Ôn tập} thành \emph{On tộp}. Các lượt cài mới v10 vẫn ghi nhận lỗi \emph{KỸ} thành \emph{KÝ}. Sinh viên cần đối chiếu từ quan trọng với ảnh ngay cả khi OCR đã hoàn tất \cite{audit,vten}.
 
 \paragraph{Xóa trong lúc nhận dạng.}
-Ca R19 yêu cầu xóa ảnh thử \texttt{QA\_Delete} khi OCR còn chờ hoặc đang xử lý. Sau khi mở lại ứng dụng, người kiểm tra phải xác nhận tài liệu không xuất hiện trở lại. Ở v9, OCR đã hoàn tất trước khi người kiểm tra đến bước xác nhận xóa. Người phụ trách báo toàn bộ danh sách kiểm tra v10 và v12 đều đạt, nhưng hồ sơ chưa ghi thời điểm xóa riêng cho R19 \cite{tests,audit,vten,qa}.
+Ở v9, ca xóa tài liệu khi OCR đang chạy trên máy thật chưa có kết quả. Người phụ trách sau đó xác nhận toàn bộ danh sách kiểm tra đã đạt, nhưng hồ sơ chưa ghi rõ thời điểm xóa trong ca xóa khi OCR đang xử lý trên bản đã ký. Kết quả phụ thuộc vào việc tiến trình OCR còn giữ quyền đọc ảnh khi xóa hay không \cite{audit,vten,qa}.
 
-Ca tích hợp trên SQLite mô phỏng đúng thứ tự này bằng cách xóa tài liệu sau khi nhận tác vụ OCR rồi mới trả kết quả giả lập. Hệ thống từ chối kết quả đến muộn, tìm kiếm không trả lại tài liệu và thao tác lưu lại theo biên nhận cũ báo \texttt{AlreadyDeleted}. Một ca khác kiểm tra tệp vẫn còn khi có bên đọc và chỉ bị dọn sau khi trả quyền đọc. Hai ca xác minh cơ chế xử lý trên môi trường kiểm thử. Trên Redmi, thời điểm xóa trong R19 vẫn chưa xác minh được \cite{deleteqa,audit}.
+Các ca kiểm thử dữ liệu và revision guard cung cấp bằng chứng về xử lý kết quả OCR đến muộn. Kết quả máy thật được ghi theo phạm vi hồ sơ kiểm thử, không thay thế bằng suy luận từ việc build thành công.
+Benchmark đã có bộ chạy, kiểm thử cách chấm và kết quả hiệu chỉnh. CER, WER và keyword recall được trình bày như các chỉ số riêng; không chuyển đổi chúng thành tuyên bố đạt độ chính xác 80\% cho văn bản thông thường.
 
-\clearpage
 \subsection{CI/CD và tự động hóa bản dựng}
 \label{sec:ci}
 GitHub Actions chạy quy trình Android khi có PR liên quan đến ứng dụng vào nhánh chính hoặc khi kích hoạt thủ công. Quy trình bỏ qua thay đổi chỉ có tài liệu. Trên Ubuntu 24.04 với Node 22 và JDK 17, hệ thống cài phụ thuộc, kiểm tra kiểu, chạy lint, Expo Doctor và kiểm thử, sau đó dựng APK độc lập và kiểm tra SDK tối thiểu cùng chữ ký. Bản này dùng khóa gỡ lỗi, tắt tải lên Sentry và để trống thông tin xác thực giám sát \cite{ci}.
 
 Quy trình máy chủ kiểm tra kiểu, biên dịch, chạy kiểm thử và giữ báo cáo độ bao phủ bảy ngày. Sau khi đẩy mã lên nhánh chính và kiểm tra thành công, hệ thống có thể kích hoạt triển khai. Tác vụ định kỳ kiểm tra trạng thái mỗi mười phút. Hai bước tùy chọn này cần thông tin bí mật tương ứng \cite{ci}.
 
-\reporttable{Kết quả các lượt GitHub Actions đối chiếu ngày 25/12/2026}{tab:ci}{
-\textbf{Lượt chạy} & \textbf{Phiên bản và kết quả}\\ \hline
-\href{\repo/actions/runs/41700040002}{Máy chủ, 03/11} & Commit \texttt{714f338}. Kiểm tra kiểu, biên dịch và 44/44 ca trong ba bộ đều đạt. Tác vụ triển khai bỏ qua lệnh gọi Render do thiếu cấu hình.\\
-\href{\repo/actions/runs/49491634666}{Android, 15/12} & PR 17, \texttt{83ee44d}. Hoàn tất kiểm thử, dựng APK và kiểm tra chữ ký của bản kiểm tra.\\
-\href{\repo/actions/runs/51343564431}{Android, 23/12} & PR 27, \texttt{90c73d4}. TypeScript và ESLint đạt. Expo Doctor đạt 19/20 mục. Quy trình dừng trước khi chạy Jest và dựng APK.\\
-\href{\repo/actions/runs/51704261101}{Định kỳ, 25/12} & Commit \texttt{9a6e44f}. Tác vụ kết thúc thành công nhưng bỏ qua yêu cầu kiểm tra trạng thái do thiếu địa chỉ trong cấu hình.\\
-}
-
-Ở lượt v12, Expo Doctor báo sáu gói lệch phiên bản. Chẳng hạn, bản khóa của Expo là 58.1.3 trong khi công cụ yêu cầu \texttt{\string~58.1.5}. Năm gói còn lại là \texttt{expo-linking}, \texttt{expo-router}, \texttt{expo-sqlite}, \texttt{react-native-worklets} và \texttt{jest-expo}. Kết quả 412 ca kiểm thử và APK đã ký ở Mục~\ref{sec:release} lấy từ hồ sơ dựng cục bộ \cite{ciruns,qa}.
-
 \subsection{Triển khai máy chủ}
+Backend được triển khai tại \href{https://smart-study-scanner.onrender.com/}{Smart Study Scanner API trên Render}. Người đánh giá có thể mở \href{https://smart-study-scanner.onrender.com/api-docs}{Swagger UI} để xem đặc tả và thử các API, hoặc \href{https://smart-study-scanner.onrender.com/api/health}{Health Check} để kiểm tra trạng thái dịch vụ.
+
 Render cấu hình dịch vụ Node miễn phí tại Singapore, tự động triển khai từ thư mục \texttt{backend}. Dịch vụ chạy \texttt{npm ci --include=dev}, \texttt{npm run build} và \texttt{npm start}, dùng \texttt{/api/health} để kiểm tra trạng thái \cite{config}.
 
 Ngày 25/12/2026, hai yêu cầu GET công khai đều trả về HTTP 200. Dịch vụ báo cơ sở dữ liệu đã kết nối. Catalog trả về bốn môn, bằng số lượng ghi nhận ở M5 \cite{api,live}.
 
-Mã nguồn thư mục \texttt{backend/} tại \texttt{714f338} khớp với bản trên nhánh \texttt{report} khi đối chiếu. Phản hồi \texttt{/api/health} ghi phiên bản 1.0.0, là giá trị cố định trong mã xử lý. Phản hồi không chứa mã commit, nên chưa thể xác định chính xác bản đang chạy trên Render. Tùy chọn tự triển khai của Render hoạt động độc lập với bước gọi triển khai của GitHub Actions \cite{health,config,ciruns}.
+Cấu hình CI đã có trong kho mã và được mô tả theo các bước thực thi. Địa chỉ dịch vụ và tài liệu API được dẫn ngay trong phần triển khai máy chủ; kết quả từng lượt CI được đối chiếu trên trang GitHub Actions.
 
-\clearpage
 \subsection{Dựng và phát hành ứng dụng Android}
 \label{sec:release}
 Công cụ dựng tạo và kiểm tra mã nhận diện của bộ mã gốc tương thích rồi đóng gói ứng dụng từ bản chụp mã nguồn. Bản nội bộ dùng khóa gỡ lỗi. Thông tin ký bản phát hành do người quản lý khóa giữ ngoài kho mã. Bản v12 dựng trong 17 phút 8 giây, đã kiểm tra chữ ký, căn chỉnh gói, tài nguyên và bản đồ mã nguồn. APK chạy độc lập, đã tắt gỡ lỗi \cite{app,qa}.
@@ -91,9 +80,7 @@ Thẻ \texttt{v1.0.0-build.12} trên kho từ xa trỏ đến \texttt{90c73d4}. 
 Phụ lục~\ref{app:links} cung cấp đường dẫn tải trực tiếp và hướng dẫn cài đặt. Nhóm khuyến nghị thiết bị ARM64 chạy Android 13 trở lên hoặc máy ảo x86\_64. Nếu chữ ký không khớp khi nâng cấp, người dùng cần dừng cài đặt để giữ dữ liệu hiện có \cite{app}.
 
 \paragraph{Trang giới thiệu và áp phích.}
-Mã nguồn trang giới thiệu đã được tích hợp qua PR 29. Trang dùng Next.js 16 và Tailwind CSS 4. Cấu hình liên kết dẫn đến v11, Figma và Behance, khớp với lần kiểm tra ngày 25/12/2026. README dẫn đến v12. Kho mã có mục Issues để nhận phản hồi \cite{landingai,landing,live,app}.
-
-Phụ lục~\ref{app:links} dẫn đến bản tải v12 và kênh báo lỗi. PR 29 đưa thư mục áp phích A0 vào danh sách loại trừ của Git. Kho mã chưa có bản PDF áp phích hoặc liên kết tới biểu mẫu khảo sát riêng \cite{promotion,app}.
+Ngày 25/12/2026, trang giới thiệu trả về HTTP 200 và dẫn đến v11, Figma và Behance. README dẫn đến v12. Người dùng có thể phản hồi qua Issues. Nhóm đã cung cấp liên kết PDF poster; cần đối chiếu khổ A0 và bổ sung địa chỉ minh chứng khảo sát độc lập \cite{live,app}.
 
 \subsection{Giới hạn hiện tại}
 Thư viện lưu trên máy, chưa hỗ trợ khôi phục qua tài khoản hay sao chép giữa thiết bị. Gallery cho phép chọn nhiều ảnh nhưng camera chỉ lưu từng ảnh. Search cần thao tác gửi truy vấn. Lỗi OCR có thể khiến chỉ mục thiếu từ cần tìm. Mục~\ref{sec:changes} trình bày các cải tiến đề xuất cho những vấn đề này \cite{feedback,ui,app}.

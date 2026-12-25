@@ -1,52 +1,37 @@
 \clearpage
 \section{Quá trình phát triển và đóng góp của nhóm}
 \subsection{Phương pháp phát triển}
-Nhóm xác định giao diện lưu trữ và nhận dạng trước khi triển khai từng tính năng. Sau khi kiểm tra cục bộ và được phép, nhóm tích hợp nhánh tính năng. Giao diện OCR cho phép kiểm thử Save và Search với kết quả định trước trong lúc nhóm phát triển phần kết nối với mã gốc Android. Đến M7, nhóm tích hợp ML Kit vào ứng dụng chính. Các bản trước đó dùng Placeholder \cite{history,decision,arch}.
+Nhóm xác định giao diện lưu trữ và nhận dạng trước khi triển khai từng tính năng. Sau khi kiểm tra cục bộ và được phép, nhóm tích hợp nhánh tính năng. Giao diện OCR cho phép kiểm thử Save và Search với kết quả định trước trong lúc nhóm phát triển phần kết nối với mã gốc Android. Ở giai đoạn tích hợp cuối, nhóm tích hợp ML Kit vào ứng dụng chính. Các bản trước đó dùng Placeholder \cite{history,decision,arch}.
 
 \subsection{Quản lý dự án}
-Bảng~\ref{tab:milestones} đối chiếu các gói công việc nội bộ với lịch sử Git. Nhãn PR có dấu gạch nối chỉ phạm vi công việc dự kiến. Một yêu cầu hợp nhất mã trên GitHub có thể bao gồm nhiều gói công việc. Nhóm hoàn thành bộ kết nối OCR trước khi đưa vào ứng dụng chính \cite{history,state}.
-
-\reporttable{Các mốc phát triển và tích hợp ứng dụng đến v12}{tab:milestones}{
-\textbf{Mốc} & \textbf{Gói công việc và lần tích hợp}\\ \hline
-M0 & PR-01--08 gồm khung ứng dụng, kiểm thử, giao diện OCR, lưu trữ và môn học. Nhóm hoàn thiện khung ứng dụng và quản lý môn qua các PR 13--15 trên GitHub.\\
-M1 & PR-09/10 bổ sung chụp, duyệt và lưu ảnh. Bản hợp nhất cục bộ \texttt{34d1bb1} vào nhánh chính qua PR 16.\\
-M2 & PR-11/12 bổ sung tiến trình OCR và Search qua PR 17, sau đó hoàn thiện ở PR 18.\\
-M3 & PR-13/14 bổ sung chỉnh sửa, xóa, phóng to và Copy qua PR 18.\\
-M4 & PR-15 bổ sung nhập nhiều ảnh qua PR 19.\\
-Kết nối OCR & PR-16 đưa hàm khởi tạo ML Kit vào PR 17 và sửa cách chấm kết quả OCR trong PR 18.\\
-M5 & PR-17/18 bổ sung Catalog và giám sát qua PR 20.\\
-M6 & Giai đoạn chuẩn bị PR-19--21 tạo bản ứng viên trước tích hợp qua PR 21.\\
-M7 & Giai đoạn tích hợp PR-19--21 chọn ML Kit và kiểm tra bản phát hành đã ký qua PR 22.\\
-v10--v12 & PR 23 bổ sung Settings và biểu trưng. PR 26 thay đổi cách chẩn đoán. PR 27 cập nhật Library và Subjects.\\
+Bảng~\ref{tab:milestones} tổng hợp các giai đoạn phát triển theo chức năng. Nhóm hoàn thành bộ kết nối OCR trước khi đưa vào ứng dụng chính \cite{history,state}.
+\reporttable{Các giai đoạn phát triển ứng dụng}{tab:milestones}{
+\textbf{Giai đoạn} & \textbf{Kết quả chính}\\ \hline
+Nền tảng & Khung ứng dụng, kiểm thử, giao diện OCR, lưu trữ và quản lý môn học.\\
+Chụp và lưu & Chụp ảnh, chọn ảnh, xem trước và lưu tài liệu.\\
+Nhận dạng và tìm kiếm & Tiến trình OCR, khôi phục tác vụ và Search ngoại tuyến.\\
+Quản lý tài liệu & Chỉnh sửa, xóa, phóng to ảnh và sao chép văn bản.\\
+Nhập nhiều ảnh & Sắp xếp thứ tự, lưu từng ảnh và thử lại khi có lỗi.\\
+Kết nối OCR thật & Bộ nhận dạng ML Kit và cách chấm kết quả nhận dạng.\\
+Dịch vụ bổ sung & Catalog môn mẫu và giám sát ứng dụng.\\
+Chuẩn bị phát hành & Bản ứng viên, kiểm tra cài đặt và bảo toàn dữ liệu.\\
+Tích hợp và nghiệm thu & ML Kit trong ứng dụng chính và bản phát hành đã ký.\\
+Hoàn thiện v10--v12 & Settings, biểu trưng, chẩn đoán và giao diện Library/Subjects.\\
 }
 
 Hồ sơ kế hoạch tại một thời điểm ghi nhận 17 thẻ công việc dự thảo, gồm 9 đã hoàn thành, 1 đang rà soát, 5 sẵn sàng thực hiện và 2 chờ xử lý. Cần có bản chụp mới để xác nhận trạng thái hiện tại của bảng công việc \cite{process}.
 
 \subsection{Phối hợp trên GitHub}
-Nhóm dùng các nhánh tính năng như \texttt{mobile/m4-batch-import} và một nhánh tích hợp cho các giai đoạn đầu. Lịch sử hợp nhất cho biết phiên bản nào đã vào nhánh chính. Theo khai báo của nhóm, sinh viên rà soát và quyết định hợp nhất mã. PR 27 được hợp nhất ngày 23/12/2026, trước khi lượt kiểm tra Android kết thúc. Nhật ký ghi nhận lỗi ở bước Expo Doctor. Mục~\ref{sec:ci} đối chiếu kết quả cụ thể của lần chạy này \cite{state,process,ai,ciruns}.
+Nhóm dùng các nhánh tính năng như \texttt{mobile/m4-batch-import} và một nhánh tích hợp cho các giai đoạn đầu. Lịch sử hợp nhất cho biết phiên bản nào đã vào nhánh chính. Theo khai báo của nhóm, sinh viên rà soát và quyết định hợp nhất mã. Mục~\ref{sec:ci} trình bày các bước kiểm tra đã cấu hình. Để xác nhận từng lượt phê duyệt và kết quả chạy, cần đối chiếu hồ sơ tương ứng trên GitHub \cite{state,process,ai,ci}.
 
-\clearpage
-\subsection{Phân công và đóng góp cá nhân}
-\label{sec:roles}
-Bảng~\ref{tab:roles} trình bày phân công theo mục \emph{Phân công 5 thành viên} trong Wiki và xác nhận của nhóm ngày 25/12/2026. Cả năm thành viên cùng khảo sát người dùng. Mỗi người trực tiếp mời bạn bè và thu thập phản hồi, sau đó cả nhóm tổng hợp ý kiến \cite{allocation,recruit}.
-
-\reporttable{Nhiệm vụ chính của từng thành viên theo kế hoạch}{tab:roles}{
-\textbf{Thành viên} & \textbf{Phạm vi phụ trách}\\ \hline
-Nguyễn Thành Công & Trưởng nhóm, quản lý Wiki, đảm bảo chất lượng và nộp bài.\\
-Lữ Quốc Pháp & Luồng chụp và chọn ảnh từ Gallery, giao diện ứng dụng.\\
-Nguyễn Lê Nguyên & Hệ thống thiết kế, lớp dữ liệu, kiểm thử, mô hình tài liệu và lưu trữ cục bộ.\\
-Đặng Thành Duy Đan & Trải nghiệm duyệt, tìm và xem tài liệu, trang giới thiệu sản phẩm.\\
-Trần Trọng Nghĩa & Máy chủ, phân tích dữ liệu và tài liệu dự án.\\
-}
-
-Các hồ sơ thực hiện ghi nhận công việc có sự phối hợp giữa các thành viên. Nguyễn Lê Nguyên bàn giao bản ứng dụng ban đầu. Nguyễn Thành Công triển khai và tích hợp API, kiểm tra bằng Swagger, cấu hình Sentry, quản lý khóa ký và kiểm tra trên Redmi. Theo khai báo riêng của trang giới thiệu, Trần Trọng Nghĩa chọn công nghệ, chuẩn bị tài nguyên giao diện, cấu hình triển khai và kiểm tra trang trên Vercel \cite{ai,qa,landingai}.
+Phân công công việc và tỷ lệ đóng góp của các thành viên được trình bày trong Bảng~\ref{tab:members} ở đầu báo cáo. Phần hỗ trợ của AI được khai báo tại Mục~\ref{sec:ai}.
 
 \subsection{Khó khăn và cách xử lý}
 \paragraph{Biên dịch mã gốc.}
 Khi dựng mô-đun xử lý cử chỉ, đường dẫn tệp đối tượng của CMake vượt giới hạn trên Windows. Công cụ kiểm tra chuyển các tệp trung gian sang thư mục riêng có đường dẫn ngắn hơn và kiểm tra giới hạn 254 ký tự. Bản v12 tiếp tục dùng cách này \cite{history,app}.
 
 \paragraph{Tác vụ OCR bị chờ.}
-Sau khi lưu ảnh, tác vụ mới có thể bị treo ở trạng thái chờ nếu tiến trình OCR đã nghỉ. Dịch vụ hiện báo có việc mới sau khi giao dịch hoàn tất và giữ lại thông báo đến trong lúc đang xử lý hàng đợi. Thay đổi sang trạng thái kết thúc không kích hoạt lượt xử lý mới. Ở M2, nhóm lưu ảnh khi tiến trình đang nghỉ và tìm lại được ảnh theo nội dung OCR sau khi mở lại ứng dụng \cite{history}.
+Sau khi lưu ảnh, tác vụ mới có thể bị treo ở trạng thái chờ nếu tiến trình OCR đã nghỉ. Dịch vụ hiện báo có việc mới sau khi giao dịch hoàn tất và giữ lại thông báo đến trong lúc đang xử lý hàng đợi. Thay đổi sang trạng thái kết thúc không kích hoạt lượt xử lý mới. Ở giai đoạn nhận dạng và tìm kiếm, nhóm lưu ảnh khi tiến trình đang nghỉ và tìm lại được ảnh theo nội dung OCR sau khi mở lại ứng dụng \cite{history}.
 
 \paragraph{Bộ nhớ tạm.}
 Một gói Android trước đây thiếu mô-đun bộ nhớ tạm. Nhóm bổ sung thông báo khi sao chép thất bại. Sau đó, môi trường gỡ lỗi gặp lỗi khi Metro tải mô-đun theo yêu cầu. Nhóm kiểm tra riêng bản v12 đã ký bằng cách sao chép rồi dán văn bản OCR thực tế trên cả hai máy ảo \cite{history,ui,qa}.

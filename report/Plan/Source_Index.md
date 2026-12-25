@@ -164,3 +164,7 @@ Use [the focused validator](Evidence/Monitoring/validate_monitoring_evidence.py)
 Release identities and CI configuration are already available; backend and submission links are owner-deferred.
 
 - [SRC-PM-ALLOCATION-01 ? Team allocation](Documents/Project_Management/team-allocation.md): detailed Wiki roles selected by owner; User survey added as a shared task of all five members. Use for4.4/6.2.
+
+## Course AI policy supplied by owner
+
+[SRC-ASG-AI-01: Section5 AI/authorship/contribution policy](Documents/AI_Assistance/course-policy-excerpt.md), copied unchanged from tmp.md. This is a policy excerpt, not a new individual contribution record or the complete assignment rubric.
