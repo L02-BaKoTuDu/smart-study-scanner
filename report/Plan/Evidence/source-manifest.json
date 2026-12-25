@@ -481,7 +481,7 @@
       "type": "Implementation-derived documentation",
       "status": "Static inspection; no fresh app execution",
       "category": "generated",
-      "sha256": "8454a44a6a40da06e98346f9078e048fc8fa2edae47ead6ebd29c5b02c88b5f6"
+      "sha256": "8547baa4ea12bc66ea7e4b81be2b10f2bc6b272b0d16573372ecf77ad048c1c0"
     },
     {
       "id": "SRC-TEST-06",
@@ -871,7 +871,7 @@
       "type": "Visual evidence",
       "status": "Inventory extended with two fresh live Sentry captures; historical entries retained",
       "category": "generated",
-      "sha256": "a4b155f25162f32d6a1609555970fb167685388b6b1cb9b71e67d1dd38536cbf"
+      "sha256": "1552f6800174bcfbd374fda349faa27a53f9c28a0981b381ff95a70781ab5e06"
     },
     {
       "id": "SRC-REF-01",
@@ -891,7 +891,7 @@
       "type": "Original documentation",
       "status": "Explicit outstanding evidence; no fabricated completions",
       "category": "evidence",
-      "sha256": "50c6df2b19fa576af6a29b6eb208e6bd88fccc3c736bc120afe15a74da210b76"
+      "sha256": "64879e9ad49e0426ac717e2a9e426cc40c58dd356b6a030c6a0d198b038fbcf1"
     },
     {
       "id": "SRC-MON-04",
@@ -921,7 +921,7 @@
       "type": "Live monitoring evidence",
       "status": "Counts/statistics recalculated; unknown metrics null",
       "category": "evidence",
-      "sha256": "216b526fd6fa09b9f0a83bbd0efa5401ae1de7919053d38a27b5b212ee88818f"
+      "sha256": "f2967b509a746405e6073e01d1e67da61b721ef9de8ce145fcad7707819ff7b9"
     },
     {
       "id": "EVD-MON-02",
@@ -961,7 +961,7 @@
       "type": "Live monitoring evidence",
       "status": "No raw export copied",
       "category": "evidence",
-      "sha256": "964a6a817634f3a6ca1e69222658682207d4b9df5cc4dc5268e23d6790ca5da3"
+      "sha256": "d3361dc209263aa472f919f0f6b145c6bbb26333a4b207459a2779703a83d55f"
     },
     {
       "id": "EVD-MON-06",

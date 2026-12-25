@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "passed_checks": 628,
+  "passed_checks": 646,
   "errors": [],
   "checkout_eol_only_sources": [
     "SRC-PROD-01",
