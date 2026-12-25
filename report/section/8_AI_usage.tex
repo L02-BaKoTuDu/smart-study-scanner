@@ -10,7 +10,7 @@ Nhóm dùng L0 cho công việc độc lập, L1 khi AI hỗ trợ, L2 khi AI t�
 \subsection{Hoạt động của AI và đóng góp của sinh viên}
 Sinh viên quyết định phạm vi MVP và các giao diện tích hợp, rà soát thay đổi và nghiệm thu các luồng sử dụng. Công phụ trách tích hợp máy chủ, quản lý khóa ký và kiểm tra trên máy thật \cite{ai,process}.
 
-Ngày 24/12/2026, Codex tổng hợp minh chứng và lập kế hoạch viết báo cáo. Ngày 25/12, Codex soạn báo cáo, đối chiếu kế hoạch với mã nguồn v12, kiểm tra các địa chỉ công khai và thông tin phát hành, biên dịch LaTeX và rà soát PDF. Codex cũng dịch báo cáo sang tiếng Việt và bổ sung phần phân công, khảo sát, giám sát theo hồ sơ mới. Các công việc chuẩn bị, soạn thảo, dịch và cập nhật báo cáo được khai báo ở mức L3 \cite{prep}.
+Ngày 24/12/2026, Codex tổng hợp minh chứng và lập kế hoạch viết báo cáo. Ngày 25/12, Codex soạn báo cáo, đối chiếu kế hoạch với mã nguồn v12, kiểm tra các địa chỉ công khai và thông tin phát hành, biên dịch LaTeX và rà soát PDF. Codex cũng dịch báo cáo sang tiếng Việt, đối chiếu hồ sơ GitHub Actions và cập nhật phần phân công, khảo sát và giám sát. Các công việc chuẩn bị, soạn thảo, dịch và cập nhật báo cáo được khai báo ở mức L3 \cite{prep}.
 
 \subsection{Kiểm chứng công việc có AI hỗ trợ}
 Nhóm cho biết đã rà soát các thay đổi trong mã, chạy kiểm thử, lint và dựng ứng dụng. Hồ sơ máy ảo và danh sách kiểm tra trên Redmi do người phụ trách thực hiện ghi nhận kết quả trên ứng dụng đã cài đặt \cite{ai,qa,historyai}.
@@ -18,12 +18,12 @@ Nhóm cho biết đã rà soát các thay đổi trong mã, chạy kiểm thử,
 \subsection{Khai báo AI trong mã nguồn}
 Tệp \texttt{AI\_ASSISTANCE.md} ở thư mục gốc là bản khai báo chính của nhóm. Tài liệu này bao quát đến v10. Tệp cùng tên trong thư mục \texttt{landing-page/} ghi nhận riêng công việc trên trang giới thiệu. Nhóm cần xác nhận mức sử dụng AI cho thay đổi của ứng dụng di động ở v11 và v12 \cite{ai,historyai,landingai}.
 
-\gap{CONTRIBUTIONS}{Các thành viên xác nhận phần việc đã hoàn thành, việc rà soát báo cáo và khai báo cá nhân.}
+Phân công ở Mục~\ref{sec:roles} mô tả trách nhiệm theo kế hoạch. Hồ sơ nghiệm thu v12 ghi nhận Nguyễn Thành Công kiểm tra trên Redmi. Khai báo của trang giới thiệu ghi nhận Trần Trọng Nghĩa kiểm tra bản triển khai trên Vercel. Kho mã chưa có xác nhận riêng của từng thành viên về việc rà soát bản báo cáo này \cite{allocation,qa,landingai}.
 
 \section*{Kết luận}
 \addcontentsline{toc}{section}{Kết luận}
 Smart Study Scanner lưu ảnh và tiêu đề trước khi nhận dạng, sau đó bổ sung các từ nhận dạng được vào chỉ mục trên máy. Các lượt nâng cấp v12 giữ lại tài liệu tiếng Việt đã nhận dạng và ảnh camera có kết quả OCR trống. Sinh viên vẫn có thể tìm lại ảnh này theo tiêu đề \cite{storage,qa}.
 
-Sentry đã nhận 32 bản ghi từ v12 trong đợt đối chiếu ngày 24/12. Dữ liệu này giúp xem thời gian xử lý từng loại thao tác nhưng chưa cho biết sinh viên tìm đúng ảnh trong bao nhiêu lượt \cite{sentry}.
+Sentry nhận 32 bản ghi v12, trong đó 2/5 truy vấn trả về kết quả trống. Nhật ký chưa cho biết sinh viên tìm đúng ảnh trong bao nhiêu lượt \cite{sentry,mondata}.
 
 Điều chỉnh kích thước ảnh giúp OCR xử lý được các ảnh thử trên Redmi. Lỗi dấu tiếng Việt và thao tác chụp lặp lại vẫn còn. Nghiên cứu theo cặp nhiệm vụ có thể đo thời gian tìm ảnh và mức trợ giúp cần thiết khi sử dụng các điều khiển tìm kiếm mới \cite{audit,feedback,protocol}.

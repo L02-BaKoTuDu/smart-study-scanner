@@ -43,6 +43,15 @@
 \bibitem{mondata} \href{\repo/tree/2e71421/report/Plan/Evidence/Monitoring}{Hồ sơ giám sát}, EVD-MON-01--08. Bảng số lượng theo phiên bản, dữ liệu thời gian và thông tin nguồn của CSV.
 \bibitem{landing} \href{\repo/blob/2c0dd48/landing-page/src/lib/links.ts}{Cấu hình liên kết} và \href{\repo/tree/2c0dd48/landing-page/public/assets/screens}{hình minh họa giao diện} của trang giới thiệu, PR 29.
 \bibitem{landingai} \href{\repo/blob/2c0dd48/landing-page/AI_ASSISTANCE.md}{Khai báo sử dụng AI và đóng góp cho trang giới thiệu}, PR 29.
+\bibitem{discovery} BaKoTuDu, \href{\repo/blob/2c0dd48/wiki/02-Research-Evidence-and-Decisions.md}{Kết quả khảo sát nhu cầu và giả định A1--A3}, Wiki Bài tập 1, Mục 3 và 5.
+\bibitem{designflow} \href{\repo/blob/2c0dd48/mobile/docs/specifications/features.txt}{Mô tả tính năng và ánh xạ luồng Figma}, 12/12/2026, các mục F1.5, F3.1, F4.1 và F5.
+\bibitem{req} \href{\repo/blob/2c0dd48/mobile/docs/monitoring.md}{Giám sát ứng dụng và đánh giá sản phẩm}, Mục 1, 10 và 13, tóm tắt yêu cầu Bài tập 3 và quy trình đánh giá của nhóm.
+\bibitem{brief} \href{\repo/blob/0aa2927/report/Plan/Assignment/requirements-and-gaps.md}{Đối chiếu yêu cầu và nguồn còn thiếu của Bài tập 3}, hồ sơ chuẩn bị báo cáo.
+\bibitem{profiles} \href{\repo/blob/0aa2927/report/Plan/Usability\%20Survey/participant-profiles.synthetic.md}{Ví dụ điền hồ sơ người tham gia}, dữ liệu minh họa ngày 25/12/2026.
+\bibitem{deleteqa} \href{\repo/blob/90c73d4/mobile/__tests__/integration/document-management.test.ts}{Kiểm thử xóa tài liệu và quyền đọc ảnh} và \href{\repo/blob/90c73d4/mobile/__tests__/integration/ocr-work.test.ts}{kiểm thử kết quả OCR đến muộn}, mã nguồn v12.
+\bibitem{ciruns} GitHub Actions, nhật ký \href{\repo/actions/runs/41700040002}{kiểm thử máy chủ}, \href{\repo/actions/runs/49491634666}{Android PR 17}, \href{\repo/actions/runs/51343564431}{Android PR 27} và \href{\repo/actions/runs/51704261101}{kiểm tra định kỳ}, đối chiếu ngày 25/12/2026.
+\bibitem{health} \href{\repo/blob/714f338/backend/src/routes/health.routes.ts}{Tuyến kiểm tra trạng thái của máy chủ}, \texttt{714f338}.
+\bibitem{promotion} \href{\repo/pull/29}{PR 29 về trang giới thiệu} và \href{\repo/blob/2c0dd48/.gitignore}{quy tắc loại trừ thư mục áp phích A0}.
 \end{thebibliography}
 
 \clearpage
@@ -54,8 +63,8 @@
 Mã nguồn & \href{\repo}{Kho mã}, \href{\repo/tree/90c73d4}{mã nguồn v12}, \href{\repo/wiki}{Wiki} và \href{https://github.com/orgs/L02-BaKoTuDu/projects/1}{GitHub Project}. Chưa xác nhận quyền truy cập và trạng thái hiện tại của bảng công việc.\\
 APK & \href{\repo/releases/tag/v1.0.0-build.12}{Bản phát hành và mã kiểm tra}, \href{\repo/releases/download/v1.0.0-build.12/Smart-Study-Scanner-1.0.0-12.apk}{tải APK trực tiếp} và \href{\repo/blob/90c73d4/mobile/README.md}{hướng dẫn cài đặt}. Thông tin phát hành đã được đối chiếu với Bảng~\ref{tab:artifact}.\\
 Máy chủ & \href{\api/api/health}{Trạng thái dịch vụ} và \href{\api/api/subjects}{Catalog} trả về HTTP 200. README còn có \href{\api/api-docs}{Swagger UI} và \href{\api/api-docs.json}{OpenAPI JSON}.\\
-Giới thiệu & \href{https://smart-scanner-landing-page.vercel.app/}{Trang giới thiệu} trả về HTTP 200 và dẫn đến v11. README có liên kết \href{https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/bakotudu-smart-study-scanner?node-id=219-6926}{Figma}, \href{https://www.behance.net/gallery/258626553/Smart-Scanner}{Behance} và \href{\repo/issues}{báo lỗi}. Nhóm chờ xác nhận liên kết bàn giao và áp phích A0.\\
-Báo cáo & \href{\repo/blob/report/report/L02_BaKoTuDu_report.pdf}{PDF trong thư mục report trên nhánh report}. Nhóm cần xác nhận tình trạng nộp bài.\\
+Giới thiệu & \href{https://smart-scanner-landing-page.vercel.app/}{Trang giới thiệu} trả về HTTP 200 và dẫn đến v11. README có liên kết \href{https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/bakotudu-smart-study-scanner?node-id=219-6926}{Figma}, \href{https://www.behance.net/gallery/258626553/Smart-Scanner}{Behance} và \href{\repo/issues}{báo lỗi}. Kho mã chưa có PDF áp phích A0.\\
+Báo cáo & \href{\repo/blob/report/report/L02_BaKoTuDu_report.pdf}{PDF trong thư mục report trên nhánh report}. Đây là bản lưu trong kho mã của nhóm.\\
 }
 
 \section{Tài liệu API}
@@ -108,12 +117,12 @@ T6 & Mở lại ứng dụng khi ngoại tuyến và tìm một trang đã lưu.
 T7 & Khi có mạng, nhập môn từ Catalog rồi nhập lại mà không tạo bản sao.\\
 }
 
-Biểu mẫu dự kiến ghi mã người tham gia, nhiệm vụ, phương pháp, phiên bản bộ ảnh, thứ tự, thời điểm bắt đầu, thời lượng tính bằng giây, kết quả, trợ giúp, loại lỗi và mã lượt kiểm tra lại. Chưa có bản ghi hoàn chỉnh của người tham gia. Các mã P01--P05 trong tệp \texttt{participant-profiles.synthetic.md} minh họa cách điền biểu mẫu. Nhóm không dùng chúng để đếm người tham gia hoặc gán phản hồi \cite{protocol,recruit}.
+Biểu mẫu dự kiến ghi mã người tham gia, nhiệm vụ, phương pháp, phiên bản bộ ảnh, thứ tự, thời điểm bắt đầu, thời lượng tính bằng giây, kết quả, trợ giúp, loại lỗi và mã lượt kiểm tra lại. Chưa có bản ghi hoàn chỉnh của người tham gia. Các mã P01--P05 trong tệp \texttt{participant-profiles.synthetic.md} minh họa cách điền biểu mẫu. Nhóm không dùng chúng để đếm người tham gia hoặc gán phản hồi \cite{protocol,profiles}.
 
 \clearpage
 \section{Bảng hỏi và phản hồi người dùng}
 \label{app:feedback}
-Bảng dưới đây tóm tắt bốn vấn đề theo mã gốc. Hồ sơ chưa kèm bảng hỏi hoặc phiếu trả lời của từng người \cite{feedback}.
+Bốn bản ghi mô tả trải nghiệm sử dụng và đề xuất cải tiến. Hồ sơ chưa có bảng hỏi và phiếu trả lời của từng người. Bảng~\ref{tab:feedback} giữ mã gốc để đối chiếu với các thay đổi trong Phụ lục~\ref{app:changes} \cite{feedback}.
 \reporttable{Phản hồi định tính và các đề xuất cải tiến}{tab:feedback}{
 \textbf{Mã} & \textbf{Trải nghiệm và đề xuất}\\ \hline
 UF-01 & Khi chụp nhiều trang chiếu, người dùng phải lặp lại các bước duyệt ảnh, lưu và quay lại. Đề xuất chụp liên tiếp (IMP-01).\\
@@ -170,7 +179,7 @@ Redmi v7 & Giới hạn kích thước trước khi chụp. OCR ở v8 hoàn t�
 Rà soát giao diện & v12 chia hàng lịch theo tuần để sửa lỗi xuống dòng. Bản độc lập vượt qua kiểm tra thanh công cụ và Copy trên API 33 và 34.\\
 }
 
-Chưa có dữ liệu thực hiện nhiệm vụ trước và sau cải tiến của người ngoài nhóm. Thứ tự ưu tiên ở Mục~7.2 đang chờ nhóm xác nhận.
+Hồ sơ kiểm thử xác nhận các thay đổi ở v10 và v12. Việc so sánh trước và sau cải tiến cần dữ liệu thực hiện nhiệm vụ của người ngoài nhóm. Thứ tự ưu tiên trong Mục~7.2 là đề xuất từ phản hồi \cite{feedback,qa}.
 
 \section{Hồ sơ bổ sung về đóng góp của AI}
 \label{app:ai}
@@ -182,5 +191,5 @@ Kiểm thử & L3 cho ca kiểm thử và tập lệnh do AI tạo, L1 cho hư�
 Tài liệu & L2 cho README đã biên tập, L3 cho bản nháp và biểu trưng do AI tạo.\\
 Trang giới thiệu & Antigravity - Neon hỗ trợ dựng khung và cập nhật nội dung (L2), giao diện và hiệu ứng (L3), kiểm tra và tối ưu (L1) \cite{landingai}.\\
 Chuẩn bị báo cáo & L3 cho danh mục nguồn, kế hoạch và ghi chú minh chứng ngày 24/12.\\
-Soạn báo cáo & L3 cho phần soạn thảo, dịch, cập nhật và rà soát PDF bằng Codex ngày 25/12. Nhóm cần xác nhận việc rà soát và quy định chính thức của môn học.\\
+Soạn báo cáo & L3 cho phần soạn thảo, dịch, cập nhật và rà soát PDF bằng Codex ngày 25/12. Hồ sơ chưa có xác nhận rà soát riêng của từng thành viên.\\
 }

@@ -7,7 +7,7 @@ Câu hỏi chính là sinh viên có thể tìm lại đúng ảnh từ một t�
 \subsection{Phương pháp đánh giá khả năng sử dụng}
 Theo phân công ở Mục~\ref{sec:roles}, cả năm thành viên trực tiếp mời bạn bè và thu thập phản hồi. Nhóm tổng hợp ý kiến theo từng vấn đề. Cách chọn mẫu thuận tiện qua quan hệ cá nhân có thể khiến người tham gia ngại nêu khó khăn hoặc đánh giá tích cực hơn \cite{allocation,recruit,feedback}.
 
-Quy trình dự kiến tuyển 5--10 người ngoài nhóm, mỗi buổi kéo dài khoảng 20--30 phút. Người điều phối cần xin sự đồng ý, cấp mã người tham gia và ghi lại thiết bị, phiên bản Android, mã băm APK, bộ nhận dạng và cấu hình chẩn đoán. Dữ liệu thử nội bộ được loại khỏi kết quả. Với v12, người điều phối phải giải thích việc tự động ghi nhật ký kỹ thuật trước khi bắt đầu \cite{protocol,diag}.
+Theo yêu cầu nhóm ghi lại cho Bài tập 3, cần ít nhất năm người ngoài nhóm. Quy trình dự kiến tuyển 5--10 người, mỗi buổi khoảng 20--30 phút. Người điều phối cần xin sự đồng ý, cấp mã người tham gia và ghi lại thiết bị, phiên bản Android, mã băm APK, bộ nhận dạng và cấu hình chẩn đoán. Dữ liệu thử nội bộ được loại khỏi kết quả. Với v12, người điều phối phải giải thích việc tự động ghi nhật ký kỹ thuật trước khi bắt đầu \cite{req,protocol,diag}.
 
 Người điều phối sẽ nêu mục tiêu từng nhiệm vụ, không hướng dẫn từng thao tác, ghi nhận các lần trợ giúp và dừng khi người tham gia hoàn thành, bỏ cuộc hoặc hết thời gian quy định. Phụ lục~\ref{app:study} liệt kê các nhiệm vụ. Khi tìm lại ảnh, mỗi người sẽ dùng cả ứng dụng lẫn cách tìm quen thuộc trên hai bộ ảnh tương đương. Nhóm dự kiến đảo thứ tự hai phương pháp giữa những người tham gia để giảm ảnh hưởng của việc làm quen với nhiệm vụ \cite{protocol}.
 
@@ -22,7 +22,7 @@ Phản hồi tích cực tập trung vào lưu trữ cục bộ (PF-01), thao t�
 
 Bốn bản ghi định tính chưa cho biết số người tham gia, thời gian, kết quả từng lượt hoặc câu trả lời khảo sát. Nhóm chưa tính được tỷ lệ hoàn thành, mức giảm thời gian, điểm SUS hay mức hài lòng.
 
-\gap{UX-STUDY}{Nhóm bổ sung hồ sơ đồng ý tham gia, bản ứng dụng, kết quả từng nhiệm vụ và phiếu khảo sát đã ẩn danh.}
+Hồ sơ khảo sát nhu cầu ở Bài tập 1 và các mã minh họa P01--P05 trong Phụ lục~\ref{app:study} không xác nhận việc tham gia đánh giá ứng dụng. Các bản ghi hiện có chưa đủ để đối chiếu yêu cầu tối thiểu năm người ngoài nhóm \cite{discovery,profiles,req}.
 
 \clearpage
 \subsection{Giám sát ứng dụng}
@@ -74,7 +74,9 @@ Ngày 24/12/2026, nhóm xuất toàn bộ 223 bản ghi trong cửa sổ bảy n
 \end{table}
 
 \paragraph{Tương tác.}
-Ở v12, Sentry nhận 9 sự kiện lưu, 9 bắt đầu OCR, 9 hoàn tất OCR và 5 tìm kiếm. Một truy vấn có thể chạy thành công nhưng trả về danh sách trống. Bộ theo dõi bỏ qua lượt duyệt không có từ khóa, làm mới tự động, phân trang, yêu cầu thất bại và kết quả đã bị thay thế. Vì vậy, số bản ghi tìm kiếm không cho biết bao nhiêu lần sinh viên mở đúng ảnh \cite{events,mondata}.
+Trong 9 bản ghi lưu thành công ở v12, 8 ảnh đến từ Gallery và 1 ảnh từ camera. Cả 5 truy vấn ghi nhận đều tìm trong toàn thư viện. Hai truy vấn trả về trang kết quả trống, tương ứng 2/5 lượt. Trên cả sáu bản, con số này là 12/31 lượt, gồm cả truy vấn kiểm thử \cite{mondata}.
+
+Bộ theo dõi chỉ ghi truy vấn có từ khóa đã chạy thành công và còn hiệu lực. Bộ đếm bỏ qua lượt duyệt, làm mới tự động, phân trang, yêu cầu thất bại và kết quả đã bị thay thế. Một truy vấn trả về kết quả vẫn có thể thiếu ảnh cần tìm. Muốn đánh giá việc tìm đúng ảnh, cần quan sát thao tác mở Preview trong nhiệm vụ T3 hoặc T4 \cite{events,protocol,req}.
 
 \paragraph{Độ tin cậy.}
 Trong 63 bản ghi OCR hoàn tất, 56 có văn bản và 7 có kết quả trống. Cả 9 bản ghi hoàn tất ở v12 đều có văn bản. Trạng thái \texttt{recognized} chỉ xác nhận có chữ. Lỗi \texttt{unsupported\_image} thuộc audit7, còn hai lỗi cơ sở dữ liệu khi lưu và nhập môn thuộc audit1 \cite{sentry}.
@@ -113,4 +115,4 @@ Trên API 33, ứng dụng tìm lại được tài liệu tiếng Việt từ v
 \subsection{Giới hạn đánh giá}
 Các ca máy ảo và kiểm tra trên Redmi chỉ bao phủ một số thiết bị. Dữ liệu Sentry trộn nhiều phiên bản và không có số lần gửi thử, gửi thành công hoặc bị mất ở phía ứng dụng. Vì vậy, nhóm chưa tính được tỷ lệ nhận nhật ký, tỷ lệ phiên không gặp sự cố hay tỷ lệ hoàn thành nhiệm vụ của người ngoài nhóm \cite{recruit,monitor,sentry,qa}.
 
-\gap{EVAL-METRICS}{Nhóm bổ sung kết quả từng lượt tìm ảnh và kiểm tra lại sau cải tiến trên cùng nhóm người tham gia.}
+Để đánh giá tác động của thay đổi trong Library, nhóm có thể cho cùng người tham gia thực hiện T3 trước và sau cải tiến trên hai bộ ảnh tương đương. Cần ghi số lượt mở đúng ảnh, thời gian và số lần trợ giúp. Các lượt kiểm tra v12 hiện xác nhận chức năng tìm kiếm và giữ ngữ cảnh khi quay lại từ Preview. Chưa có dữ liệu theo cặp để đánh giá mức cải thiện \cite{protocol,ui,qa}.

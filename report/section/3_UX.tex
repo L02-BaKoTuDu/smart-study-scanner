@@ -37,9 +37,7 @@ Hình~\ref{fig:history} minh họa màn hình xem ảnh và thư viện ở các
 \label{fig:history}
 \end{figure}
 
-Trang giới thiệu có mười hình minh họa xuất từ Figma, gồm các màn hình từ chụp ảnh đến tìm kiếm và xem tài liệu. Nhóm dùng các hình này để giới thiệu thiết kế. Việc kiểm tra giao diện trên thiết bị cần ảnh chụp từ bản APK tương ứng \cite{landingai,landing}.
-
-\gap{LATEST-SCREENS}{Nhóm bổ sung ảnh chụp màn hình v12 trên thiết bị, ghi rõ phiên bản và che thông tin riêng tư.}
+Hồ sơ v12 ghi nhận hai lượt nâng cấp khi Metro đã dừng. Trên API 33, sau khi Copy thành công, Preview hiện dấu tích xanh và thông báo \emph{Copied text.} Trên API 34, người kiểm tra nhập ảnh tiếng Việt từ Gallery và đối chiếu nội dung dán với kết quả OCR. Cả hai máy ảo đều hiển thị thanh tìm kiếm và lịch mới trong Library. Hồ sơ lưu ảnh chụp và nhật ký cài đặt trong thư mục kiểm thử riêng \texttt{.verification/v12/} ngoài Git \cite{qa}.
 
 \subsection{Tương tác và trạng thái giao diện}
 Library phân biệt thư viện trống với trường hợp bộ lọc không tìm thấy tài liệu. Search giữ các trang đã tải khi làm mới và cho phép thử lại sau lỗi đọc. Khi hủy bộ lọc, lựa chọn trước đó vẫn có hiệu lực. Quay lại từ Preview giữ nguyên truy vấn ở màn hình trước \cite{storage,ui}.
@@ -47,4 +45,18 @@ Library phân biệt thư viện trống với trường hợp bộ lọc không
 Chỉ báo OCR hiển thị vòng xoay khi xử lý, biểu tượng riêng cho trạng thái chờ và kết quả trống, cảnh báo khi thất bại và dấu tích xanh khi hoàn tất. Trong Preview, thông báo sao chép chỉ xuất hiện sau khi ghi thành công vào bộ nhớ tạm. Subjects hiển thị \emph{Subject saved} sau khi tạo hoặc đổi tên môn thành công. Người dùng đóng thông báo bằng Back hoặc \emph{View subjects} \cite{ui}.
 
 \subsection{Thay đổi so với Bài tập 2}
-Các màn hình Figma trong hồ sơ thiết kế có ba thẻ. Ứng dụng giữ thẻ thứ tư dành cho Settings, dùng bộ biểu tượng do nhóm tạo và lọc ảnh ngay trên lưới Library. Nhóm cần bản mẫu đã nộp để đối chiếu đầy đủ \cite{ui}.
+\label{sec:design}
+Bản mô tả luồng Figma ngày 12/12/2026 xác định ba thẻ Library, Subjects và Search. Trong luồng tìm tài liệu, sinh viên chọn kết quả từ Search (S08), mở Preview (S09) rồi quay lại với truy vấn và bộ lọc trước đó. Trong luồng lưu ảnh, Save (S05) mở thẳng Preview sau khi lưu thành công \cite{designflow}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=90mm]{../landing-page/public/assets/screens/home-library.png}
+\hspace{10mm}
+\includegraphics[height=90mm]{../landing-page/public/assets/screens/global-search.png}
+\caption{Hai màn hình minh họa xuất từ Figma trong mã nguồn trang giới thiệu tại PR 29, ngày 25/12/2026. Library bên trái và Search bên phải cùng có ba thẻ. Đây là bản thiết kế, không phải ảnh chụp APK v12 \cite{landing,landingai}.}
+\label{fig:prototype}
+\end{figure}
+
+Hình~\ref{fig:prototype} cho thấy ô tìm kiếm và nút Date đã có trong thiết kế Library. Từ v12, ứng dụng thực hiện truy vấn trên toàn bộ thư viện và lọc trực tiếp trên lưới. Trạng thái tìm kiếm ở Library và Search độc lập. Ứng dụng còn có thẻ Settings từ v10 để truy cập hướng dẫn và thông tin quyền riêng tư. Nhóm dùng bộ biểu tượng tự vẽ theo các đường nét trong thiết kế \cite{ui,vten}.
+
+Đối chiếu này dựa trên bản mô tả luồng và hình minh họa trong kho mã. Các ví dụ OCR trong Figma chỉ mô phỏng trạng thái giao diện. Mục~\ref{sec:test} trình bày các kiểm tra trên thiết bị \cite{designflow,qa}.
