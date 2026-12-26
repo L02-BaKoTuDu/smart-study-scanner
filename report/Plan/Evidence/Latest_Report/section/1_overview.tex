@@ -1,0 +1,28 @@
+\clearpage
+\section{Tổng quan sản phẩm}
+\subsection{Giới thiệu sản phẩm}
+Smart Study Scanner là ứng dụng Android giúp sinh viên quản lý ảnh chụp trang chiếu, bảng viết và tài liệu in. Mỗi tài liệu gồm ảnh lưu trong vùng riêng của ứng dụng, tiêu đề, môn học tùy chọn và kết quả OCR trên thiết bị. Sinh viên có thể đối chiếu văn bản nhận dạng với ảnh trong Preview \cite{app,flows}.
+
+\subsection{Bài toán cần giải quyết}
+Khi ôn môn Hệ điều hành, sinh viên có thể nhớ từ \emph{deadlock} nhưng quên buổi học có trang chiếu đó. Đề xuất ban đầu của nhóm là lập chỉ mục cho các từ trên trang chiếu để tìm lại ảnh theo nội dung \cite{product}.
+
+\subsection{Đối tượng sử dụng}
+Ứng dụng hướng đến sinh viên thường chụp tài liệu trên lớp và xem lại khi ôn nhiều môn. Trong giờ học, sinh viên cần lưu ảnh trước khi giảng viên chuyển trang. Khi ôn tập, họ có thể chỉ nhớ chủ đề, môn học hoặc khoảng thời gian chụp \cite{product,feedback}.
+
+\subsection{Lợi ích đối với sinh viên}
+Ứng dụng lưu ảnh trước khi nhận dạng. Nếu OCR thất bại, sinh viên vẫn có thể tìm ảnh theo tiêu đề hoặc môn học. Cả ảnh và chỉ mục tìm kiếm đều có trên thiết bị khi mất mạng \cite{storage,ocr}.
+
+\subsection{Phạm vi MVP ở phiên bản v12}
+Bảng~\ref{tab:scope} tóm tắt phạm vi sản phẩm khả dụng tối thiểu (MVP) ở v12 \cite{app,ui,qa,feedback}.
+\reporttable{Phạm vi ứng dụng Android ở phiên bản v12}{tab:scope}{
+\textbf{Trạng thái} & \textbf{Chức năng hoặc giới hạn}\\ \hline
+Đã triển khai & Chụp ảnh, chọn ảnh từ Gallery, cắt và xoay ảnh, nhập nhiều ảnh theo thứ tự, quản lý môn học, OCR ngoại tuyến, tìm theo tiêu đề và nội dung, xem ảnh, sao chép và chỉnh sửa tài liệu trên máy.\\
+Dịch vụ tùy chọn & Nhập môn mẫu qua HTTPS. Bản phát hành đã duyệt tự động khởi động chức năng chẩn đoán kỹ thuật.\\
+Đánh giá một phần & Độ chính xác khi nhận dạng văn bản bài giảng thông thường, thời gian tìm ảnh và thao tác xóa khi OCR đang chạy trên máy thật.\\
+Để sau & Chụp liên tiếp, tài khoản, đồng bộ và xuất tài liệu. Hai công tắc Notion và Google Docs chỉ hiện thông báo và vẫn tắt.\\
+}
+
+\subsection{Thay đổi so với Bài tập 1}
+Đề xuất ban đầu thu hẹp phạm vi từ ghi chú tổng quát sang tìm lại tài liệu đã quét, dự kiến sử dụng Room và khung xem bên cạnh. Ứng dụng hiện dùng Expo SQLite, các hàm khởi tạo mô-đun và màn hình Preview riêng. Mục~\ref{sec:performance} phân tích mục tiêu truy vấn dưới một giây \cite{product,arch,storage,m6}.
+
+\gap{ASSIGNMENT-BASELINES}{Nhóm bổ sung bản đã nộp của Bài tập 1 và 2.}

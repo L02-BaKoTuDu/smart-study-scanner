@@ -1,0 +1,39 @@
+{
+  "raw_export_sha256": "15ecdb98a884534f1a6744b06ba8c21afbb6f1c2f6a97bda68aee4a2f6801ba8",
+  "raw_export_bytes": 136928,
+  "raw_export_in_git": false,
+  "kept_fields": [
+    "timestamp_utc",
+    "release",
+    "environment",
+    "message",
+    "severity",
+    "source",
+    "engine",
+    "outcome",
+    "error_code",
+    "duration_ms",
+    "result_count",
+    "scope",
+    "imported_count"
+  ],
+  "dropped_fields": [
+    "client_sample_rate",
+    "downsampled_retention_days",
+    "id",
+    "observed_timestamp",
+    "organization.id",
+    "payload_size",
+    "project.id",
+    "retention_days",
+    "sdk.name",
+    "sdk.version",
+    "server_sample_rate",
+    "timestamp",
+    "timestamp_precise",
+    "trace"
+  ],
+  "timestamp_note": "timestamp_precise converted from exported epoch nanoseconds to UTC milliseconds; export precision retained as far as represented",
+  "sanitized_csv_sha256": "b2d6730432fd650c73c4348d574c10346170f55144bb76438dc12026783c214d",
+  "privacy_note": "Technical projection excludes row IDs, trace, org/project numeric IDs, SDK/sampling/retention/enrichment fields; no claim of identifying unique users."
+}

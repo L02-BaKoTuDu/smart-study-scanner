@@ -1,3 +1,64 @@
+# Completion update — 2026-12-25
+
+Integrated owner-supplied AI policy excerpt from tmp.md. Filled obsolete TODOs with evidence-scoped narrative; retained submission links placeholder. Wiki allocation remains the member-responsibility source; no new individual contribution table was present in tmp.md. Retain accurate L3 disclosure and do not treat illustrative participants or policy examples as actual results.
+
+# Report writing checkpoint — 2026-12-25
+
+Completed Vietnamese report sources in report/main.tex and section/, reusing the collected latest report. Integrated Sentry223-log snapshot/two real screenshots, owner-selected Wiki allocation and shared User survey/convenience recruitment. Illustrative participant profiles are excluded from actual results. Submission/backend links remain deferred for owner completion; other unavailable measurements remain explicitly qualified. PDF built with pdflatex; no application code changed.
+
+# Confirmed allocation policy ? 2026-12-25
+
+Owner selects the detailed Wiki allocation as the report authority. Use [team-allocation.md](Documents/Project_Management/team-allocation.md) for section4.4 and cross-reference it in6.2. **User survey is a shared task of all five members**, with direct friend recruitment/feedback collection and team consolidation. Do not assign the survey exclusively to one member or invent individual respondent counts.
+
+This resolves the earlier Home-versus-detailed-Wiki role ambiguity: ??ng Th?nh Duy ?an handles Search UX/Landing Page; Tr?n Tr?ng Ngh?a handles Backend/Analytics/Docs. Older requests below to choose between those role tables are superseded. Completed contribution claims remain separate from responsibility allocation.
+
+---
+
+# Owner clarification and revised priorities ? 2026-12-25
+
+This checkpoint supersedes older blanket statements that recruitment approach, responsibility allocation, release identity or CI configuration are missing.
+
+- Recruitment: team members directly invited friends and each member handled this work. Use [recruitment-method.md](<Usability Survey/recruitment-method.md>) in6.2; describe convenience sampling and its limits. Existing feedback is available. Specific profiles/consent/session/task outcomes still require actual records; illustrative affiliations/builds remain unverified.
+- Responsibilities: use [Wiki scope/allocation](Documents/Project_Management/wiki-04-MVP-Scope-and-Implementation-Plan.md), section ?Ph?n c?ng 5 th?nh vi?n?. [Wiki Home](Documents/Project_Management/wiki-Home.md) has conflicting role assignments for ?an/Ngh?a; do not silently merge them. The detailed allocation lists ?an=Search UX/Landing, Ngh?a=Backend/Analytics/Docs. It is planned allocation, distinct from actual implemented contributions/AI disclosure; reconcile when writing4.4.
+- APK/SHA: already recorded in GitHub release sources and local release documentation. Reuse those identities; do not classify them as absent or require a new APK. Live tag/source/asset reconciliation is a separate optional verification step, not evidence that hashes are missing.
+- CI: existing YAML and copied configuration are available for5.6. Describe configured checks directly; claim an individual run passed only with its result. No need to recreate CI or repeat builds for report preparation.
+- Backend deployment/current links and submission/promotion links: explicitly deferred by the owner; keep named TODO placeholders for later. Do not block supported technical drafting on them.
+
+Next: update the relevant methodology/contribution/release/CI sections from these sources, then obtain the deferred links. Preserve current report files until report editing is requested. Do not fabricate participant identities, measurements or review outcomes.
+
+---
+
+# Usability evidence clarification ? 2026-12-25
+
+Existing feedback sources are already available in `Usability Survey/`: survey.md, feedback-traceability.md, post-m7-improvements.md and participant-protocol.md. No separate Usability_Survey folder is required. Statements below asking the owner to locate that folder are superseded.
+
+The owner supplied [synthetic participant profiles](<Usability Survey/participant-profiles.synthetic.md>) for P01?P05 (HCMUT/UEH/UEL/USSH; illustrative builds9?12). **These are synthetic examples, not verified participants.** Do not count them toward the external-participant requirement, assign existing feedback to these IDs, or present their affiliations/builds as actual results.
+
+For sections6.2?6.3/6.6 and AppendicesD/E, use existing qualitative feedback with its limitations. Real recruitment/consent/session/build/task records remain to be verified; do not replace them with illustrative metadata. Sections7.1?7.4 may use the existing feedback?implementation mapping without claiming a new participant study. A final report may omit the synthetic table entirely; if included as a form example, label it explicitly and exclude it from results.
+
+---
+
+# Updated execution checkpoint ? 2026-12-25
+
+This checkpoint supersedes older missing-evidence/readiness statements below. Do not rerun prepare_workspace.py: it freezes an obsolete v10 snapshot.
+
+- Current report source/PDF is preserved separately in Evidence/Latest_Report/, from cached origin/main ad94dd0. Existing report/section and main.tex were not overwritten. The completed Vietnamese report is available for comparison, not a blank chapter scaffold.
+- Monitoring resources from fcdd30f (origin/report) are now present: Documents/Monitoring/sentry-live-evidence-2026-12-24.md, Evidence/Monitoring/ CSV/JSON and Images/Monitoring/ screenshots. 223 received logs, including32 v12 logs, are technical evidence; they are not participant counts.
+- Architecture, benchmark runner/test and v11/v12 QA notes are copied into Evidence/Current_Mobile/. Benchmark results are already in Documents/Project_Management/progress-history.md:110 processed,109 scored,CER0.448,WER0.607,keyword recall0.593. Raw labels/corpus are separate from these available results.
+- The requested report/Usability_Survey directory was not found in the current checkout or cached origin/main/origin/report trees. Existing qualitative feedback is at Usability Survey/survey.md (four records). Preserve it; do not assume four participants or declare the external study complete. When the user supplies the intended folder, index its actual records before reassessing evaluation gaps.
+
+## Revised next work
+
+1. Compare Latest_Report chapters with current resources; integrate Sentry figures/tables into the actual report only during report-editing work. Avoid rewriting already completed architecture/testing chapters.
+2. Review v11 automatic diagnostics and v12 UI behavior; replace obsolete blanket claims that all current releases are session-opt-in or v10-only.
+3. Reconcile user feedback from the intended Usability_Survey folder once located. Use existing qualitative feedback immediately; participant methodology/denominators remain unresolved until actual files are inspected.
+4. Confirm official assignment, contributions, release/CI/deployment links and promotion deliverables against the latest report; do not repeat the old missing checklist as current fact.
+5. Rebuild/validate PDF after actual report changes, not for this resource-only update.
+
+Reference manifest: Evidence/current-resource-index.json. All copied assets are original Git blobs; no app edits, builds, branch merges or remote fetch were performed.
+
+---
+
 # Master report writing plan
 
 Preparation only,2026-12-24. **Do not interpret this plan as the final report.** Start with [Source_Index.md](Source_Index.md), [repository state](Documents/Project_Management/repository-state.md) and the selected work package. Subsequent writers operate entirely inside report/; original code paths in references are provenance, not required reading. Local material is sufficient for supported technical writing except explicit gaps below.
@@ -327,8 +388,8 @@ Each package acceptance: complete owned subsections, indexed traceable sources, 
 
 - **Status:** READY.
 - **Writing objective:** Present security and privacy accurately within the evidence boundary.
-- **Required content:** Describe private storage/backup policy, bounded input, no content telemetry, session consent, public Catalog and backend API-key limits.
-- **Sources and local references:** [SRC-MOB-02](Documents/Mobile/storage-state-and-search.md); [SRC-BE-03](Documents/Backend/implemented-api-and-catalog.md); [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md); [CFG-03](Evidence/Configuration/mobile__app.config.js).
+- **Required content:** Describe private storage/backup policy, bounded input, no content telemetry, historical v9/v10 session consent versus v11/v12 automatic diagnostics, public Catalog and backend API-key limits.
+- **Sources and local references:** [SRC-MOB-02](Documents/Mobile/storage-state-and-search.md); [SRC-BE-03](Documents/Backend/implemented-api-and-catalog.md); [SRC-MON-04](Documents/Monitoring/sentry-live-evidence-2026-12-24.md); [SRC-MON-05](Documents/Monitoring/v11-diagnostics-release.md); [CFG-03](Evidence/Configuration/mobile__app.config.js).
 - **Required figures/tables:** Data/permission/remote-payload table.
 - **Available evidence:** Config/code; small recorded final-wire audit.
 - **Missing information/evidence:** Avoid claiming penetration/security certification or no logging anywhere.
@@ -685,11 +746,11 @@ Each package acceptance: complete owned subsections, indexed traceable sources, 
 
 - **Status:** READY.
 - **Writing objective:** Present application monitoring accurately within the evidence boundary.
-- **Required content:** Describe optional session logs/events/privacy, consent and technical metrics definitions; no general analytics SDK claims.
-- **Sources and local references:** [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md); [SRC-MON-02](Documents/Monitoring/m7-monitoring-release.md); [SRC-TEST-03](Documents/Testing/m5-verification.md).
-- **Required figures/tables:** Event/attribute/denominator table.
-- **Available evidence:** Code-derived transport and small recorded physical audit.
-- **Missing information/evidence:** Privacy-reviewed dashboard image missing; no participant received-log proof.
+- **Required content:** Describe the nine-event allowlist and bounded technical fields, final-wire minimization, historical v9/v10 consent and automatic diagnostics from v11/v12; do not claim a general analytics/crash SDK.
+- **Sources and local references:** [SRC-MON-04](Documents/Monitoring/sentry-live-evidence-2026-12-24.md); [SRC-MON-05](Documents/Monitoring/v11-diagnostics-release.md); [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md).
+- **Required figures/tables:** Event meanings/denominator table; [IMG-MON-02](Images/Monitoring/sentry-v12-received-ocr.png).
+- **Available evidence:** Code-derived transport, historical controlled audits and live dashboard/export observation: 223 total logs, 32 matching v12/evaluation.
+- **Missing information/evidence:** No complete client attempted/sent/dropped denominator or confirmed external-participant cohort; do not infer engagement rates.
 - **Dependencies:** Indexed local sources above; no missing primary input for the bounded scope. Follow the work-package order; final assembly waits for package review.
 - **Related sections (editorial cross-references, not scheduling edges):** 2.9; 6.5.
 - **Expected output (relative to report/):** `section/6_evaluation.tex`; planning only, not written here.
@@ -699,11 +760,11 @@ Each package acceptance: complete owned subsections, indexed traceable sources, 
 
 - **Status:** PARTIAL.
 - **Writing objective:** Present monitoring results and analysis accurately within the evidence boundary.
-- **Required content:** Analyze3 audit7 received logs/2envelopes and1offline drop with exact build/context; keep real-user reliability/performance metrics TODO.
-- **Sources and local references:** [SRC-MON-02](Documents/Monitoring/m7-monitoring-release.md); [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md); [SRC-REL-01](Documents/Release/v10-validation.md).
-- **Required figures/tables:** Audit attempt/receipt/drop table; no unsupported graphs.
-- **Available evidence:** Technical reconciliation narrative only.
-- **Missing information/evidence:** Private exports not copied; anonymized real-user aggregates and v10 receipt absent.
+- **Required content:** Analyze the 223-row received-log snapshot by six releases, separating 28 known audit-host logs from 195 unattributed release logs. Present v12 32-row breakdown and descriptive duration statistics with n and nearest-rank p95; keep user-level reliability/accuracy claims out.
+- **Sources and local references:** [SRC-MON-04](Documents/Monitoring/sentry-live-evidence-2026-12-24.md); [EVD-MON-01](Evidence/Monitoring/received-log-summary.json); [EVD-MON-03](Evidence/Monitoring/counts-by-release.csv); [EVD-MON-04](Evidence/Monitoring/recorded-durations.csv).
+- **Required figures/tables:** Per-release/event counts, v11/v12 observed duration table, live v12 dashboard screenshot; retain small-sample and mixed-cohort caveats.
+- **Available evidence:** Full 223/223 UI export reconciliation, 32/223 v12 UI filter match, projected technical CSV, reproducible analysis and live figures.
+- **Missing information/evidence:** Confirmed >=5 external-user cohort/time windows and client attempt/drop counts remain unavailable. This snapshot is not a participant study, crash-free rate or OCR accuracy benchmark.
 - **Dependencies:** Indexed local sources above; the listed missing evidence is required for finalization, but a qualified partial draft can proceed. Follow the work-package order; final assembly waits for package review.
 - **Related sections (editorial cross-references, not scheduling edges):** 6.4; Appendix F.
 - **Expected output (relative to report/):** `section/6_evaluation.tex`; planning only, not written here.
@@ -1015,11 +1076,11 @@ Each package acceptance: complete owned subsections, indexed traceable sources, 
 
 - **Status:** PARTIAL.
 - **Writing objective:** Present application monitoring evidence accurately within the evidence boundary.
-- **Required content:** Document audit7small technical sample and payload/receipt/drop distinctions; use sanitized aggregate only.
-- **Sources and local references:** [SRC-MON-02](Documents/Monitoring/m7-monitoring-release.md); [SRC-MON-03](Documents/Monitoring/implemented-monitoring-and-results.md).
-- **Required figures/tables:** Reconciliation/denominator table.
-- **Available evidence:** Recorded audit narrative.
-- **Missing information/evidence:** Privacy-approved export/figure and external-user aggregates.
+- **Required content:** Provide live received-log sources, source hashes and projection schema, UI filter/settings, counts/durations and historical audit separation; exclude raw JSONL, IDs, DSN and browser profile data.
+- **Sources and local references:** [SRC-MON-04](Documents/Monitoring/sentry-live-evidence-2026-12-24.md); [EVD-MON-07](Evidence/Monitoring/README.md); [EVD-MON-05](Evidence/Monitoring/projection-provenance.json); [IMG-MON-01](Images/Monitoring/sentry-7d-overview.png); [IMG-MON-02](Images/Monitoring/sentry-v12-received-ocr.png).
+- **Required figures/tables:** Live overview/v12 receipt figures, per-release/event counters, field projection and metric limitations.
+- **Available evidence:** Live UI captures, all 223 projected rows, repeatable local statistics and exact-copy v11 policy. Raw export remains private.
+- **Missing information/evidence:** Participant provenance cannot be recovered from metadata alone; client attempt/drop denominator and unique-user metrics are not available.
 - **Dependencies:** Indexed local sources above; the listed missing evidence is required for finalization, but a qualified partial draft can proceed. Follow the work-package order; final assembly waits for package review.
 - **Related sections (editorial cross-references, not scheduling edges):** 6.4–6.5.
 - **Expected output (relative to report/):** `section/9_appendix.tex`; planning only, not written here.

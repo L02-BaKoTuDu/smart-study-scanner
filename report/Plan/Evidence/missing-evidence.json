@@ -10,28 +10,28 @@
     "id": "UX-STUDY",
     "priority": "P0",
     "missing": ">=5 non-team participant/consent/task/questionnaire records",
-    "sections": "6.2\u20136.3,6.6; Appendices D/E",
-    "action": "Team runs or supplies actual anonymized study; keep identities/contacts private. Four feedback records do not meet participant requirement."
+    "sections": "6.2–6.3,6.6; Appendices D/E",
+    "action": "Use existing Usability Survey/survey.md and related qualitative sources. Owner-supplied participant-profiles.synthetic.md is illustrative only. Verify actual consent/non-team/session/build/task records before counting participants; no separate folder needed."
   },
   {
     "id": "EVAL-METRICS",
     "priority": "P0",
     "missing": "Real-user interaction/reliability/performance aggregates and meaningful retest",
-    "sections": "6.5\u20136.6; 7.4; F/G",
-    "action": "Obtain privacy-reviewed aggregate with version/time/denominators and actual retest; distinguish internal audit traffic."
+    "sections": "6.5–6.6; 7.4; F/G",
+    "action": "Live received-log counters/durations are available in SRC-MON-04. Obtain cohort-linked >=5 participant observations and retest evidence before claiming real-user performance/reliability; separate QA and historical audits."
   },
   {
     "id": "CONTRIBUTIONS",
     "priority": "P0",
-    "missing": "Confirmed roster/student IDs/member contributions and review",
-    "sections": "Front matter; 4.4; 8.3\u20138.4",
-    "action": "Resolve duplicated IDs in main.tex; members confirm work/review without invented effort percentages."
+    "missing": "Responsibility allocation resolved using detailed Wiki; User survey is shared. Actual completed contributions/IDs remain separate.",
+    "sections": "Front matter; 4.4; 8.3–8.4",
+    "action": "Use Documents/Project_Management/team-allocation.md for4.4; no further role-table selection required. Match completion claims to actual evidence."
   },
   {
     "id": "LATEST-SCREENS",
     "priority": "P1",
     "missing": "Actual v10 UI/QA images/install logs",
-    "sections": "3.3; 5.3\u20135.4; 7.4",
+    "sections": "3.3; 5.3–5.4; 7.4",
     "action": "Supply screenshots of real v10/engine/device; preserve privacy; older screenshots only with historical captions."
   },
   {
@@ -44,51 +44,51 @@
   {
     "id": "MONITORING-EXPORT",
     "priority": "P1",
-    "missing": "Privacy-reviewed Sentry figure/query/export and exact release receipt",
-    "sections": "6.4\u20136.5; F",
-    "action": "Owner prepares sanitized aggregate/crop; never copy private Information audit raw files or imply v10 participants generated audit7 logs."
+    "missing": "External-participant provenance and client attempted/sent/dropped denominators; live received-log figures/export projection now available",
+    "sections": "6.4–6.5; F",
+    "action": "Use SRC-MON-04/EVD-MON-01..08 and IMG-MON-01/02 for verified receipt/counts; do not equate mixed logs to unique users or delivery/accuracy rates."
   },
   {
     "id": "RELEASE-PROVENANCE",
-    "priority": "P1",
-    "missing": "Current asset accessibility, tag target and source\u2194APK confirmation",
-    "sections": "5.8\u20135.9; A",
-    "action": "Owner/read-only live check release/tag/asset SHA/build source; cached documentation is not live verification."
+    "priority": "REVIEW",
+    "missing": "APK/SHA available in release references; source/tag reconciliation is a separate check",
+    "sections": "5.8–5.9; A",
+    "action": "Reuse recorded release identity; do not mark APK/SHA missing."
   },
   {
     "id": "BACKEND-CI",
     "priority": "P1",
-    "missing": "Deployment revision/current health and actual remote CI/review links",
-    "sections": "4.3; 5.6\u20135.7",
-    "action": "Collect read-only deploy/run evidence with tested SHA; no inferred green CI from merged PR."
+    "missing": "CI configuration available; backend deployment/current links deferred by owner",
+    "sections": "4.3; 5.6–5.7",
+    "action": "Write CI configuration from existing YAML. Add deployment/link details later; do not infer individual CI pass."
   },
   {
     "id": "PROMOTION",
-    "priority": "P1",
+    "priority": "DEFERRED",
     "missing": "Actual landing page/feedback link/A0 poster PDF/Behance",
     "sections": "5.9; A",
-    "action": "Team supplies completed public artifacts and access instructions; README scaffolds are not deployment evidence."
+    "action": "Owner will supply submission/product links later; retain explicit placeholders."
   },
   {
     "id": "OCR-QUALITY",
     "priority": "P1",
-    "missing": "Raw corrected benchmark/labels and target-specific quality/resource evidence",
+    "missing": "Benchmark implementation and aggregate results available; raw corpus/reproducibility and target-specific acceptance remain separate",
     "sections": "2.7; 5.5; 6.6",
-    "action": "Supply permitted corpus/aggregate methodology or retain unassessed target; no invented80% result."
+    "action": "Use existing runner/tests/results; request raw labels only for reproducibility claims."
   },
   {
     "id": "PHYSICAL-TIMING",
     "priority": "P1",
     "missing": "Per-case record for timing-sensitive in-flight delete on exact v10",
-    "sections": "5.3\u20135.5; 7.4",
+    "sections": "5.3–5.5; 7.4",
     "action": "Ask owner to identify R19 run/version/timing; distinguish later all-pass declaration from earlier unresolved timing evidence."
   },
   {
     "id": "DIAGRAMS",
-    "priority": "P2",
-    "missing": "Current architecture/dataflow diagram figures",
-    "sections": "2.1,2.3,2.5\u20132.6",
-    "action": "Later writer renders code-derived diagram from collected references; label as derived, not design export."
+    "priority": "REVIEW",
+    "missing": "Architecture source and rendered diagram already available in latest report; review consistency",
+    "sections": "2.1,2.3,2.5–2.6",
+    "action": "Reuse latest report diagram rather than require a new one."
   },
   {
     "id": "BIBLIOGRAPHY",

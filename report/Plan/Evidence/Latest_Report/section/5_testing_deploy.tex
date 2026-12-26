@@ -1,0 +1,87 @@
+\clearpage
+\section{Kiểm thử, triển khai và phát hành}
+\label{sec:test}
+\subsection{Chiến lược kiểm thử}
+Nhóm chọn môi trường kiểm thử theo loại lỗi cần kiểm tra. Bộ nhận dạng trả kết quả định trước giúp tái hiện các tình huống OCR và kiểm tra khả năng phục hồi. Gói Android có mã gốc cho phép kiểm tra quyền, truy cập tệp và bộ nhận dạng tích hợp. Nâng cấp trên máy ảo giúp kiểm tra dữ liệu sau khi cài đè. Trên Redmi, người phụ trách kiểm tra camera thật và sử dụng bản đã ký. Phụ lục~\ref{app:tests} liệt kê các mốc kiểm thử \cite{tests,qa}.
+
+Kết quả kiểm thử ứng dụng lấy từ hồ sơ dự án. Các đường dẫn công khai và thông tin phát hành được kiểm tra ngày 25/12/2026.
+
+\subsection{Kiểm thử tự động}
+\paragraph{Kiểm thử đơn vị và giao diện.}
+Ứng dụng dùng Jest, jest-expo và React Native Testing Library. Các ca kiểm tra quy tắc nhập liệu, năm trạng thái OCR, thông báo sau khi lưu môn thành công hoặc thất bại và tác động của việc gửi, xóa hoặc đổi truy vấn. Nhóm kiểm tra ranh giới phụ thuộc và việc tách mã Fake khỏi bản phát hành. Các ca kiểm thử bộ truyền dữ liệu xác minh những trường sự kiện được phép gửi \cite{tests,ui,diag}.
+
+\paragraph{Kiểm thử tích hợp.}
+Môi trường kiểm thử dùng SQLite qua \texttt{NodeSqlDatabase}. Một ca hồi quy ở v12 kiểm tra khả năng tìm được tài liệu nằm ngoài 30 dòng đầu tiên trong Library. Máy chủ dùng Jest, Supertest và MongoDB trong bộ nhớ để kiểm thử API và đặc tả Swagger. Ngưỡng bao phủ trong cấu hình là 50\% cho nhánh, 60\% cho hàm và 70\% cho dòng lệnh và câu lệnh. Hồ sơ chưa có báo cáo độ bao phủ hiện tại \cite{tests,ui}.
+
+Hồ sơ v12 ghi nhận 412/412 ca đạt trong 54 bộ kiểm thử. Kiểm tra kiểu, lint và kiểm tra bản phát hành đều đạt. Công cụ kiểm tra kiến trúc xét 134 tệp mã nguồn. Lint loại trừ hai tệp tạm có sẵn. Phụ lục~\ref{app:tests} liệt kê số ca ở các mốc trước \cite{vten,diag,ui,qa}.
+
+\subsection{Kiểm thử thủ công và toàn luồng}
+Ở M4, bộ chọn ảnh Android trên API 34 trả về bốn ảnh thử nghiệm. Người kiểm tra đổi thứ tự, bỏ một ảnh và xác nhận ba ảnh. Lỗi được tạo có chủ đích làm gián đoạn việc chuyển tệp thứ hai. Sau khi buộc dừng ứng dụng, tài liệu đầu tiên vẫn còn. Khi thử lại, ứng dụng chỉ lưu hai ảnh còn lại. Cơ sở dữ liệu có ba biên nhận riêng. Ca này dùng hệ thống tệp Android, SQLite và bộ OCR Fake \cite{history}.
+
+Với bản v12 đã ký trên API 34, người kiểm tra nhập ảnh tiếng Việt tạo sẵn từ Gallery, chạy ML Kit ngoại tuyến rồi sao chép văn bản. Ca trên API 33 dùng tài liệu giữ lại sau nâng cấp. Trên cả hai máy, văn bản dán ra khớp với kết quả OCR sau khi chuẩn hóa khoảng trắng \cite{qa}.
+
+\subsection{Kiểm tra tương thích thiết bị}
+Ở v10, nhóm dùng cùng một APK cho bốn lượt cài trên máy ảo. Hai lượt cài mới trên API 33 và 34 bắt đầu với thư viện trống và xử lý ảnh mới khi ngoại tuyến. Hai lượt nâng cấp giữ lại dữ liệu thử nghiệm từ v9. Các bản sau tiếp tục dùng các máy ảo nâng cấp mà không xóa dữ liệu \cite{vten,diag,qa}.
+
+\reporttable{Kết quả nâng cấp từ v11 lên v12 với cùng APK đã ký và ML Kit}{tab:upgrade}{
+\textbf{Môi trường} & \textbf{Kết quả ghi nhận}\\ \hline
+API 33, x86\_64 & Ảnh và văn bản OCR tiếng Việt trong \texttt{M7Api33Upgrade} còn nguyên. Search, Preview, Back, khởi động lại ngoại tuyến và Copy đều đạt.\\
+API 34, x86\_64 & Ảnh camera trong \texttt{M7Api34UpgradeCamera} giữ trạng thái \texttt{no\_text}. Tìm theo tiêu đề, khởi động lại ngoại tuyến, OCR ảnh từ Gallery và Copy đều đạt.\\
+Redmi, ARM64 & Nguyễn Thành Công xác nhận các ca v12 trên Android 14 đều đạt, gồm nâng cấp, bộ lọc Library, thông báo khi lưu môn, Copy và cỡ chữ 200\%.\\
+}
+
+Hai lượt nâng cấp máy ảo trong Bảng~\ref{tab:upgrade} dùng APK có mã SHA-256 ở Mục~\ref{sec:release}. Hồ sơ máy ảo v12 chỉ ghi nhận nâng cấp \cite{qa,vten}.
+
+\subsection{Kết quả kiểm thử và lỗi phát hiện}
+\label{sec:defects}
+\paragraph{Chất lượng nhận dạng.}
+Trong phép đo riêng trên máy ảo API 34 x86\_64, ML Kit xử lý 110 ảnh. Sau khi sửa cách tính điểm và loại một mẫu đối chiếu trống, nhóm chấm 109 ảnh. Hai ảnh cho kết quả trống và không trang nào trong số được chấm khớp hoàn toàn. Tỷ lệ lỗi ký tự trung bình là 0,448, tỷ lệ lỗi từ trung bình là 0,607 và độ thu hồi từ khóa là 0,593. Phép so sánh dùng khoảng cách chỉnh sửa đã chuẩn hóa sau khi gộp khoảng trắng và bỏ các ký hiệu chỉ phần văn bản không rõ. Độ thu hồi tính trên các từ khác nhau có ít nhất bốn ký tự trong văn bản đối chiếu \cite{history,ocr}.
+
+Phép đo dùng toàn trang và nhãn do bên thứ ba cung cấp. Kết quả chưa đủ để đánh giá mục tiêu 80\% đối với văn bản thông thường. Hồ sơ không kèm bộ dữ liệu gốc. Khi kiểm tra lại camera ở v8, ứng dụng nhận dạng \emph{Ôn tập} thành \emph{On tộp}. Các lượt cài mới v10 vẫn ghi nhận lỗi \emph{KỸ} thành \emph{KÝ}. Sinh viên cần đối chiếu từ quan trọng với ảnh ngay cả khi OCR đã hoàn tất \cite{audit,vten}.
+
+\paragraph{Xóa trong lúc nhận dạng.}
+Ở v9, ca xóa tài liệu khi OCR đang chạy trên máy thật chưa có kết quả. Người phụ trách sau đó xác nhận toàn bộ danh sách kiểm tra đã đạt, nhưng hồ sơ chưa ghi rõ thời điểm xóa trong ca R19 trên bản đã ký. Kết quả phụ thuộc vào việc tiến trình OCR còn giữ quyền đọc ảnh khi xóa hay không \cite{audit,vten,qa}.
+
+\gap{PHYSICAL-TIMING}{Người kiểm thử bổ sung phiên bản và thời điểm thao tác của ca R19.}
+\gap{OCR-QUALITY}{Nhóm bổ sung bộ dữ liệu có nhãn và cách chấm theo mục tiêu.}
+
+\subsection{CI/CD và tự động hóa bản dựng}
+\label{sec:ci}
+GitHub Actions chạy quy trình Android khi có PR liên quan đến ứng dụng vào nhánh chính hoặc khi kích hoạt thủ công. Quy trình bỏ qua thay đổi chỉ có tài liệu. Trên Ubuntu 24.04 với Node 22 và JDK 17, hệ thống cài phụ thuộc, kiểm tra kiểu, chạy lint, Expo Doctor và kiểm thử, sau đó dựng APK độc lập và kiểm tra SDK tối thiểu cùng chữ ký. Bản này dùng khóa gỡ lỗi, tắt tải lên Sentry và để trống thông tin xác thực giám sát \cite{ci}.
+
+Quy trình máy chủ kiểm tra kiểu, biên dịch, chạy kiểm thử và giữ báo cáo độ bao phủ bảy ngày. Sau khi đẩy mã lên nhánh chính và kiểm tra thành công, hệ thống có thể kích hoạt triển khai. Tác vụ định kỳ kiểm tra trạng thái mỗi mười phút. Hai bước tùy chọn này cần thông tin bí mật tương ứng \cite{ci}.
+
+\clearpage
+\subsection{Triển khai máy chủ}
+Render cấu hình dịch vụ Node miễn phí tại Singapore, tự động triển khai từ thư mục \texttt{backend}. Dịch vụ chạy \texttt{npm ci --include=dev}, \texttt{npm run build} và \texttt{npm start}, dùng \texttt{/api/health} để kiểm tra trạng thái \cite{config}.
+
+Ngày 25/12/2026, hai yêu cầu GET công khai đều trả về HTTP 200. Dịch vụ báo cơ sở dữ liệu đã kết nối. Catalog trả về bốn môn, bằng số lượng ghi nhận ở M5 \cite{api,live}.
+
+\gap{BACKEND-CI}{Nhóm bổ sung phiên bản đã triển khai và các lượt chạy CI.}
+
+\subsection{Dựng và phát hành ứng dụng Android}
+\label{sec:release}
+Công cụ dựng tạo và kiểm tra mã nhận diện của bộ mã gốc tương thích rồi đóng gói ứng dụng từ bản chụp mã nguồn. Bản nội bộ dùng khóa gỡ lỗi. Thông tin ký bản phát hành do người quản lý khóa giữ ngoài kho mã. Bản v12 dựng trong 17 phút 8 giây, đã kiểm tra chữ ký, căn chỉnh gói, tài nguyên và bản đồ mã nguồn. APK chạy độc lập, đã tắt gỡ lỗi \cite{app,qa}.
+
+\reporttable{Thông tin bản phát hành đã ký theo hồ sơ nghiệm thu v12}{tab:artifact}{
+\textbf{Trường} & \textbf{Giá trị ghi nhận}\\ \hline
+Tên gói & \texttt{com.smartstudyscanner.mobile}\\
+Phiên bản & 1.0.0, versionCode 12, 100\,631\,909 byte\\
+Nền tảng & SDK tối thiểu 24, SDK đích 36, \texttt{arm64-v8a} và \texttt{x86\_64}\\
+SHA-256 APK & \texttt{3778ecb6fffad43816d1fc0086d90c85}\newline\texttt{48f138d34dd016ec9a0b3f6e80a45bc1}\\
+SHA-256 chứng thư & \texttt{5ec5c6ad17d3f19cb90e514a9b762f46}\newline\texttt{ddc70aa3d46baabb4254cc5d450eb924}\\
+}
+
+Thẻ \texttt{v1.0.0-build.12} trên kho từ xa trỏ đến \texttt{90c73d4}. Kích thước và mã băm APK trong thông tin phát hành trên GitHub khớp với hồ sơ nghiệm thu. Để xác minh tệp tải về, cần tính mã băm trực tiếp trên tệp đó \cite{release,qa}.
+
+\subsection{Phân phối và giới thiệu sản phẩm}
+\paragraph{Phân phối APK.}
+Phụ lục~\ref{app:links} cung cấp đường dẫn tải trực tiếp và hướng dẫn cài đặt. Nhóm khuyến nghị thiết bị ARM64 chạy Android 13 trở lên hoặc máy ảo x86\_64. Nếu chữ ký không khớp khi nâng cấp, người dùng cần dừng cài đặt để giữ dữ liệu hiện có \cite{app}.
+
+\paragraph{Trang giới thiệu và áp phích.}
+Ngày 25/12/2026, trang giới thiệu trả về HTTP 200 và dẫn đến v11, Figma và Behance. README dẫn đến v12. Người dùng có thể phản hồi qua Issues. Hồ sơ chưa có PDF áp phích A0 hoàn chỉnh hoặc biểu mẫu khảo sát riêng \cite{live,app}.
+
+\gap{PROMOTION}{Nhóm cập nhật liên kết tải và xác nhận nơi đăng áp phích, nhận phản hồi.}
+
+\subsection{Giới hạn hiện tại}
+Thư viện lưu trên máy, chưa hỗ trợ khôi phục qua tài khoản hay sao chép giữa thiết bị. Gallery cho phép chọn nhiều ảnh nhưng camera chỉ lưu từng ảnh. Search cần thao tác gửi truy vấn. Lỗi OCR có thể khiến chỉ mục thiếu từ cần tìm. Mục~\ref{sec:changes} trình bày các cải tiến đề xuất cho những vấn đề này \cite{feedback,ui,app}.

@@ -40,10 +40,10 @@ Trong phép đo riêng trên máy ảo API 34 x86\_64, ML Kit xử lý 110 ảnh
 Phép đo dùng toàn trang và nhãn do bên thứ ba cung cấp. Kết quả chưa đủ để đánh giá mục tiêu 80\% đối với văn bản thông thường. Hồ sơ không kèm bộ dữ liệu gốc. Khi kiểm tra lại camera ở v8, ứng dụng nhận dạng \emph{Ôn tập} thành \emph{On tộp}. Các lượt cài mới v10 vẫn ghi nhận lỗi \emph{KỸ} thành \emph{KÝ}. Sinh viên cần đối chiếu từ quan trọng với ảnh ngay cả khi OCR đã hoàn tất \cite{audit,vten}.
 
 \paragraph{Xóa trong lúc nhận dạng.}
-Ở v9, ca xóa tài liệu khi OCR đang chạy trên máy thật chưa có kết quả. Người phụ trách sau đó xác nhận toàn bộ danh sách kiểm tra đã đạt, nhưng hồ sơ chưa ghi rõ thời điểm xóa trong ca R19 trên bản đã ký. Kết quả phụ thuộc vào việc tiến trình OCR còn giữ quyền đọc ảnh khi xóa hay không \cite{audit,vten,qa}.
+Ở v9, ca xóa tài liệu khi OCR đang chạy trên máy thật chưa có kết quả. Người phụ trách sau đó xác nhận toàn bộ danh sách kiểm tra đã đạt, nhưng hồ sơ chưa ghi rõ thời điểm xóa trong ca xóa khi OCR đang xử lý trên bản đã ký. Kết quả phụ thuộc vào việc tiến trình OCR còn giữ quyền đọc ảnh khi xóa hay không \cite{audit,vten,qa}.
 
-\gap{PHYSICAL-TIMING}{Người kiểm thử bổ sung phiên bản và thời điểm thao tác của ca R19.}
-\gap{OCR-QUALITY}{Nhóm bổ sung bộ dữ liệu có nhãn và cách chấm theo mục tiêu.}
+Các ca kiểm thử dữ liệu và revision guard cung cấp bằng chứng về xử lý kết quả OCR đến muộn. Kết quả máy thật được ghi theo phạm vi hồ sơ kiểm thử, không thay thế bằng suy luận từ việc build thành công.
+Benchmark đã có bộ chạy, kiểm thử cách chấm và kết quả hiệu chỉnh. CER, WER và keyword recall được trình bày như các chỉ số riêng; không chuyển đổi chúng thành tuyên bố đạt độ chính xác 80\% cho văn bản thông thường.
 
 \subsection{CI/CD và tự động hóa bản dựng}
 \label{sec:ci}
@@ -51,13 +51,14 @@ GitHub Actions chạy quy trình Android khi có PR liên quan đến ứng dụ
 
 Quy trình máy chủ kiểm tra kiểu, biên dịch, chạy kiểm thử và giữ báo cáo độ bao phủ bảy ngày. Sau khi đẩy mã lên nhánh chính và kiểm tra thành công, hệ thống có thể kích hoạt triển khai. Tác vụ định kỳ kiểm tra trạng thái mỗi mười phút. Hai bước tùy chọn này cần thông tin bí mật tương ứng \cite{ci}.
 
-\clearpage
 \subsection{Triển khai máy chủ}
+Backend được triển khai tại \href{https://smart-study-scanner.onrender.com/}{Smart Study Scanner API trên Render}. Người đánh giá có thể mở \href{https://smart-study-scanner.onrender.com/api-docs}{Swagger UI} để xem đặc tả và thử các API, hoặc \href{https://smart-study-scanner.onrender.com/api/health}{Health Check} để kiểm tra trạng thái dịch vụ.
+
 Render cấu hình dịch vụ Node miễn phí tại Singapore, tự động triển khai từ thư mục \texttt{backend}. Dịch vụ chạy \texttt{npm ci --include=dev}, \texttt{npm run build} và \texttt{npm start}, dùng \texttt{/api/health} để kiểm tra trạng thái \cite{config}.
 
 Ngày 25/12/2026, hai yêu cầu GET công khai đều trả về HTTP 200. Dịch vụ báo cơ sở dữ liệu đã kết nối. Catalog trả về bốn môn, bằng số lượng ghi nhận ở M5 \cite{api,live}.
 
-\gap{BACKEND-CI}{Nhóm bổ sung phiên bản đã triển khai và các lượt chạy CI.}
+Cấu hình CI đã có trong kho mã và được mô tả theo các bước thực thi. Địa chỉ dịch vụ và tài liệu API được dẫn ngay trong phần triển khai máy chủ; kết quả từng lượt CI được đối chiếu trên trang GitHub Actions.
 
 \subsection{Dựng và phát hành ứng dụng Android}
 \label{sec:release}
@@ -79,9 +80,7 @@ Thẻ \texttt{v1.0.0-build.12} trên kho từ xa trỏ đến \texttt{90c73d4}. 
 Phụ lục~\ref{app:links} cung cấp đường dẫn tải trực tiếp và hướng dẫn cài đặt. Nhóm khuyến nghị thiết bị ARM64 chạy Android 13 trở lên hoặc máy ảo x86\_64. Nếu chữ ký không khớp khi nâng cấp, người dùng cần dừng cài đặt để giữ dữ liệu hiện có \cite{app}.
 
 \paragraph{Trang giới thiệu và áp phích.}
-Ngày 25/12/2026, trang giới thiệu trả về HTTP 200 và dẫn đến v11, Figma và Behance. README dẫn đến v12. Người dùng có thể phản hồi qua Issues. Hồ sơ chưa có PDF áp phích A0 hoàn chỉnh hoặc biểu mẫu khảo sát riêng \cite{live,app}.
-
-\gap{PROMOTION}{Nhóm cập nhật liên kết tải và xác nhận nơi đăng áp phích, nhận phản hồi.}
+Ngày 25/12/2026, trang giới thiệu trả về HTTP 200 và dẫn đến v11, Figma và Behance. README dẫn đến v12. Người dùng có thể phản hồi qua Issues. Nhóm đã cung cấp liên kết PDF poster; cần đối chiếu khổ A0 và bổ sung địa chỉ minh chứng khảo sát độc lập \cite{live,app}.
 
 \subsection{Giới hạn hiện tại}
 Thư viện lưu trên máy, chưa hỗ trợ khôi phục qua tài khoản hay sao chép giữa thiết bị. Gallery cho phép chọn nhiều ảnh nhưng camera chỉ lưu từng ảnh. Search cần thao tác gửi truy vấn. Lỗi OCR có thể khiến chỉ mục thiếu từ cần tìm. Mục~\ref{sec:changes} trình bày các cải tiến đề xuất cho những vấn đề này \cite{feedback,ui,app}.

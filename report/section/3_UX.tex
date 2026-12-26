@@ -4,10 +4,10 @@
 \subsection{Tổng quan thiết kế giao diện}
 Ứng dụng có bốn thẻ. Library nhóm ảnh theo ngày, Subjects nhóm tài liệu theo môn học, còn Search cung cấp bộ lọc theo phạm vi và ngày. Settings chứa thông tin về quyền riêng tư và hướng dẫn sử dụng. Các màn hình dùng chung bảng màu, quy tắc khoảng cách và phông chữ Inter \cite{flows,ui}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=25mm]{Plan/Images/Product_Showcase/app-logo-v10.png}
-\caption{Biểu trưng Smart Study Scanner từ v10, tiếp tục dùng ở v12. Nhóm dùng công cụ tạo ảnh của OpenAI để thiết kế hình sách và các góc khung quét. Tệp PNG gốc IMG-29 được lưu ngày 24/12/2026 \cite{logo}.}
+\caption{Biểu trưng Smart Study Scanner từ v10, tiếp tục dùng ở v12. Nhóm dùng công cụ tạo ảnh của OpenAI để thiết kế hình sách và các góc khung quét. \cite{logo}.}
 \label{fig:logo}
 \end{figure}
 
@@ -24,20 +24,37 @@ Trong Subjects, sinh viên có thể tạo, đổi tên và xóa môn. Uncategor
 \paragraph{Nhập môn mẫu và xem hướng dẫn.}
 Trong Subjects, sinh viên chọn \emph{Import sample subjects} để mở Catalog và chọn môn cần nhập. Nếu danh sách trống, hết thời gian chờ hoặc mất mạng, thư viện trên máy vẫn truy cập được. Mục \emph{Privacy information} trong Settings giải thích việc thu thập dữ liệu chẩn đoán tự động. Hướng dẫn sử dụng nêu các lỗi nhận dạng và cách đối chiếu văn bản với ảnh \cite{api,app,diag}.
 
-\clearpage
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\small,minimum width=27mm,minimum height=9mm},>=stealth]
+\node (n0) at (0.0,0.0) {Library};
+\node (n1) at (4.3,0.0) {Capture / Gallery};
+\draw[->] (n0) -- (n1);
+\node (n2) at (8.6,0.0) {Review + metadata};
+\draw[->] (n1) -- (n2);
+\node (n3) at (0.0,-1.7) {Save + OCR};
+\draw[->] (n2.south) -- ++(0,-.35) -| (n3.north);
+\node (n4) at (4.3,-1.7) {Search theo từ khóa};
+\draw[->] (n3) -- (n4);
+\node (n5) at (8.6,-1.7) {Preview / Copy};
+\draw[->] (n4) -- (n5);
+\end{tikzpicture}
+\caption{Luồng thao tác chính được dựng từ các route và màn hình đã triển khai. Đây là sơ đồ quy trình, không phải ảnh chụp app.}\label{fig:userflow}
+\end{figure}
 \subsection{Các màn hình đã triển khai}
 Hình~\ref{fig:history} minh họa màn hình xem ảnh và thư viện ở các bản trước. Hồ sơ v12 ghi nhận việc kiểm tra ô tìm kiếm, lịch trong Library và các chỉ báo trạng thái OCR dùng chung \cite{ui,qa}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-\includegraphics[height=85mm]{Plan/Images/Application/m1-normal-gallery-preview.png}
+\includegraphics[height=110mm]{Plan/Images/Application/m1-normal-gallery-preview.png}
 \hspace{12mm}
-\includegraphics[height=85mm]{Plan/Images/Application/m4-local-library.png}
-\caption{Ảnh chụp màn hình Android ở các mốc trước. Bên trái là Preview của ảnh từ Gallery ở M1, ngày 14/12/2026, IMG-05. Bên phải là Library ở M4, tháng 12/2026, IMG-30. Cả hai bản đều dùng Placeholder cho OCR \cite{images,history}.}
+\includegraphics[height=110mm]{Plan/Images/Application/m4-local-library.png}
+\caption{Preview M1 (trái) và Library M4 (phải), các bản lịch sử dùng Placeholder OCR \cite{images,history}.}
 \label{fig:history}
 \end{figure}
 
-\gap{LATEST-SCREENS}{Nhóm bổ sung ảnh v12 dùng ML Kit đã che thông tin riêng tư cho Library, Capture, Review, Batch, Subjects, Search, Preview, Catalog, Settings, Privacy và Instructions.}
+Các hình giao diện lịch sử trong hồ sơ được nhận diện theo phiên bản. Mô tả giao diện v12 dựa trên cấu trúc màn hình và hồ sơ QA; không dùng ảnh lịch sử làm ảnh chụp của v12.
 
 \subsection{Tương tác và trạng thái giao diện}
 Library phân biệt thư viện trống với trường hợp bộ lọc không tìm thấy tài liệu. Search giữ các trang đã tải khi làm mới và cho phép thử lại sau lỗi đọc. Khi hủy bộ lọc, lựa chọn trước đó vẫn có hiệu lực. Quay lại từ Preview giữ nguyên truy vấn ở màn hình trước \cite{storage,ui}.
@@ -46,3 +63,11 @@ Chỉ báo OCR hiển thị vòng xoay khi xử lý, biểu tượng riêng cho 
 
 \subsection{Thay đổi so với Bài tập 2}
 Các màn hình Figma trong hồ sơ thiết kế có ba thẻ. Ứng dụng giữ thẻ thứ tư dành cho Settings, dùng bộ biểu tượng do nhóm tạo và lọc ảnh ngay trên lưới Library. Nhóm cần bản mẫu đã nộp để đối chiếu đầy đủ \cite{ui}.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{.30\linewidth}\centering\includegraphics[width=\linewidth]{Plan/Images/Testing/pr08-native-subjects.png}\caption{Kiểm chứng Subjects}\end{subfigure}\hfill
+\begin{subfigure}{.30\linewidth}\centering\includegraphics[width=\linewidth]{Plan/Images/Testing/pr08-duplicate.png}\caption{Trùng tên}\end{subfigure}\hfill
+\begin{subfigure}{.30\linewidth}\centering\includegraphics[width=\linewidth]{Plan/Images/Testing/pr08-delete-confirmation.png}\caption{Xác nhận xóa}\end{subfigure}
+\caption{Giao diện quản lý môn học trong bản kiểm thử trước: kiểm tra danh sách, trùng tên và xác nhận xóa. Các ảnh không đại diện giao diện v12 hay kết quả OCR thật.}\label{fig:subject-evidence}
+\end{figure}

@@ -20,9 +20,8 @@ Hồ sơ hiện có bốn bản ghi phản hồi định tính. Các nhận xét
 
 Hồ sơ thiếu số người tham gia, thời gian, kết quả từng lượt và câu trả lời khảo sát. Do đó, nhóm chỉ có thể mô tả cảm nhận về tính hữu ích và các vấn đề tương tác cụ thể. Tỷ lệ hoàn thành, thời gian thực hiện, điểm SUS và mức hài lòng chưa xác định được.
 
-\gap{UX-STUDY}{Nhóm bổ sung dữ liệu đã ẩn danh, hồ sơ đồng ý tham gia và kết quả khảo sát người ngoài nhóm.}
+Phân tích dưới đây sử dụng bốn bản ghi phản hồi định tính đã tổng hợp. Phương pháp tuyển người là mời bạn bè trực tiếp qua từng thành viên; phạm vi kết luận là các chủ đề phản hồi, không phải thống kê đại diện cho sinh viên các trường.
 
-\clearpage
 \subsection{Giám sát ứng dụng}
 \label{sec:monitor}
 Ở v9 và v10, chức năng chẩn đoán mặc định tắt. Người dùng có thể đồng ý hoặc rút lại sự đồng ý trong mỗi phiên. Từ v11, bản đánh giá đã duyệt tự động khởi động bộ gửi dữ liệu Sentry. Ở v12, trang Privacy giải thích việc thu thập và hiển thị trạng thái của bộ gửi. Ứng dụng chỉ phát các sự kiện JavaScript do nhóm định nghĩa. Việc mở ứng dụng không tạo sự kiện khởi động \cite{diag,app}.
@@ -49,12 +48,30 @@ Phép đo M6 dùng bản gỡ lỗi trên API 34 x86\_64 với 1\,000 tài liệ
 
 Phép đo OCR đã hiệu chỉnh ở Mục~\ref{sec:defects} ghi nhận trung vị 6\,386\,ms và phân vị thứ 95 là 25\,083\,ms khi máy chạy thử nghiệm đồng thời xử lý tác vụ khác. Hai phép đo phản ánh thời gian xử lý kỹ thuật trong từng điều kiện. Thời gian sinh viên chọn tài liệu chưa được đo \cite{history,m6}.
 
-\clearpage
 \subsection{Hiệu quả của sản phẩm}
 Trên API 33, ứng dụng tìm lại được tài liệu tiếng Việt từ văn bản OCR đã lưu. Trên API 34, tìm theo tiêu đề trả về đúng ảnh có trạng thái \texttt{no\_text}. Trường hợp này cho thấy tiêu đề vẫn giúp tìm lại ảnh khi OCR không nhận được chữ. Phản hồi ghi nhận lợi ích của lưu trữ cục bộ và tìm kiếm ngoại tuyến. Nhóm cần đo thời gian thực hiện nhiệm vụ để xác định mức tiết kiệm thời gian \cite{qa,feedback}.
 
 \subsection{Giới hạn đánh giá}
-Nhóm chưa có thông tin về cách chọn người tham gia. Các bản tóm tắt có thể chỉ phản ánh một phần ý kiến. Ca máy ảo và kiểm tra của người phụ trách chỉ bao phủ một số thiết bị. Đợt kiểm tra nội bộ dùng chính sách thu thập khác v12. Thiếu kết quả từng người và số liệu tổng hợp theo phiên bản, nhóm chưa thể ước tính độ tin cậy, phân bố độ trễ khi sử dụng thực tế hoặc tác động của các thay đổi giao diện \cite{protocol,monitor,qa}.
+Người tham gia được mời trực tiếp qua bạn bè của các thành viên, theo phương pháp lấy mẫu thuận tiện. Các bản tóm tắt có thể chỉ phản ánh một phần ý kiến. Ca máy ảo và kiểm tra của người phụ trách chỉ bao phủ một số thiết bị. Đợt kiểm tra nội bộ dùng chính sách thu thập khác v12. Thiếu kết quả từng người và số liệu tổng hợp theo phiên bản, nhóm chưa thể ước tính độ tin cậy, phân bố độ trễ khi sử dụng thực tế hoặc tác động của các thay đổi giao diện \cite{protocol,monitor,qa}.
 
-\gap{EVAL-METRICS}{Nhóm thu thập kết quả theo phiên bản, mẫu số và dữ liệu kiểm tra lại.}
-\gap{MONITORING-EXPORT}{Người phụ trách chuẩn bị số liệu tổng hợp của bản đánh giá sau khi rà soát quyền riêng tư.}
+Số liệu được báo cáo theo đúng loại phép đo: benchmark kỹ thuật, kiểm tra thiết bị và phản hồi định tính. Không gộp chúng thành tỷ lệ hoàn thành nhiệm vụ hay mức tiết kiệm thời gian của người dùng.
+Snapshot Sentry cập nhật gồm 223 log và 32 log v12, kèm ảnh dashboard, CSV đã lọc và thông tin nguồn. Các bảng phân tích bổ sung ở cuối chương trình bày dữ liệu thực nhận này.
+
+\subsection{Tổng hợp dữ liệu Sentry ngày 24/12/2026}
+Tập dữ liệu trong cửa sổ 7 ngày, gồm mọi môi trường có 223 log thực nhận, trong đó v12 có 32 log khớp dashboard. Thời gian sự kiện trong export từ 19/12/2026 15:42:56.608 đến 24/12/2026 02:12:26.338 UTC. Số log theo release: ứng dụng kiểm tra giám sát riêng có 10, bản kiểm tra tích hợp v7 có 3, bản v8 có 15, v9 là 66, v11 là 97 và v12 là 32. Không coi đây là số người hoặc phiên.
+\reporttable{Sự kiện toàn tập dữ liệu và riêng v12}{tab:received-events}{
+\textbf{Sự kiện} & \textbf{Toàn bộ / v12}\\ \hline
+Lưu thành công & 60 / 9\\
+Lưu thất bại & 1 / 0\\
+OCR bắt đầu & 64 / 9\\
+OCR hoàn tất & 63 / 9\\
+OCR thất bại & 1 / 0\\
+Tìm kiếm & 31 / 5\\
+Nhập Catalog thành công & 2 / 0\\
+Nhập Catalog thất bại & 1 / 0\\
+}
+Trong 63 log OCR hoàn tất có 56 kết quả có chữ và 7 kết quả không có chữ. Các số đếm không phải độ chính xác OCR hoặc tỷ lệ thành công: không có mã tác vụ để ghép các lượt bắt đầu/kết thúc và có thể mất log khi ngoại tuyến. Số liệu được tổng hợp từ bản xuất Sentry đã lọc các trường dữ liệu riêng tư. Đây là bằng chứng cập nhật bổ sung cho đợt kiểm tra giám sát trước đó đã trình bày, chưa phân loại đầy đủ QA và người ngoài nhóm.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{Plan/Images/Monitoring/sentry-7d-overview.png}\caption{Sentry ngày 24/12/2026: tổng quan 223 log thực nhận.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,trim=60 20 30 80,clip]{Plan/Images/Monitoring/sentry-v12-received-ocr.png}\caption{Bộ lọc v12 khớp 32 log và thuộc tính OCR.}\end{figure}
+\paragraph{Tuyển người khảo sát.}
+Theo xác nhận của nhóm, mỗi thành viên trực tiếp nhờ bạn bè trải nghiệm và thu phản hồi; cả nhóm cùng tổng hợp. Đây là lấy mẫu thuận tiện, có thể có thiên lệch do quen biết. Bốn bản ghi phản hồi không tự xác định số người độc lập. Hồ sơ P01--P05 minh họa không được tính là kết quả khảo sát thật.

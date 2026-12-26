@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://github.com/L02-BaKoTuDu",
+    "status": 200,
+    "final": "https://github.com/L02-BaKoTuDu",
+    "title": "L02-BaKoTuDu \u00b7 GitHub",
+    "login_hint": false
+  },
+  {
+    "url": "https://drive.google.com/file/d/1vpG1gXw2iniBpGOmqySpdKJxG-O0U10-/view?usp=sharing",
+    "status": 200,
+    "final": "https://drive.google.com/file/d/1vpG1gXw2iniBpGOmqySpdKJxG-O0U10-/view?usp=sharing",
+    "title": "Smart-Study-Scanner-1.0.0-12.apk - Google Drive",
+    "login_hint": true
+  },
+  {
+    "url": "https://smart-scanner-landing-page.vercel.app/",
+    "status": 200,
+    "final": "https://smart-scanner-landing-page.vercel.app/",
+    "title": "Smart Study Scanner \u00b7 Lecture photos. Within reach.",
+    "login_hint": false
+  },
+  {
+    "url": "https://drive.google.com/file/d/1q-juIer0LzkJ6dv76VfGIsAgnpdI00e5/view?usp=sharing",
+    "status": 200,
+    "final": "https://drive.google.com/file/d/1q-juIer0LzkJ6dv76VfGIsAgnpdI00e5/view?usp=sharing",
+    "title": "Product_Showcase.pdf - Google Drive",
+    "login_hint": true
+  },
+  {
+    "url": "https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/bakotudu-smart-study-scanner?node-id=428-7068&p=f&t=Q4lD5G16L5yJKI1T-0",
+    "status": 200,
+    "final": "https://www.figma.com/design/aD9g8VpG8jGVa3bfIyTlsV/bakotudu-smart-study-scanner?node-id=428-7068&p=f&t=Q4lD5G16L5yJKI1T-0",
+    "title": "",
+    "login_hint": false
+  },
+  {
+    "url": "https://www.behance.net/gallery/258626553/Smart-Scanner",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://github.com/orgs/L02-BaKoTuDu/projects/1",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://github.com/L02-BaKoTuDu/smart-study-scanner",
+    "status": 200,
+    "final": "https://github.com/L02-BaKoTuDu/smart-study-scanner",
+    "title": "GitHub - L02-BaKoTuDu/smart-study-scanner \u00b7 GitHub",
+    "login_hint": false
+  },
+  {
+    "url": "https://github.com/L02-BaKoTuDu/smart-study-scanner/blob/main/mobile/docs/v12-ui-release-qa.md",
+    "status": 200,
+    "final": "https://github.com/L02-BaKoTuDu/smart-study-scanner/blob/main/mobile/docs/v12-ui-release-qa.md",
+    "title": "smart-study-scanner/mobile/docs/v12-ui-release-qa.md at main \u00b7 L02-BaKoTuDu/smart-study-scanner \u00b7 GitHub",
+    "login_hint": false
+  },
+  {
+    "url": "https://github.com/L02-BaKoTuDu/smart-study-scanner/blob/main/AI_ASSISTANCE.md",
+    "status": 200,
+    "final": "https://github.com/L02-BaKoTuDu/smart-study-scanner/blob/main/AI_ASSISTANCE.md",
+    "title": "smart-study-scanner/AI_ASSISTANCE.md at main \u00b7 L02-BaKoTuDu/smart-study-scanner \u00b7 GitHub",
+    "login_hint": false
+  },
+  {
+    "url": "https://smart-study-scanner.onrender.com/api/health",
+    "status": 200,
+    "final": "https://smart-study-scanner.onrender.com/api/health",
+    "title": "",
+    "login_hint": false
+  }
+]

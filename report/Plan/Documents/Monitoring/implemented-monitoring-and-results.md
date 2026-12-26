@@ -1,6 +1,17 @@
 # Monitoring implementation, recorded observations and limits
 
-Current integrated app uses `ConsentMonitoring`, `integratedMonitoringTarget`, `createEntryMonitoring`, `monitoring.ts`, `privateLogTransport`, validateTelemetryEvent and feature observers. Explicit session consent is default Off each process; allow/refuse/withdraw is in Privacy, reached from Settings in v10. Withdrawal gates new delivery and aborts requests. Fake/automated contexts cannot initialize real collection. Target/release/environment gates are checked in addition to DSN; a configured SDK does not imply unconditional monitoring.
+**Live update — 2026-12-24:** [Sentry observation and interpretation](sentry-live-evidence-2026-12-24.md)
+now supplies a complete 223-row received-log projection, per-release counters,
+duration summaries and two live dashboard figures. The v12/evaluation UI filter
+matched 32 exported rows. These are mixed QA/pilot/unattributed operations, not
+participant/user counts. [v11 policy](v11-diagnostics-release.md) supersedes the
+old default-off description: v11/v12 start diagnostics automatically; Settings
+is read-only privacy information. The audit7 consent checks below are historical.
+
+**Historical preparation baseline below:** statements that exports/figures are
+absent describe the original preparation, not the live evidence package above.
+
+Historical v9/v10 integrated app uses `ConsentMonitoring`, `integratedMonitoringTarget`, `createEntryMonitoring`, `monitoring.ts`, `privateLogTransport`, validateTelemetryEvent and feature observers. Explicit session consent is default Off each process; allow/refuse/withdraw is in Privacy, reached from Settings in v10. Withdrawal gates new delivery and aborts requests. Fake/automated contexts cannot initialize real collection. Target/release/environment gates are checked in addition to DSN; a configured SDK does not imply unconditional monitoring.
 
 Approved9 event names: document.saved, document.save_failed, ocr.started, ocr.completed, ocr.failed, ocr.retried, search.performed, catalog.import_completed, catalog.import_failed. Attributes are bounded enums/numeric duration/count/source/scope/engine/error fields. Save emits after commit, Search only accepted user intent rather than rerender/browse/stale refresh, Catalog completion only counts newly created local subjects. Application observers isolate telemetry failure from product outcomes.
 
